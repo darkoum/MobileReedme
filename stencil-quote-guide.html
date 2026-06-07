@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGA Stencil Reference + การ Quote ราคา</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f0f4f8;--card:#fff;--surface:#e8edf5;--border:#cdd5e2;--accent:#1248a0;--green:#14703a;--orange:#b84200;--red:#aa1818;--yellow:#7a5c00;--teal:#0e7268;--text:#141c2c;--muted:#596070;--shadow:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05);--mono:'IBM Plex Mono',monospace;--thai:'Sarabun',sans-serif;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--thai);font-size:15px;line-height:1.72;}
+  header{background:linear-gradient(135deg,#0c1a10 0%,#142818 55%,#0c1810 100%);border-bottom:3px solid #308050;padding:38px 0 28px;position:relative;overflow:hidden;}
+  header::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 90% at 88% 50%,rgba(48,128,80,.16) 0%,transparent 65%);}
+  .hdr{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(48,128,80,.22);border:1px solid rgba(80,200,120,.35);color:#60d090;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:4px 12px;border-radius:2px;margin-bottom:14px;}
+  .badge::before{content:'●';font-size:8px;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4.5vw,52px);letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:6px;}
+  h1 span{color:#60d090;}
+  .subtitle{font-size:13px;color:#406030;font-family:var(--mono);margin-bottom:24px;}
+  main{max-width:1100px;margin:0 auto;padding:36px 32px 72px;}
+  .sec{display:flex;align-items:center;gap:12px;margin-bottom:16px;margin-top:44px;}
+  .sec:first-child{margin-top:0;}
+  .sec h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:var(--text);white-space:nowrap;}
+  .sec .ln{flex:1;height:1px;background:var(--border);}
+  .sec .tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;background:var(--surface);padding:2px 8px;border-radius:3px;border:1px solid var(--border);}
+  .tw{overflow-x:auto;border-radius:8px;border:1px solid var(--border);margin-bottom:14px;box-shadow:var(--shadow);background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead tr{background:#eef2f8;}
+  thead th{padding:10px 15px;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
+  tbody tr{border-bottom:1px solid #edf0f6;}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:#f4f8ff;}
+  tbody td{padding:10px 15px;vertical-align:middle;}
+  .ic-n{font-weight:700;color:var(--text);}
+  .ic-s{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
+  .rb{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap;}
+  .rb-ok{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .rb-mid{background:#fff8e6;color:var(--yellow);border:1px solid #e0d080;}
+  .rb-hi{background:#fff0e8;color:var(--orange);border:1px solid #f0b888;}
+  .rb-vhi{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+  .note-td{font-size:12px;color:var(--muted);line-height:1.5;}
+  .price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px;}
+  @media(max-width:650px){.price-grid{grid-template-columns:1fr;}}
+  .pcard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;box-shadow:var(--shadow);}
+  .pcard h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;}
+  .pcard p,.pcard li{font-size:13px;color:var(--muted);line-height:1.7;}
+  .pcard ul{padding-left:17px;}
+  .pcard li{margin-bottom:3px;}
+  footer{border-top:1px solid var(--border);background:var(--card);padding:18px 32px;}
+  .fi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  footer .fl{font-size:12px;color:var(--muted);}
+  footer .fl strong{color:var(--green);}
+  footer .fr{font-family:var(--mono);font-size:11px;color:#b0b8c8;}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  section{animation:fu .35s ease both;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div class="badge">REFERENCE · STENCIL & PRICING · 2024</div>
+    <h1>BGA STENCIL<br><span>REFERENCE & QUOTE</span></h1>
+    <div class="subtitle">ตาราง Stencil · Ball Size · การ Quote ราคาช่างซ่อมมืออาชีพ</div>
+  </div>
+</header>
+<main>
+
+  <section>
+    <div class="sec"><h2>📐 BGA Stencil Reference</h2><div class="ln"></div><div class="tag">BALL SIZE GUIDE</div></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Chip</th><th>รุ่นที่ใช้</th><th>Ball Size</th><th>Pitch</th><th>Stencil Type</th></tr></thead>
+        <tbody>
+          <tr><td><div class="ic-n">iPhone CPU / AP</div><div class="ic-s">A12–A18</div></td><td style="font-size:12px;color:var(--muted)">iPhone XS–16 Pro</td><td><span class="rb rb-ok">0.25mm</span></td><td style="font-family:var(--mono);font-size:12px">0.40mm</td><td style="font-size:12px">Direct Heat Stencil</td></tr>
+          <tr><td><div class="ic-n">iPhone NAND Flash</div></td><td style="font-size:12px;color:var(--muted)">iPhone 7–16</td><td><span class="rb rb-ok">0.25mm</span></td><td style="font-family:var(--mono);font-size:12px">0.50mm</td><td style="font-size:12px">Direct Heat Stencil</td></tr>
+          <tr><td><div class="ic-n">iPhone PMIC</div><div class="ic-s">338Sxxxxx</div></td><td style="font-size:12px;color:var(--muted)">iPhone 7–16</td><td><span class="rb rb-ok">0.25mm</span></td><td style="font-family:var(--mono);font-size:12px">0.40mm</td><td style="font-size:12px">Direct Heat Stencil</td></tr>
+          <tr><td><div class="ic-n">Samsung Exynos CPU</div></td><td style="font-size:12px;color:var(--muted)">S20–S24</td><td><span class="rb rb-mid">0.30mm</span></td><td style="font-family:var(--mono);font-size:12px">0.50mm</td><td style="font-size:12px">Direct Heat Stencil</td></tr>
+          <tr><td><div class="ic-n">Samsung UFS Flash</div></td><td style="font-size:12px;color:var(--muted)">S20–S24</td><td><span class="rb rb-ok">0.25mm</span></td><td style="font-family:var(--mono);font-size:12px">0.50mm</td><td style="font-size:12px">Direct Heat Stencil</td></tr>
+          <tr><td><div class="ic-n">Qualcomm Snapdragon</div></td><td style="font-size:12px;color:var(--muted)">SD 8 Gen 1–3</td><td><span class="rb rb-mid">0.30mm</span></td><td style="font-family:var(--mono);font-size:12px">0.50mm</td><td style="font-size:12px">Direct Heat / Reballing</td></tr>
+          <tr><td><div class="ic-n">WiFi / BT IC</div></td><td style="font-size:12px;color:var(--muted)">ทุกรุ่น</td><td><span class="rb rb-ok">0.20–0.25mm</span></td><td style="font-family:var(--mono);font-size:12px">0.40mm</td><td style="font-size:12px">Standard BGA Stencil</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>💰 แนวทางการ Quote ราคางานซ่อม</h2><div class="ln"></div><div class="tag">PRICING GUIDE</div></div>
+    <div class="price-grid">
+      <div class="pcard">
+        <h3>🔧 หลักการ Quote ราคา</h3>
+        <ul>
+          <li>ค่าแรง + ค่าชิ้นส่วน + ค่าความเสี่ยง</li>
+          <li>งานยาก risk สูง = margin สูงกว่า</li>
+          <li>แจ้ง success rate ก่อนเสมอ</li>
+          <li>มีค่า diagnosis fee ถ้าไม่รับซ่อม</li>
+          <li>บอก worst case scenario ก่อน</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3>📋 ก่อน Quote ต้องรู้</h3>
+        <ul>
+          <li>วินิจฉัยสาเหตุให้ได้ก่อน</li>
+          <li>ราคาชิ้นส่วน (IC, สาย, จอ)</li>
+          <li>เวลาที่ใช้จริง</li>
+          <li>โอกาสสำเร็จ (เพื่อบอกลูกค้า)</li>
+          <li>ราคาตลาดในพื้นที่</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>ประเภทงาน</th><th>ระดับยาก</th><th>ราคาอ้างอิง (บาท)</th><th>หมายเหตุ</th></tr></thead>
+        <tbody>
+          <tr><td><div class="ic-n">เปลี่ยนจอ iPhone</div></td><td><span class="rb rb-ok">ง่าย</span></td><td style="font-family:var(--mono)">800–2,500</td><td class="note-td">ราคาแตกต่างตามรุ่นและเกรดจอ</td></tr>
+          <tr><td><div class="ic-n">เปลี่ยนแบตเตอรี่</div></td><td><span class="rb rb-ok">ง่าย</span></td><td style="font-family:var(--mono)">400–800</td><td class="note-td">บวกค่าแบตตามรุ่น</td></tr>
+          <tr><td><div class="ic-n">เปลี่ยน Charging Port</div></td><td><span class="rb rb-mid">ปานกลาง</span></td><td style="font-family:var(--mono)">500–1,000</td><td class="note-td">ราคา port ตามรุ่น</td></tr>
+          <tr><td><div class="ic-n">ซ่อม No Power (บอร์ด)</div></td><td><span class="rb rb-hi">ยาก</span></td><td style="font-family:var(--mono)">1,500–4,000</td><td class="note-td">ขึ้นกับสาเหตุ — PMIC vs CPU</td></tr>
+          <tr><td><div class="ic-n">ซ่อม No Charge (Tristar/Hydra)</div></td><td><span class="rb rb-hi">ยาก</span></td><td style="font-family:var(--mono)">1,200–3,000</td><td class="note-td">ค่า IC + ค่าแรง micro-soldering</td></tr>
+          <tr><td><div class="ic-n">BGA Reballing CPU/NAND</div></td><td><span class="rb rb-vhi">ยากมาก</span></td><td style="font-family:var(--mono)">2,000–6,000</td><td class="note-td">งานเฉพาะทาง — success rate ต้องแจ้ง</td></tr>
+          <tr><td><div class="ic-n">Water Damage Treatment</div></td><td><span class="rb rb-hi">ยาก</span></td><td style="font-family:var(--mono)">800–2,500</td><td class="note-td">ค่า clean + ค่าชิ้นส่วนที่เสีย</td></tr>
+          <tr><td><div class="ic-n">Data Recovery</div></td><td><span class="rb rb-vhi">เฉพาะทาง</span></td><td style="font-family:var(--mono)">2,000–15,000+</td><td class="note-td">ราคาสูงมากถ้าต้อง chip-off</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="background:#fffbe8;border:1px solid #e0d080;border-left:4px solid #c0a000;border-radius:6px;padding:14px 18px;font-size:13px;color:#3a3000;line-height:1.6;">
+      <strong>💡 ราคาในตาราง:</strong> เป็นราคาอ้างอิงในตลาดไทยปี 2024 เท่านั้น ราคาจริงขึ้นกับพื้นที่ คู่แข่ง และ reputation ของร้าน ช่างที่มีทักษะสูงควร charge ราคาสูงกว่าตลาดได้ เพราะ success rate และคุณภาพงานต่างกัน
+    </div>
+  </section>
+
+</main>
+<footer><div class="fi"><div class="fl">คู่มือ <strong>BGA Stencil Reference & Pricing</strong> · ราคาอ้างอิงตลาดไทย 2024<br>ราคาจริงอาจแตกต่างตามพื้นที่และสภาพตลาด</div><div class="fr">v1.0 · 2024</div></div></footer>
+<a href="index.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:flex;align-items:center;gap:6px;background:rgba(14,30,56,.88);border:1px solid rgba(80,140,255,.35);color:#80b0ff;font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.08em;padding:7px 14px;border-radius:4px;text-decoration:none;backdrop-filter:blur(6px);transition:background .18s;" onmouseover="this.style.background='rgba(28,60,110,.95)'" onmouseout="this.style.background='rgba(14,30,56,.88)'">← BACK</a>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือ Pad Repair & Jumper Wire</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f0f4f8;--card:#fff;--surface:#e8edf5;--border:#cdd5e2;--accent:#1248a0;--green:#14703a;--orange:#b84200;--red:#aa1818;--yellow:#7a5c00;--teal:#0e7268;--text:#141c2c;--muted:#596070;--shadow:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05);--mono:'IBM Plex Mono',monospace;--thai:'Sarabun',sans-serif;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--thai);font-size:15px;line-height:1.72;}
+  header{background:linear-gradient(135deg,#001820 0%,#003040 55%,#001018 100%);border-bottom:3px solid #008060;padding:38px 0 30px;position:relative;overflow:hidden;}
+  header::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 90% at 88% 50%,rgba(0,128,96,.16) 0%,transparent 65%);}
+  .hdr{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,128,96,.22);border:1px solid rgba(0,200,160,.35);color:#00e0c0;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:4px 12px;border-radius:2px;margin-bottom:14px;}
+  .badge::before{content:'●';font-size:8px;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,5vw,56px);letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:6px;}
+  h1 span{color:#00e0c0;}
+  .subtitle{font-size:13.5px;color:#406050;font-family:var(--mono);margin-bottom:24px;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .bpill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:4px;padding:6px 13px;font-size:13px;}
+  .bpill .bl{color:#405060;font-size:10px;font-family:var(--mono);display:block;}
+  .bpill .bv{color:#fff;font-weight:600;font-family:var(--mono);}
+  main{max-width:1100px;margin:0 auto;padding:36px 32px 72px;}
+  .sec{display:flex;align-items:center;gap:12px;margin-bottom:16px;margin-top:44px;}
+  .sec:first-child{margin-top:0;}
+  .sec h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:var(--text);white-space:nowrap;}
+  .sec .ln{flex:1;height:1px;background:var(--border);}
+  .sec .tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;background:var(--surface);padding:2px 8px;border-radius:3px;border:1px solid var(--border);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px;}
+  @media(max-width:650px){.grid2{grid-template-columns:1fr;}}
+  .box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;box-shadow:var(--shadow);}
+  .box h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;}
+  .box p,.box li{font-size:13px;color:var(--muted);line-height:1.7;}
+  .box ul{padding-left:17px;}
+  .steps{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:15px 18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start;}
+  .s-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--border);flex-shrink:0;line-height:1;margin-top:2px;}
+  .s-body h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .s-body p{font-size:13px;color:var(--muted);line-height:1.6;}
+  .s-body p strong{color:var(--text);}
+  .stag{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:3px;margin-bottom:5px;}
+  .st-a{background:#e8f0fc;color:var(--accent);border:1px solid #b0c8f0;}
+  .st-ipa{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .st-warn{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+  .wire-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+  @media(max-width:700px){.wire-grid{grid-template-columns:1fr 1fr;}}
+  .wcard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;box-shadow:var(--shadow);text-align:center;}
+  .wcard .wnum{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--border);margin-bottom:4px;}
+  .wcard .wname{font-family:var(--mono);font-size:11px;font-weight:700;margin-bottom:4px;}
+  .wcard .wdesc{font-size:12px;color:var(--muted);}
+  .tip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:768px){.tip-grid{grid-template-columns:1fr;}}
+  .tip-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:17px;box-shadow:var(--shadow);}
+  .tip-icon{font-size:20px;margin-bottom:7px;}
+  .tip-card h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;}
+  .tip-card p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .tip-card p strong{color:var(--teal);}
+  .warn-box{background:#fff7f0;border:1px solid #f0c090;border-left:4px solid var(--orange);border-radius:6px;padding:15px 20px;margin-bottom:28px;}
+  .warn-box .wt{color:var(--orange);font-weight:700;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;margin-bottom:7px;}
+  .warn-box ul{padding-left:17px;}
+  .warn-box li{margin-bottom:4px;color:#3a2010;font-size:13.5px;}
+  .warn-box li strong{color:#1a0800;}
+  footer{border-top:1px solid var(--border);background:var(--card);padding:18px 32px;}
+  .fi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  footer .fl{font-size:12px;color:var(--muted);}
+  footer .fl strong{color:var(--teal);}
+  footer .fr{font-family:var(--mono);font-size:11px;color:#b0b8c8;}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  section,.warn-box{animation:fu .35s ease both;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div class="badge">MICRO-SOLDERING GUIDE · PAD REPAIR & JUMPER · 2024</div>
+    <h1>PAD REPAIR &amp;<br><span>JUMPER WIRE</span></h1>
+    <div class="subtitle">ซ่อม pad ลอก · track ขาด · jumper wire ถูกวิธี</div>
+    <div class="badge-row">
+      <div class="bpill"><span style="font-size:15px">🔩</span><div><span class="bl">TOOLS</span><span class="bv">Aifen A9 Plus T115</span></div></div>
+      <div class="bpill"><span style="font-size:15px">🧵</span><div><span class="bl">WIRE</span><span class="bv">36–40 AWG Enameled</span></div></div>
+      <div class="bpill"><span style="font-size:15px">🔬</span><div><span class="bl">MUST HAVE</span><span class="bv">Microscope</span></div></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="warn-box">
+    <div class="wt">⚠ งาน Pad Repair ต้องใช้ Microscope เสมอ</div>
+    <ul>
+      <li><strong>ห้ามทำโดยไม่มี microscope</strong> — จุดที่จะบัดกรีเล็กมาก ตาเปล่ามองไม่ครบ</li>
+      <li><strong>ตรวจ ZXW ก่อน</strong> — หา net name ที่ต้องการ jumper และดูว่า track ไปยุติที่ via หรือ pad ไหนที่เข้าถึงได้</li>
+      <li><strong>Jumper ต้องสั้นที่สุด</strong> — ยาวกว่าจำเป็นทำให้เสี่ยง short และทำให้งานดูไม่มืออาชีพ</li>
+    </ul>
+  </div>
+
+  <section>
+    <div class="sec"><h2>🔍 ประเภท Pad / Track ที่เสียหาย</h2><div class="ln"></div><div class="tag">DAMAGE TYPES</div></div>
+    <div class="grid2">
+      <div class="box">
+        <h3>Pad ลอก (Lifted Pad)</h3>
+        <ul>
+          <li>เกิดจาก hot air ร้อนเกิน / ค้างนาน</li>
+          <li>ดึง chip ออกแรงเกินก่อน solder ละลาย</li>
+          <li>ซ่อมได้โดย jumper ไปยัง via ข้างเคียง</li>
+          <li>ตรวจ ZXW: คลิก net นั้น หา via ที่ต่อกัน</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Track ขาด (Broken Trace)</h3>
+        <ul>
+          <li>เกิดจาก Long Screw damage</li>
+          <li>น้ำกัดกร่อน track จนขาด</li>
+          <li>ขูดสารเคลือบ (solder mask) ออก → tin → jumper</li>
+          <li>ตรวจ continuity ก่อนและหลัง jumper</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>🧵 เบอร์ Jumper Wire — เลือกให้ถูก</h2><div class="ln"></div><div class="tag">WIRE GAUGE GUIDE</div></div>
+    <div class="wire-grid">
+      <div class="wcard"><div class="wnum">36</div><div class="wname" style="color:var(--teal)">AWG 36</div><div class="wdesc">0.13mm · งาน micro jumper จิ๋ว pad เล็กมาก</div></div>
+      <div class="wcard"><div class="wnum">38</div><div class="wname" style="color:var(--green)">AWG 38</div><div class="wdesc">0.10mm · จิ๋วมาก · test point เล็ก</div></div>
+      <div class="wcard"><div class="wnum">40</div><div class="wname" style="color:var(--accent)">AWG 40</div><div class="wdesc">0.08mm · เล็กที่สุด · ใช้กับ T115</div></div>
+      <div class="wcard"><div class="wnum">32</div><div class="wname" style="color:var(--orange)">AWG 32</div><div class="wdesc">0.20mm · ground / สายใหญ่ · ใช้กับ T210</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>📋 ขั้นตอน Jumper Wire — Step by Step</h2><div class="ln"></div><div class="tag">JUMPER PROCEDURE</div></div>
+    <div class="steps">
+      <div class="step"><div class="s-num">01</div><div class="s-body"><span class="stag st-a">ZXW</span><h4>ค้นหา Net ใน ZXW — หา via / test point ปลายทาง</h4><p>คลิก pad ที่หาย → ZXW highlight ทุก pad ที่ต่อกัน → เลือก <strong>via หรือ test point ที่ใกล้ที่สุด</strong> และเข้าถึงได้ → นั่นคือปลายทาง jumper</p></div></div>
+      <div class="step"><div class="s-num">02</div><div class="s-body"><span class="stag st-ipa">เตรียม</span><h4>ขูด Solder Mask ที่ via ปลายทาง</h4><p>ใช้ <strong>เข็มขนาดเล็ก / ขูด</strong> ขูด solder mask บริเวณ via ปลายทางออก จนเห็นทองแดงสีใส · ขนาดที่ขูดแค่พอ wire เกาะ ไม่ต้องใหญ่</p></div></div>
+      <div class="step"><div class="s-num">03</div><div class="s-body"><span class="stag st-a">Tin</span><h4>Tin ทั้งสองปลาย — pad ที่หาย + via ปลายทาง</h4><p>ทา flux → หัวแร้ง <strong>T115 ที่ 315–325°C</strong> → tin ดีบุกเล็กน้อยบนทั้งสองจุด ดีบุกต้อง wetting ดี เห็นเป็นสีเงินใส ไม่ขุ่น</p></div></div>
+      <div class="step"><div class="s-num">04</div><div class="s-body"><span class="stag st-a">Jumper</span><h4>ตัด wire ความยาวพอดี → วาง → บัดกรีปลายแรก</h4><p>ตัด wire ความยาว <strong>สั้นที่สุดเท่าที่ทำได้</strong> → ใช้ tweezer วาง → บัดกรีปลายด้านหนึ่งก่อน · อย่าดึง wire เกร็ง ปล่อยให้ loose เล็กน้อย</p></div></div>
+      <div class="step"><div class="s-num">05</div><div class="s-body"><span class="stag st-a">Jumper</span><h4>บัดกรีปลายที่สอง → ตรวจ continuity</h4><p>จัดตำแหน่ง wire → บัดกรีปลายที่สอง · ตรวจด้วย <strong>Multimeter Continuity mode</strong> ต้อง Beep ทั้งสองปลาย · ถ้าไม่ Beep = joint ไม่สมบูรณ์ ต้องทำใหม่</p></div></div>
+      <div class="step"><div class="s-num">06</div><div class="s-body"><span class="stag st-ipa">Secure</span><h4>ทาบ UV Glue หรือ Kapton Tape ทับ wire</h4><p>ทา <strong>UV curable glue</strong> หรือ Kapton tape ทับบริเวณ wire ทั้งสาย ป้องกัน wire หลุด / ขาดจากการสั่น · UV glue ส่องไฟ UV 30 วิ ให้แข็ง</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>💡 Pro Tips</h2><div class="ln"></div></div>
+    <div class="tip-grid">
+      <div class="tip-card"><div class="tip-icon">🔍</div><h4>Microscope คือสิ่งจำเป็น</h4><p>งาน Pad repair และ jumper wire บน PCB มือถือ <strong>ทำโดยไม่มี microscope ไม่ได้</strong> อย่างน้อย 7x magnification จึงจะเห็นสิ่งที่ทำได้ชัดเจน</p></div>
+      <div class="tip-card"><div class="tip-icon">📏</div><h4>Jumper สั้นที่สุด</h4><p>Wire ยาวเกินจำเป็นทำให้เสี่ยง short กับ component ข้างๆ และดูไม่มืออาชีพ ใช้ ZXW เลือก via ที่ <strong>ใกล้ที่สุด</strong> เพื่อ jumper สั้นที่สุด</p></div>
+      <div class="tip-card"><div class="tip-icon">🔗</div><h4>ตรวจ Continuity ทุกครั้ง</h4><p>หลังบัดกรีเสร็จ <strong>ต้องตรวจ continuity ก่อนปิดเครื่อง</strong> เสมอ jumper ที่ดูดีแต่ไม่ beep = cold joint ต้องทำใหม่</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="fi"><div class="fl">คู่มือ <strong>Pad Repair & Jumper Wire</strong> · อ้างอิงจาก iFixit, Rossmann Group, Tamil Technicians<br>ใช้คู่กับ Aifen A9 Plus T115 · DT-17N Multimeter · ZXW Schematic</div><div class="fr">v1.0 · 2024</div></div></footer>
+</body>
+</html>

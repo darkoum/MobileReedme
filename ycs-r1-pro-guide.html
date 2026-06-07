@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือ YCS R1 Pro — ตารางความร้อน & ลม</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #f4f6f9;
+    --surface:   #eef0f5;
+    --card:      #ffffff;
+    --border:    #d8dce8;
+    --border2:   #c8cdd e;
+    --accent:    #d94f1e;
+    --accent2:   #e07b20;
+    --green:     #1e8a52;
+    --blue:      #1e6eb5;
+    --yellow:    #8a6e00;
+    --red:       #b83030;
+    --text:      #1a1e2a;
+    --muted:     #6b7280;
+    --shadow:    0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+    --mono:      'IBM Plex Mono', monospace;
+    --thai:      'Sarabun', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--thai);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, #1a2340 0%, #253060 50%, #1a2d4a 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 40px 0 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 85% 50%, rgba(255,107,53,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(79,163,224,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,107,53,0.2);
+    border: 1px solid rgba(255,140,80,0.45);
+    color: #ffaa77;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .badge::before { content: '●'; font-size: 8px; }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  h1 span { color: #ff8c5a; }
+  .subtitle {
+    font-size: 14px;
+    color: #a0aec0;
+    font-family: var(--mono);
+    margin-bottom: 28px;
+  }
+
+  /* SPEC STRIP */
+  .spec-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .spec-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+  .spec-pill .label { color: #8090a8; font-size: 10px; font-family: var(--mono); display: block; }
+  .spec-pill .val { color: #fff; font-weight: 600; font-family: var(--mono); }
+  .spec-pill .icon { font-size: 16px; }
+
+  /* ─── MAIN ─── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 32px 72px;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    margin-top: 44px;
+  }
+  .section-title:first-child { margin-top: 0; }
+  .section-title h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .section-title .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-title .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    background: var(--surface);
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  /* ─── WARNING BOX ─── */
+  .warning-box {
+    background: #fff8f6;
+    border: 1px solid #f5c5b0;
+    border-left: 4px solid var(--red);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+  }
+  .warning-box .w-title {
+    color: var(--red);
+    font-weight: 700;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .warning-box ul { padding-left: 18px; }
+  .warning-box li { margin-bottom: 5px; color: #4a3030; font-size: 13.5px; }
+  .warning-box li strong { color: #1a0a0a; }
+
+  /* ─── TABLE ─── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    background: var(--card);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  thead tr {
+    background: #f0f3f8;
+  }
+  thead th {
+    padding: 11px 16px;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody tr {
+    border-bottom: 1px solid #eef0f5;
+    transition: background 0.12s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f7f9ff; }
+  tbody td {
+    padding: 11px 16px;
+    vertical-align: middle;
+  }
+
+  .ic-name { font-weight: 600; color: var(--text); }
+  .ic-sub { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-top: 1px; }
+
+  /* Temp badge */
+  .temp {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 3px;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .temp-low  { background: #e8f8f0; color: var(--green); border: 1px solid #b0dfc8; }
+  .temp-mid  { background: #fdf8e6; color: var(--yellow); border: 1px solid #e8d88a; }
+  .temp-high { background: #fff2ec; color: var(--accent); border: 1px solid #f0b898; }
+  .temp-max  { background: #ffeaea; color: var(--red);    border: 1px solid #f0b8b8; }
+
+  /* Airflow bar */
+  .airflow-cell { display: flex; align-items: center; gap: 10px; }
+  .air-bar {
+    width: 72px; height: 5px;
+    background: #e0e4f0;
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .air-fill { height: 100%; border-radius: 3px; }
+  .air-low  .air-fill { width: 30%; background: #5599dd; }
+  .air-mid  .air-fill { width: 55%; background: #4488cc; }
+  .air-high .air-fill { width: 75%; background: var(--accent2); }
+  .air-max  .air-fill { width: 95%; background: var(--red); }
+  .air-val { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* MODE CHIP */
+  .mode-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 3px;
+    font-size: 10px; font-family: var(--mono);
+  }
+  .mode-spiral   { background: #e8f2fc; color: var(--blue);   border: 1px solid #b8d4f0; }
+  .mode-straight { background: #fdf8e6; color: var(--yellow); border: 1px solid #e8d88a; }
+  .mode-either   { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+  .note-cell { font-size: 12px; color: var(--muted); max-width: 220px; line-height: 1.5; }
+  .note-cell strong { color: var(--accent); }
+
+  /* ─── BGA PROFILE ─── */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  @media(max-width:700px){ .profile-grid { grid-template-columns: 1fr 1fr; } }
+  .profile-step {
+    padding: 20px 18px;
+    background: var(--card);
+    position: relative;
+  }
+  .profile-step:not(:last-child) { border-right: 1px solid var(--border); }
+  .ps-1 { border-top: 3px solid #4fa3e0; }
+  .ps-2 { border-top: 3px solid #d4a800; }
+  .ps-3 { border-top: 3px solid var(--accent); }
+  .ps-4 { border-top: 3px solid var(--green); }
+  .ps-num { font-family: 'Bebas Neue', sans-serif; font-size: 32px; line-height: 1; color: var(--border); margin-bottom: 6px; }
+  .ps-name { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; margin-bottom: 8px; font-weight: 600; }
+  .ps-1 .ps-name { color: #1e6eb5; }
+  .ps-2 .ps-name { color: #8a6e00; }
+  .ps-3 .ps-name { color: var(--accent); }
+  .ps-4 .ps-name { color: var(--green); }
+  .ps-temp { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .ps-time { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .ps-desc { font-size: 12px; color: #4a5568; line-height: 1.55; }
+
+  /* ─── NOZZLE GUIDE ─── */
+  .nozzle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media(max-width:600px){ .nozzle-grid { grid-template-columns: 1fr; } }
+  .nozzle-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .nozzle-card h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; margin-bottom: 12px; font-weight: 700; }
+  .nozzle-card ul { list-style: none; padding: 0; }
+  .nozzle-card li {
+    font-size: 13px; padding: 6px 0;
+    border-bottom: 1px solid #f0f2f8;
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .nozzle-card li:last-child { border-bottom: none; }
+  .nozzle-card li::before { content: '▸'; font-size: 10px; flex-shrink: 0; }
+  .nc-1 h4 { color: var(--accent); } .nc-1 li::before { color: var(--accent); }
+  .nc-2 h4 { color: var(--blue); }   .nc-2 li::before { color: var(--blue); }
+  .nc-3 h4 { color: var(--green); }  .nc-3 li::before { color: var(--green); }
+  .nc-4 h4 { color: var(--yellow); } .nc-4 li::before { color: var(--yellow); }
+
+  /* ─── TIPS ─── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  @media(max-width:768px){ .tips-grid { grid-template-columns: 1fr; } }
+  .tip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .tip-icon { font-size: 22px; margin-bottom: 8px; }
+  .tip-card h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .tip-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .tip-card p strong { color: var(--accent); }
+
+  /* ─── KAPTON CHECKLIST ─── */
+  .kapton-list {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    box-shadow: var(--shadow);
+  }
+  @media(max-width:600px){ .kapton-list { grid-template-columns: 1fr; } }
+  .kapton-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; padding: 8px 10px;
+    background: #fafbfe;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .kapton-item:hover { border-color: var(--border); background: #f0f4ff; }
+  .k-box {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--green);
+    transition: all 0.15s;
+  }
+  .kapton-item.checked .k-box { background: #e6f7ee; border-color: var(--green); }
+  .kapton-item.checked .k-box::after { content: '✓'; font-weight: 700; }
+  .kapton-item.checked { border-color: #b8e4cc; background: #f2fbf6; }
+  .kapton-item.checked .k-label { color: var(--muted); text-decoration: line-through; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--card);
+    padding: 20px 32px;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  footer .f-left { font-size: 12px; color: var(--muted); }
+  footer .f-left strong { color: var(--accent); }
+  footer .f-right { font-family: var(--mono); font-size: 11px; color: #b0b8c8; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  section, .warning-box { animation: fadeUp 0.35s ease both; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="badge">PROFESSIONAL REPAIR GUIDE · 2024</div>
+    <h1>YCS R1 <span>PRO</span><br>HEAT GUIDE</h1>
+    <div class="subtitle">ตารางอุณหภูมิ & ลม · แยกตามยี่ห้อ · แยกตามประเภท IC</div>
+    <div class="spec-strip">
+      <div class="spec-pill"><span class="icon">⚡</span><div><span class="label">POWER</span><span class="val">1000W</span></div></div>
+      <div class="spec-pill"><span class="icon">🌡️</span><div><span class="label">TEMP RANGE</span><span class="val">100 – 550°C</span></div></div>
+      <div class="spec-pill"><span class="icon">🌬️</span><div><span class="label">AIRFLOW</span><span class="val">0 – 200</span></div></div>
+      <div class="spec-pill"><span class="icon">🔩</span><div><span class="label">NOZZLES</span><span class="val">4 หัว</span></div></div>
+      <div class="spec-pill"><span class="icon">💤</span><div><span class="label">SMART</span><span class="val">Sleep Mode</span></div></div>
+      <div class="spec-pill"><span class="icon">📊</span><div><span class="label">DISPLAY</span><span class="val">HD Color Screen</span></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- WARNING -->
+  <div class="warning-box">
+    <div class="w-title">⚠ คำเตือนสำคัญก่อนใช้งาน</div>
+    <ul>
+      <li><strong>ตัวเลขในตารางเป็นค่าเริ่มต้นอ้างอิง</strong> — เครื่องต่างรุ่นอ่านอุณหภูมิไม่เท่ากัน YCS R1 Pro มี Curve Mode ที่ช่วยปรับกราฟความร้อนอัตโนมัติ แนะนำใช้คู่กัน</li>
+      <li><strong>Thermal Shock อันตรายกว่า High Temp</strong> — ห้ามยิงร้อนจัดทันที ต้องอุ่นบอร์ดก่อนด้วย Preheater หรือ Preheat เบาๆ ก่อนเสมอ</li>
+      <li><strong>ลมแรงเกินทำให้ชิปรอบข้างปลิว</strong> — ชิปเล็ก SMD ต้องลมอ่อน ปิดบริเวณโดยรอบด้วย Kapton Tape</li>
+      <li><strong>ห้ามค้างความร้อนนาน</strong> — เมื่อ IC ลอยตัว (เห็นชิปข้างๆ เริ่มขยับ) ให้หยุดทันที อย่าคาความร้อนไว้</li>
+    </ul>
+  </div>
+
+  <!-- APPLE -->
+  <section>
+    <div class="section-title">
+      <h2>🍎 Apple iPhone / iPad</h2>
+      <div class="line"></div>
+      <div class="tag">LEAD-FREE SAC305</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>IC / งาน</th><th>ชิปตัวอย่าง</th><th>อุณหภูมิ (°C)</th><th>ลม</th><th>โหมดลม</th><th>หมายเหตุ</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="ic-name">ติดตั้งชิป / Connector</div><div class="ic-sub">SMD Install</div></td>
+            <td style="color:var(--muted);font-size:12px">Card Slot, Tail Plug, FPC</td>
+            <td><span class="temp temp-low">280 – 295</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-low"><div class="air-fill"></div></div><span class="air-val">50 – 70</span></div></td>
+            <td><span class="mode-chip mode-either">ANY</span></td>
+            <td class="note-cell">ลมอ่อน อย่าให้ flux กระเด็น</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">WiFi / BT / NFC</div><div class="ic-sub">Mid-size BGA</div></td>
+            <td style="color:var(--muted);font-size:12px">339S00397, 339S00648</td>
+            <td><span class="temp temp-mid">330 – 345</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-mid"><div class="air-fill"></div></div><span class="air-val">80 – 100</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">nozzle กลาง, Kapton ปิดรอบ</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">Baseband / RF</div><div class="ic-sub">BGA Medium</div></td>
+            <td style="color:var(--muted);font-size:12px">MDM9655, T7115</td>
+            <td><span class="temp temp-mid">340 – 355</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-mid"><div class="air-fill"></div></div><span class="air-val">85 – 100</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">อุ่นบอร์ดก่อน 180°C</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">CPU / AP</div><div class="ic-sub">Large BGA</div></td>
+            <td style="color:var(--muted);font-size:12px">A12 – A18, Apple Silicon</td>
+            <td><span class="temp temp-high">350 – 360</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">90 – 110</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell"><strong>ต้องใช้ Preheater</strong> ใต้บอร์ด เวลา 15–20 วิ</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">NAND Flash</div><div class="ic-sub">Large BGA</div></td>
+            <td style="color:var(--muted);font-size:12px">NAND 128/256/512GB</td>
+            <td><span class="temp temp-high">350 – 360</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">90 – 110</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">Curve Mode ช่วยมากสำหรับชิปนี้</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">PMIC / Power IC</div><div class="ic-sub">BGA Medium</div></td>
+            <td style="color:var(--muted);font-size:12px">338S00648, PMU</td>
+            <td><span class="temp temp-mid">335 – 350</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-mid"><div class="air-fill"></div></div><span class="air-val">80 – 95</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">ระวัง cap รอบข้างปลิว</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">Charging IC / Tristar</div><div class="ic-sub">Small BGA</div></td>
+            <td style="color:var(--muted);font-size:12px">CD3215, HYDRA</td>
+            <td><span class="temp temp-mid">330 – 345</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-low"><div class="air-fill"></div></div><span class="air-val">60 – 80</span></div></td>
+            <td><span class="mode-chip mode-straight">STRAIGHT</span></td>
+            <td class="note-cell">nozzle เล็ก, ระวัง cap</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">Backlight Filter</div><div class="ic-sub">SMD 0201/01005</div></td>
+            <td style="color:var(--muted);font-size:12px">FL2024, Coil</td>
+            <td><span class="temp temp-max">380 – 400</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-low"><div class="air-fill"></div></div><span class="air-val">30 – 50</span></div></td>
+            <td><span class="mode-chip mode-straight">STRAIGHT</span></td>
+            <td class="note-cell"><strong>ถอดบอร์ดออกจากเครื่องก่อน</strong></td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">iPad Motherboard</div><div class="ic-sub">Thick PCB BGA</div></td>
+            <td style="color:var(--muted);font-size:12px">iPad Air, Pro, Mini</td>
+            <td><span class="temp temp-high">370 – 380</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">100 – 120</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">บอร์ดหนา ต้องความร้อนสูงกว่า iPhone</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SAMSUNG -->
+  <section>
+    <div class="section-title">
+      <h2>🤖 Samsung Galaxy (Exynos / Snapdragon)</h2>
+      <div class="line"></div>
+      <div class="tag">UNDERFILL RISK</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>IC / งาน</th><th>ชิปตัวอย่าง</th><th>อุณหภูมิ (°C)</th><th>ลม</th><th>โหมดลม</th><th>หมายเหตุ</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="ic-name">SMD ทั่วไป</div><div class="ic-sub">Cap / Resistor / Coil</div></td>
+            <td style="color:var(--muted);font-size:12px">0201, 0402 components</td>
+            <td><span class="temp temp-low">260 – 300</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-low"><div class="air-fill"></div></div><span class="air-val">40 – 60</span></div></td>
+            <td><span class="mode-chip mode-straight">STRAIGHT</span></td>
+            <td class="note-cell">ลมต่ำมาก ห้ามปลิว</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">Charging IC / USB</div><div class="ic-sub">Small BGA</div></td>
+            <td style="color:var(--muted);font-size:12px">SM5714, BQ25975</td>
+            <td><span class="temp temp-mid">330 – 345</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-low"><div class="air-fill"></div></div><span class="air-val">60 – 80</span></div></td>
+            <td><span class="mode-chip mode-straight">STRAIGHT</span></td>
+            <td class="note-cell">nozzle เล็ก, Kapton ปิดรอบ</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">PMIC / Power IC</div><div class="ic-sub">BGA Medium</div></td>
+            <td style="color:var(--muted);font-size:12px">S2MPS, MAX77705</td>
+            <td><span class="temp temp-mid">340 – 355</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-mid"><div class="air-fill"></div></div><span class="air-val">80 – 100</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">บอร์ด Samsung มักมี underfill</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">WiFi / BT Combo</div><div class="ic-sub">BGA Medium</div></td>
+            <td style="color:var(--muted);font-size:12px">BCM4375, WCN3998</td>
+            <td><span class="temp temp-mid">340 – 355</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-mid"><div class="air-fill"></div></div><span class="air-val">80 – 100</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">อุ่นก่อน, nozzle กลาง</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">CPU Exynos</div><div class="ic-sub">Large BGA (Underfill)</div></td>
+            <td style="color:var(--muted);font-size:12px">Exynos 990, 2200, 2400</td>
+            <td><span class="temp temp-high">360 – 375</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">100 – 120</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell"><strong>มักมี Underfill</strong> ต้องตัดหรือใช้ Underfill remover</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">CPU Snapdragon (Samsung)</div><div class="ic-sub">Large BGA</div></td>
+            <td style="color:var(--muted);font-size:12px">SD 8 Gen 1, 888, 8 Gen 3</td>
+            <td><span class="temp temp-high">355 – 370</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">95 – 115</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">Preheater ใต้บอร์ด 180–200°C</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">UFS Flash Storage</div><div class="ic-sub">BGA Large</div></td>
+            <td style="color:var(--muted);font-size:12px">KLUDG8UHDB, KLUBG4G1BD</td>
+            <td><span class="temp temp-high">355 – 365</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">90 – 110</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">Curve Mode ลด thermal shock</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">Baseband / Modem</div><div class="ic-sub">BGA Medium-Large</div></td>
+            <td style="color:var(--muted);font-size:12px">Shannon5000, SDX65</td>
+            <td><span class="temp temp-high">355 – 370</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">90 – 110</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">บอร์ด flagship หนา ต้องให้เวลาอุ่น</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">EMI Shield Removal</div><div class="ic-sub">Shield Can</div></td>
+            <td style="color:var(--muted);font-size:12px">EMI shield can</td>
+            <td><span class="temp temp-mid">320 – 340</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-mid"><div class="air-fill"></div></div><span class="air-val">70 – 90</span></div></td>
+            <td><span class="mode-chip mode-either">ANY</span></td>
+            <td class="note-cell">อย่า apply นานเกิน จะโดนชิปรอบๆ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ANDROID -->
+  <section>
+    <div class="section-title">
+      <h2>📱 Android ทั่วไป (Xiaomi / OPPO / Vivo / Huawei)</h2>
+      <div class="line"></div>
+      <div class="tag">MEDIATEK · QUALCOMM · KIRIN</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>IC / งาน</th><th>ชิปตัวอย่าง</th><th>อุณหภูมิ (°C)</th><th>ลม</th><th>โหมดลม</th><th>หมายเหตุ</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="ic-name">SMD / Passive</div><div class="ic-sub">Capacitor, Resistor</div></td>
+            <td style="color:var(--muted);font-size:12px">ทุกรุ่น</td>
+            <td><span class="temp temp-low">260 – 300</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-low"><div class="air-fill"></div></div><span class="air-val">40 – 60</span></div></td>
+            <td><span class="mode-chip mode-straight">STRAIGHT</span></td>
+            <td class="note-cell">ลมต่ำ ระวังปลิว</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">Charging IC</div><div class="ic-sub">BGA Small</div></td>
+            <td style="color:var(--muted);font-size:12px">BQ25600, RT9471, PD controller</td>
+            <td><span class="temp temp-mid">330 – 345</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-low"><div class="air-fill"></div></div><span class="air-val">60 – 75</span></div></td>
+            <td><span class="mode-chip mode-straight">STRAIGHT</span></td>
+            <td class="note-cell">nozzle เล็ก, ลม soft</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">MediaTek Dimensity CPU</div><div class="ic-sub">Large BGA</div></td>
+            <td style="color:var(--muted);font-size:12px">D9000, D8200, MT6893</td>
+            <td><span class="temp temp-high">350 – 365</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">90 – 115</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">Preheater ช่วยลด thermal shock</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">Qualcomm Snapdragon CPU</div><div class="ic-sub">Large BGA</div></td>
+            <td style="color:var(--muted);font-size:12px">SD 778G, 7 Gen 1, 6 Gen 1</td>
+            <td><span class="temp temp-high">350 – 365</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">90 – 110</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">Preheat 200°C ก่อน 60 วิ</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">Kirin / HiSilicon CPU</div><div class="ic-sub">Large BGA (Huawei)</div></td>
+            <td style="color:var(--muted);font-size:12px">Kirin 990, 9000, 9010</td>
+            <td><span class="temp temp-high">355 – 370</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">95 – 115</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">Kirin มักมี underfill แน่น</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">UFS / eMMC Flash</div><div class="ic-sub">BGA Large</div></td>
+            <td style="color:var(--muted);font-size:12px">UFS 3.1, eMMC 5.1</td>
+            <td><span class="temp temp-high">350 – 360</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-high"><div class="air-fill"></div></div><span class="air-val">85 – 105</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">Curve Mode ลดความเสี่ยง data loss</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">WiFi / BT / NFC IC</div><div class="ic-sub">BGA Medium</div></td>
+            <td style="color:var(--muted);font-size:12px">WCN3950, MT7663</td>
+            <td><span class="temp temp-mid">335 – 350</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-mid"><div class="air-fill"></div></div><span class="air-val">80 – 95</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">nozzle กลาง</td>
+          </tr>
+          <tr>
+            <td><div class="ic-name">PMIC / Battery Controller</div><div class="ic-sub">BGA Medium</div></td>
+            <td style="color:var(--muted);font-size:12px">PM8350, MT6360</td>
+            <td><span class="temp temp-mid">335 – 350</span></td>
+            <td><div class="airflow-cell"><div class="air-bar air-mid"><div class="air-fill"></div></div><span class="air-val">80 – 95</span></div></td>
+            <td><span class="mode-chip mode-spiral">SPIRAL</span></td>
+            <td class="note-cell">ระวัง cap ข้างๆ ปลิว</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BGA PROFILE -->
+  <section>
+    <div class="section-title">
+      <h2>📈 BGA Reflow Profile มาตรฐาน</h2>
+      <div class="line"></div>
+      <div class="tag">LEAD-FREE · 4-STAGE</div>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-step ps-1">
+        <div class="ps-num">01</div>
+        <div class="ps-name">PREHEAT</div>
+        <div class="ps-temp">150 – 180°C</div>
+        <div class="ps-time">⏱ 60 – 90 วินาที</div>
+        <div class="ps-desc">อุ่นทั้งบอร์ดให้สม่ำเสมอ ไล่ความชื้น ลด thermal shock ใช้ Preheater ใต้บอร์ดร่วมด้วยได้</div>
+      </div>
+      <div class="profile-step ps-2">
+        <div class="ps-num">02</div>
+        <div class="ps-name">SOAK</div>
+        <div class="ps-temp">180 – 200°C</div>
+        <div class="ps-time">⏱ 30 – 60 วินาที</div>
+        <div class="ps-desc">Flux เริ่มทำงาน กำจัด oxide บน solder ball บอร์ดรับความร้อนเท่ากันทุกจุด</div>
+      </div>
+      <div class="profile-step ps-3">
+        <div class="ps-num">03</div>
+        <div class="ps-name">REFLOW</div>
+        <div class="ps-temp">220 – 250°C</div>
+        <div class="ps-time">⏱ 20 – 40 วินาที</div>
+        <div class="ps-desc">Solder ball ละลาย IC ลอยตัว จับด้วย vacuum หรือ tweezer ทันที อย่าค้างไว้</div>
+      </div>
+      <div class="profile-step ps-4">
+        <div class="ps-num">04</div>
+        <div class="ps-name">COOL DOWN</div>
+        <div class="ps-temp">ลดช้าๆ</div>
+        <div class="ps-time">⏱ natural cool</div>
+        <div class="ps-desc">ห้ามเป่าลมเย็นทันที ปล่อยเย็นเองตามธรรมชาติ ป้องกัน cold solder joint</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOZZLE -->
+  <section>
+    <div class="section-title">
+      <h2>🔩 คู่มือเลือกหัวลม (Nozzle)</h2>
+      <div class="line"></div>
+      <div class="tag">4 NOZZLES INCLUDED</div>
+    </div>
+    <div class="nozzle-grid">
+      <div class="nozzle-card nc-1">
+        <h4>▶ LARGE NOZZLE — หัวใหญ่</h4>
+        <ul>
+          <li>CPU / AP chip (iPhone, Samsung)</li>
+          <li>NAND / UFS Flash storage</li>
+          <li>iPad mainboard BGA ขนาดใหญ่</li>
+          <li>Baseband / Modem BGA</li>
+        </ul>
+      </div>
+      <div class="nozzle-card nc-2">
+        <h4>▶ MEDIUM NOZZLE — หัวกลาง</h4>
+        <ul>
+          <li>WiFi / Bluetooth chip</li>
+          <li>PMIC / Power Management IC</li>
+          <li>RF / PA module</li>
+          <li>BGA ขนาดกลาง ~8×8mm</li>
+        </ul>
+      </div>
+      <div class="nozzle-card nc-3">
+        <h4>▶ SMALL NOZZLE — หัวเล็ก</h4>
+        <ul>
+          <li>Charging IC / USB controller</li>
+          <li>Tristar / Hydra (iPhone)</li>
+          <li>Audio IC, NFC IC</li>
+          <li>BGA ขนาดเล็ก ~4×4mm</li>
+        </ul>
+      </div>
+      <div class="nozzle-card nc-4">
+        <h4>▶ MICRO NOZZLE — หัวจิ๋ว</h4>
+        <ul>
+          <li>Backlight filter / coil 0201</li>
+          <li>SMD component เดี่ยว</li>
+          <li>FPC connector pad repair</li>
+          <li>งานบัดกรีจุดเล็กมาก</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section>
+    <div class="section-title">
+      <h2>💡 เทคนิคจากช่างมืออาชีพ</h2>
+      <div class="line"></div>
+      <div class="tag">PRO TIPS</div>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">⏱️</div>
+        <h4>เป้าหมายคือเวลา ไม่ใช่อุณหภูมิ</h4>
+        <p>ช่างเก่งกำหนดเป้าว่า IC ต้องลอยตัวใน <strong>15–20 วินาที</strong> ถ้าใช้เวลานานกว่านั้น ให้เพิ่ม temp หรือลดระยะ ไม่ใช่รอนานขึ้น</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📡</div>
+        <h4>Spiral vs Straight</h4>
+        <p>ลมหมุนวน (Spiral) นุ่มกว่า ใช้กับ BGA ใหญ่ — ลมตรง (Straight) แม่นยำกว่า ใช้กับชิปเล็กและงาน SMD ที่ต้องการความแม่นยำ</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌀</div>
+        <h4>Curve Mode ของ YCS R1 Pro</h4>
+        <p>ใช้ Curve Mode สำหรับชิปสำคัญอย่าง CPU / NAND ระบบจะ<strong>ปรับกราฟความร้อนอัตโนมัติ</strong> ลด thermal shock ได้ดีกว่าตั้งอุณหภูมิตรงๆ</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔥</div>
+        <h4>Preheater ใต้บอร์ด</h4>
+        <p>ตั้ง preheater ที่ <strong>180°C</strong> ใต้บอร์ดก่อนเสมอ ลด thermal shock ลดเวลา reflow จากด้านบน และลดความเสี่ยงแผ่นทองแดง lift pad</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌡️</div>
+        <h4>Flux คือสิ่งสำคัญ</h4>
+        <p>ทา flux ก่อนเสมอ ช่วยให้ solder ball ละลายสม่ำเสมอ, ป้องกัน oxidation, และทำให้ reflow ที่อุณหภูมิต่ำกว่าได้ผลดีขึ้น</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📏</div>
+        <h4>ระยะห่างหัวลม</h4>
+        <p>ระยะ <strong>2–3cm</strong> เหนือ IC เป็นมาตรฐาน ใกล้เกินความร้อนจ้า ไกลเกินความร้อนไม่ถึง หมุนเป็นวงกลมช้าๆ อย่าค้างจุดเดียว</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KAPTON -->
+  <section>
+    <div class="section-title">
+      <h2>🟡 Kapton Tape Checklist</h2>
+      <div class="line"></div>
+      <div class="tag">ก่อนเริ่มทุกครั้ง</div>
+    </div>
+    <div class="kapton-list" id="kapton">
+      <label class="kapton-item" onclick="toggleCheck(this)"><div class="k-box"></div><span class="k-label">ปิด FPC connector / flex cable รอบบริเวณงาน</span></label>
+      <label class="kapton-item" onclick="toggleCheck(this)"><div class="k-box"></div><span class="k-label">ปิดชิปเล็ก SMD ที่อยู่ติดกับ IC เป้าหมาย</span></label>
+      <label class="kapton-item" onclick="toggleCheck(this)"><div class="k-box"></div><span class="k-label">ปิด coil / inductor ที่อ่อนต่อความร้อน</span></label>
+      <label class="kapton-item" onclick="toggleCheck(this)"><div class="k-box"></div><span class="k-label">ปิด crystal oscillator / TCXO</span></label>
+      <label class="kapton-item" onclick="toggleCheck(this)"><div class="k-box"></div><span class="k-label">ปิด microphone MEMS ถ้าอยู่ใกล้จุดงาน</span></label>
+      <label class="kapton-item" onclick="toggleCheck(this)"><div class="k-box"></div><span class="k-label">ทา flux เพียงพอก่อนเริ่ม reflow</span></label>
+      <label class="kapton-item" onclick="toggleCheck(this)"><div class="k-box"></div><span class="k-label">เปิด Preheater ใต้บอร์ดให้ถึง 180°C แล้ว</span></label>
+      <label class="kapton-item" onclick="toggleCheck(this)"><div class="k-box"></div><span class="k-label">เตรียม vacuum pen หรือ tweezer พร้อมหยิบ IC</span></label>
+      <label class="kapton-item" onclick="toggleCheck(this)"><div class="k-box"></div><span class="k-label">ต่อสายดิน (ESD strap) แล้ว</span></label>
+      <label class="kapton-item" onclick="toggleCheck(this)"><div class="k-box"></div><span class="k-label">เลือก Nozzle ขนาดถูกต้องแล้ว</span></label>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="f-left">คู่มือ <strong>YCS R1 PRO</strong> · อ้างอิงจากช่างซ่อมมืออาชีพและแหล่งข้อมูลมาตรฐาน BGA rework<br>ค่าในตารางเป็นค่าเริ่มต้น — ต้องปรับตามสภาพจริงของเครื่องและบอร์ด</div>
+    <div class="f-right">v1.1 · 2024</div>
+  </div>
+</footer>
+
+<script>
+  function toggleCheck(el) { el.classList.toggle('checked'); }
+</script>
+<a href="index.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:flex;align-items:center;gap:6px;background:rgba(14,30,56,.88);border:1px solid rgba(80,140,255,.35);color:#80b0ff;font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.08em;padding:7px 14px;border-radius:4px;text-decoration:none;backdrop-filter:blur(6px);transition:background .18s;" onmouseover="this.style.background='rgba(28,60,110,.95)'" onmouseout="this.style.background='rgba(14,30,56,.88)'">← BACK</a>
+</body>
+</html>

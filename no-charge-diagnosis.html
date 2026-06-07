@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือวินิจฉัย No Charge — ชาร์จไม่เข้า</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f0f4f8;--card:#fff;--surface:#e8edf5;--border:#cdd5e2;--accent:#1248a0;--accent2:#1c64cc;--green:#14703a;--orange:#b84200;--red:#aa1818;--yellow:#7a5c00;--purple:#5a1e90;--teal:#0e7268;--text:#141c2c;--muted:#596070;--shadow:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05);--mono:'IBM Plex Mono',monospace;--thai:'Sarabun',sans-serif;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--thai);font-size:15px;line-height:1.72;}
+  header{background:linear-gradient(135deg,#0e2810 0%,#1a4020 55%,#0e2010 100%);border-bottom:3px solid #20803a;padding:38px 0 30px;position:relative;overflow:hidden;}
+  header::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 90% at 88% 50%,rgba(32,128,58,.16) 0%,transparent 65%);}
+  .hdr{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(32,128,58,.22);border:1px solid rgba(80,200,120,.35);color:#80e0a0;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:4px 12px;border-radius:2px;margin-bottom:14px;}
+  .badge::before{content:'●';font-size:8px;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5.5vw,58px);letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:6px;}
+  h1 span{color:#80e0a0;}
+  .subtitle{font-size:13.5px;color:#608070;font-family:var(--mono);margin-bottom:24px;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .bpill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:4px;padding:6px 13px;font-size:13px;}
+  .bpill .bl{color:#507060;font-size:10px;font-family:var(--mono);display:block;}
+  .bpill .bv{color:#fff;font-weight:600;font-family:var(--mono);}
+  main{max-width:1100px;margin:0 auto;padding:36px 32px 72px;}
+  .sec{display:flex;align-items:center;gap:12px;margin-bottom:16px;margin-top:44px;}
+  .sec:first-child{margin-top:0;}
+  .sec h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:var(--text);white-space:nowrap;}
+  .sec .ln{flex:1;height:1px;background:var(--border);}
+  .sec .tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;background:var(--surface);padding:2px 8px;border-radius:3px;border:1px solid var(--border);}
+  .warn{background:#fff7f0;border:1px solid #f0c090;border-left:4px solid var(--orange);border-radius:6px;padding:15px 20px;margin-bottom:28px;}
+  .warn .wt{color:var(--orange);font-weight:700;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;margin-bottom:7px;}
+  .warn ul{padding-left:17px;}
+  .warn li{margin-bottom:4px;color:#3a2010;font-size:13.5px;}
+  .warn li strong{color:#1a0800;}
+
+  /* IC CHIP CARDS */
+  .ic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:12px;}
+  @media(max-width:768px){.ic-grid{grid-template-columns:1fr;}}
+  .iccard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--border);}
+  .ic-tri{border-top-color:var(--accent2);}
+  .ic-hyd{border-top-color:var(--green);}
+  .ic-tig{border-top-color:var(--orange);}
+  .icbadge{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.1em;}
+  .ic-tri .icbadge{background:#e8f0fc;color:var(--accent);border:1px solid #a8c8f0;}
+  .ic-hyd .icbadge{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .ic-tig .icbadge{background:#fff0e8;color:var(--orange);border:1px solid #f0b888;}
+  .iccard h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .ic-sub{font-size:12px;color:var(--muted);margin-bottom:10px;}
+  .ic-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0f2f8;font-size:12.5px;}
+  .ic-row:last-of-type{border-bottom:none;}
+  .ic-l{color:var(--muted);font-size:12px;}
+  .ic-v{font-weight:600;font-size:12px;}
+  .iccard p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px;}
+
+  /* FLOWCHART */
+  .flow-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px;}
+  .fn{border-radius:8px;padding:12px 16px;border:1px solid var(--border);background:var(--surface);margin-bottom:0;}
+  .fn-start{background:var(--green);border-color:var(--green);color:#fff;text-align:center;border-radius:24px;}
+  .fn-start .ft{color:#fff;}
+  .fn-check{background:#fff8e6;border-left:4px solid #c09000;}
+  .fn-ok{background:#e6f7ee;border-left:4px solid var(--green);}
+  .fn-bad{background:#ffeaea;border-left:4px solid var(--red);}
+  .fn-warn{background:#fff0e8;border-left:4px solid var(--orange);}
+  .fn-fix{background:#e8f0fc;border-left:4px solid var(--accent);}
+  .fn-end-ok{background:var(--green);border-color:var(--green);text-align:center;border-radius:8px;}
+  .fn-end-bad{background:var(--red);border-color:var(--red);text-align:center;border-radius:8px;}
+  .ft{font-weight:700;font-size:13.5px;color:var(--text);margin-bottom:2px;}
+  .fs{font-size:12px;color:var(--muted);}
+  .fn-end-ok .ft,.fn-end-ok .fs{color:#fff;}
+  .fn-end-bad .ft,.fn-end-bad .fs{color:#fff;}
+  .fn-start .ft,.fn-start .fs{color:rgba(255,255,255,.9);}
+  .arrow-d{display:flex;flex-direction:column;align-items:center;padding:3px 0;}
+  .arrow-d .al{width:1px;height:16px;background:var(--border);}
+  .arrow-d .ah{font-size:12px;color:var(--muted);}
+  .arrow-d .alb{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--surface);padding:1px 6px;border-radius:3px;border:1px solid var(--border);margin-top:2px;}
+  .br{display:grid;gap:10px;margin:4px 0;}
+  .br2{grid-template-columns:1fr 1fr;}
+  .br3{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:680px){.br2,.br3{grid-template-columns:1fr;}}
+  .br-lbl{text-align:center;font-family:var(--mono);font-size:10px;margin-bottom:3px;}
+  .brdiv{display:flex;align-items:center;gap:8px;margin:6px 0;}
+  .brdiv .bl{flex:1;height:1px;background:var(--border);}
+  .brdiv .bt{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--surface);padding:1px 8px;border-radius:20px;border:1px solid var(--border);}
+
+  /* TABLE */
+  .tw{overflow-x:auto;border-radius:8px;border:1px solid var(--border);margin-bottom:12px;box-shadow:var(--shadow);background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead tr{background:#eef2f8;}
+  thead th{padding:10px 15px;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
+  tbody tr{border-bottom:1px solid #edf0f6;transition:background .1s;}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:#f4f8ff;}
+  tbody td{padding:10px 15px;vertical-align:middle;}
+  .ic-n{font-weight:600;color:var(--text);}
+  .ic-s{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
+  .rb{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap;}
+  .rb-ok{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .rb-bad{background:#ffeaea;color:var(--red);border:1px solid #f0a8a8;}
+  .rb-warn{background:#fff8e6;color:var(--yellow);border:1px solid #e0d080;}
+  .note-td{font-size:12px;color:var(--muted);line-height:1.5;}
+  .note-td strong{color:var(--orange);}
+
+  /* TIPS */
+  .tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:768px){.tips-grid{grid-template-columns:1fr;}}
+  .tip-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:17px;box-shadow:var(--shadow);}
+  .tip-icon{font-size:20px;margin-bottom:7px;}
+  .tip-card h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;}
+  .tip-card p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .tip-card p strong{color:var(--accent);}
+  .note-box{background:#fffbe8;border:1px solid #e0d080;border-left:4px solid #c0a000;border-radius:6px;padding:14px 18px;margin-top:12px;font-size:13px;color:#3a3000;line-height:1.6;}
+  .note-box strong{color:#1a1800;}
+  footer{border-top:1px solid var(--border);background:var(--card);padding:18px 32px;}
+  .fi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  footer .fl{font-size:12px;color:var(--muted);}
+  footer .fl strong{color:var(--green);}
+  footer .fr{font-family:var(--mono);font-size:11px;color:#b0b8c8;}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  section,.warn{animation:fu .35s ease both;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div class="badge">DIAGNOSIS GUIDE · NO CHARGE · 2024</div>
+    <h1>วินิจฉัย <span>NO CHARGE</span><br>ชาร์จไม่เข้า</h1>
+    <div class="subtitle">Flow Chart · iPhone & Android · Tristar · Hydra · Tigris · USB-C PD</div>
+    <div class="badge-row">
+      <div class="bpill"><span style="font-size:15px">🔋</span><div><span class="bl">IPHONE</span><span class="bv">Tristar · Hydra · Tigris</span></div></div>
+      <div class="bpill"><span style="font-size:15px">🤖</span><div><span class="bl">ANDROID</span><span class="bv">USB-C PD · Charging IC</span></div></div>
+      <div class="bpill"><span style="font-size:15px">📟</span><div><span class="bl">TOOLS</span><span class="bv">Multimeter + DC Supply</span></div></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="warn">
+    <div class="wt">⚠ ก่อนวินิจฉัย No Charge ทุกครั้ง</div>
+    <ul>
+      <li><strong>ทดสอบ cable + charger ก่อนเสมอ</strong> — เปลี่ยน cable และ adapter ที่รู้ว่าดีก่อน 80% ของเคสที่ลูกค้าคิดว่า "บอร์ดพัง" จบแค่เปลี่ยน cable</li>
+      <li><strong>ทดสอบ charging port ก่อน</strong> — เปลี่ยน port flex ทดสอบ ถ้าไม่หายค่อยไปที่บอร์ด</li>
+      <li><strong>ตรวจน้ำก่อน</strong> — น้ำเข้า port เป็นสาเหตุอันดับ 1 ของ Tristar/Hydra เสีย</li>
+    </ul>
+  </div>
+
+  <!-- IPHONE ICs -->
+  <section>
+    <div class="sec"><h2>🍎 iPhone — Charging ICs ที่ต้องรู้จัก</h2><div class="ln"></div><div class="tag">TRISTAR · HYDRA · TIGRIS</div></div>
+    <div class="ic-grid">
+      <div class="iccard ic-tri">
+        <span class="icbadge">TRISTAR</span>
+        <h3>Tristar (U2)</h3>
+        <div class="ic-sub">iPhone 5 – 7 · Lightning</div>
+        <div class="ic-row"><span class="ic-l">Part</span><span class="ic-v">CBTL1610Axx</span></div>
+        <div class="ic-row"><span class="ic-l">หน้าที่</span><span class="ic-v">USB auth, D+/D– communication</span></div>
+        <div class="ic-row"><span class="ic-l">เสียจาก</span><span class="ic-v">สายถูก, แรงดันกระชาก</span></div>
+        <p>ควบคุม USB protocol ระหว่าง charger กับ iPhone ถ้าเสียจะ: ชาร์จไม่เข้า / แสดง "Accessory not supported" / ไม่ sync กับ iTunes</p>
+      </div>
+      <div class="iccard ic-hyd">
+        <span class="icbadge">HYDRA</span>
+        <h3>Hydra (U2)</h3>
+        <div class="ic-sub">iPhone 8 – 15 · Lightning / USB-C</div>
+        <div class="ic-row"><span class="ic-l">Part</span><span class="ic-v">CBTL1612Axx / CD3215</span></div>
+        <div class="ic-row"><span class="ic-l">หน้าที่</span><span class="ic-v">Tristar + Tigris ในชิปเดียว</span></div>
+        <div class="ic-row"><span class="ic-l">เสียจาก</span><span class="ic-v">สายถูก, น้ำ, ESD</span></div>
+        <p>รวมฟังก์ชัน Tristar และ Tigris เข้าด้วยกัน ถ้าเสียจะ: ชาร์จไม่เข้า / ชาร์จได้แค่ 1% / ไม่รู้จัก charger</p>
+      </div>
+      <div class="iccard ic-tig">
+        <span class="icbadge">TIGRIS</span>
+        <h3>Tigris (U3300)</h3>
+        <div class="ic-sub">iPhone 6s – 7 · Buck Converter</div>
+        <div class="ic-row"><span class="ic-l">หน้าที่</span><span class="ic-v">Buck converter VBUS→VCC_MAIN</span></div>
+        <div class="ic-row"><span class="ic-l">ผลิต</span><span class="ic-v">PP5V0_USB → VCC_MAIN ~3.8V</span></div>
+        <div class="ic-row"><span class="ic-l">เสียจาก</span><span class="ic-v">ไฟกระชาก, overdrive</span></div>
+        <p>แปลง VBUS 5V → VCC_MAIN สำหรับชาร์จแบต ถ้าเสีย: Tristar ทำงาน (รู้จัก charger) แต่แบตไม่ขึ้น</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IPHONE FLOWCHART -->
+  <section>
+    <div class="sec"><h2>📋 Flow — iPhone ชาร์จไม่เข้า</h2><div class="ln"></div><div class="tag">IPHONE DIAGNOSIS</div></div>
+    <div class="flow-wrap">
+      <div class="fn fn-start"><div class="ft">🔋 iPhone ชาร์จไม่เข้า</div><div class="fs">เสียบ charger ไม่มี icon / icon ขึ้นแล้วหาย / ค้างที่ 1%</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="fn fn-check"><div class="ft">ขั้น 1: เปลี่ยน Cable + Adapter ทดสอบ</div><div class="fs">ใช้ MFi certified cable + original Apple adapter หรือที่รู้ว่าดี</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="brdiv"><div class="bl"></div><div class="bt">❓ ชาร์จได้ไหม?</div><div class="bl"></div></div>
+      <div class="br br2" style="margin-bottom:8px">
+        <div><div class="br-lbl" style="color:var(--green)">✓ ชาร์จได้</div><div class="fn fn-end-ok"><div class="ft">✅ แค่สาย/adapter เสีย</div></div></div>
+        <div><div class="br-lbl" style="color:var(--red)">✗ ยังไม่ได้</div><div class="fn fn-bad"><div class="ft">เปลี่ยน Charging Port Flex</div><div class="fs">ทดสอบด้วย port ใหม่</div></div></div>
+      </div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div><div class="alb">ยังไม่ได้หลังเปลี่ยน port</div></div>
+      <div class="fn fn-check"><div class="ft">ขั้น 2: วัด VBUS ที่ Tristar/Hydra Input</div><div class="fs">Multimeter Voltage DC · เสียบ charger · วัดที่ VBUS pin บนบอร์ด (ZXW: ค้น PP_USB_VBUS)</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="brdiv"><div class="bl"></div><div class="bt">❓ วัดได้เท่าไหร่?</div><div class="bl"></div></div>
+      <div class="br br2" style="margin-bottom:8px">
+        <div><div class="br-lbl" style="color:var(--red)">0V</div><div class="fn fn-bad"><div class="ft">ไฟไม่เข้าบอร์ดเลย</div><div class="fs">ตรวจ Fuse บน VBUS line → ตรวจ pad ขาด</div></div></div>
+        <div><div class="br-lbl" style="color:var(--green)">4.9–5.2V</div><div class="fn fn-ok"><div class="ft">VBUS ปกติ → Tristar/Hydra ปัญหา</div><div class="fs">ดำเนินขั้น 3</div></div></div>
+      </div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="fn fn-check"><div class="ft">ขั้น 3: ตรวจ Diode Value บน VBUS pin ของ Tristar/Hydra</div><div class="fs">Multimeter Diode · ดำ=GND · แดง=VBUS pin IC · ค่าปกติ 0.40–0.55V</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="brdiv"><div class="bl"></div><div class="bt">❓ ค่า Diode?</div><div class="bl"></div></div>
+      <div class="br br3">
+        <div><div class="br-lbl" style="color:var(--green)">0.40–0.55V</div><div class="fn fn-ok"><div class="ft">Tristar/Hydra input ปกติ</div><div class="fs">ตรวจ output → Tigris</div></div></div>
+        <div><div class="br-lbl" style="color:var(--red)">0.000</div><div class="fn fn-bad"><div class="ft">Short บน VBUS</div><div class="fs">Tristar/Hydra ตัวใด short → ถอดเปลี่ยน</div></div></div>
+        <div><div class="br-lbl" style="color:var(--purple)">OL</div><div class="fn fn-warn"><div class="ft">Open / IC ตาย</div><div class="fs">Tristar/Hydra ตาย → เปลี่ยน IC</div></div></div>
+      </div>
+      <div class="arrow-d" style="margin-top:8px"><div class="al"></div><div class="ah">▼</div><div class="alb">ถ้า Tristar OK แต่ยังไม่ชาร์จ</div></div>
+      <div class="fn fn-check"><div class="ft">ขั้น 4: วัด Output จาก Tigris (PP5V0_USB → VCC_MAIN)</div><div class="fs">เสียบ charger · วัดที่ C2105 หรือ test point VCC_MAIN · ค่าปกติ ~3.8V</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="br br2">
+        <div><div class="br-lbl" style="color:var(--red)">0V หรือต่ำกว่า 3V</div><div class="fn fn-bad"><div class="ft">Tigris เสีย / ไม่ทำงาน</div><div class="fs">ตรวจ Q2300, L2300, C2300 → ถ้าพัง → เปลี่ยน Tigris</div></div></div>
+        <div><div class="br-lbl" style="color:var(--green)">~3.8V ปกติ</div><div class="fn fn-ok"><div class="ft">Tigris ปกติ → ตรวจ PMIC / แบตเตอรี่</div><div class="fs">อาจเป็น battery authentication หรือ PMIC</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANDROID FLOWCHART -->
+  <section>
+    <div class="sec"><h2>🤖 Flow — Android ชาร์จไม่เข้า (USB-C)</h2><div class="ln"></div><div class="tag">ANDROID · USB-C PD</div></div>
+    <div class="flow-wrap">
+      <div class="fn fn-start"><div class="ft">🔋 Android ชาร์จไม่เข้า</div><div class="fs">Samsung · Xiaomi · OPPO · Huawei</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="fn fn-check"><div class="ft">ขั้น 1: ทดสอบ Cable + Charger + Port</div><div class="fs">เปลี่ยน cable · ทำความสะอาด port · ดูสิ่งสกปรก/pin โค้งใน port</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div><div class="alb">ยังไม่ได้</div></div>
+      <div class="fn fn-check"><div class="ft">ขั้น 2: วัด VBUS ที่ USB-C Connector</div><div class="fs">Multimeter Voltage · เสียบ charger · วัด VBUS pin บน connector · ปกติ 5V (หรือ 9/12V ถ้า PD)</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="brdiv"><div class="bl"></div><div class="bt">❓ มี VBUS ไหม?</div><div class="bl"></div></div>
+      <div class="br br2" style="margin-bottom:8px">
+        <div><div class="br-lbl" style="color:var(--red)">0V</div><div class="fn fn-bad"><div class="ft">ไฟไม่เข้า connector</div><div class="fs">ตรวจ Fuse VBUS → ตรวจ port พัง → เปลี่ยน port</div></div></div>
+        <div><div class="br-lbl" style="color:var(--green)">5V+</div><div class="fn fn-ok"><div class="ft">VBUS OK → ปัญหาใน Charging IC</div><div class="fs">ดำเนินขั้น 3</div></div></div>
+      </div>
+      <div class="fn fn-check"><div class="ft">ขั้น 3: ตรวจ CC Pin (USB-C PD negotiation)</div><div class="fs">CC1/CC2 ต้องมีแรงดัน ~0.5–1.5V เมื่อต่อ charger · ถ้า 0V = CC pin ขาด / Charging IC ปัญหา</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="fn fn-check"><div class="ft">ขั้น 4: ตรวจ Charging IC Diode Value</div><div class="fs">Multimeter Diode · ดำ=GND · แดง=VBUS input ของ Charging IC · ปกติ 0.40–0.55V</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="br br3">
+        <div><div class="br-lbl" style="color:var(--green)">ปกติ</div><div class="fn fn-ok"><div class="ft">IC input OK → ตรวจ output</div><div class="fs">ดู VBAT output ของ IC</div></div></div>
+        <div><div class="br-lbl" style="color:var(--red)">0.000 Short</div><div class="fn fn-bad"><div class="ft">Charging IC Short</div><div class="fs">เปลี่ยน IC (BQ25975, SM5714 ฯลฯ)</div></div></div>
+        <div><div class="br-lbl" style="color:var(--purple)">OL Open</div><div class="fn fn-bad"><div class="ft">IC ตาย / pad ขาด</div><div class="fs">ตรวจ pad → เปลี่ยน IC</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAULT TABLE -->
+  <section>
+    <div class="sec"><h2>📊 ตารางวินิจฉัย No Charge</h2><div class="ln"></div><div class="tag">QUICK REFERENCE</div></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>อาการ</th><th>สิ่งที่วัดได้</th><th>สาเหตุ</th><th>แนวทางแก้</th></tr></thead>
+        <tbody>
+          <tr><td><div class="ic-n">ชาร์จไม่เข้าเลย</div></td><td><span class="rb rb-bad">VBUS = 0V</span></td><td class="note-td">Fuse VBUS ขาด · Port พัง · สาย</td><td style="font-size:12px">ตรวจ fuse → เปลี่ยน port → เปลี่ยน cable</td></tr>
+          <tr><td><div class="ic-n">ขึ้น icon แล้วหาย</div></td><td><span class="rb rb-warn">VBUS OK แต่ไม่คงที่</span></td><td class="note-td">Port contact ไม่ดี · Tristar เริ่มเสีย</td><td style="font-size:12px">เปลี่ยน port → ตรวจ Tristar/Hydra</td></tr>
+          <tr><td><div class="ic-n">ค้างที่ 1% iPhone</div></td><td><span class="rb rb-warn">VBUS OK · Tristar OK</span></td><td class="note-td">Tigris ไม่แปลง VBUS→VCC_MAIN</td><td style="font-size:12px">ตรวจ Tigris output · ตรวจ L2300/Q2300</td></tr>
+          <tr><td><div class="ic-n">"Accessory not supported"</div></td><td><span class="rb rb-bad">D+/D– ไม่ communicate</span></td><td class="note-td">Tristar/Hydra เสีย · สาย non-MFi</td><td style="font-size:12px">เปลี่ยน cable MFi → เปลี่ยน Tristar/Hydra</td></tr>
+          <tr><td><div class="ic-n">ชาร์จช้าผิดปกติ</div></td><td><span class="rb rb-warn">5W แทนที่ควร 25W+</span></td><td class="note-td">CC pin ปัญหา · PD IC fail · cable ไม่ support PD</td><td style="font-size:12px">ทดสอบ cable PD · ตรวจ CC1/CC2 voltage</td></tr>
+          <tr><td><div class="ic-n">Android VBUS OK แต่ไม่ชาร์จ</div></td><td><span class="rb rb-bad">VBAT จาก IC = 0V</span></td><td class="note-td">Charging IC ตาย · coil/filter หาย</td><td style="font-size:12px">ตรวจ diode IC → ถอดเปลี่ยน IC</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>💡 Pro Tips</h2><div class="ln"></div><div class="tag">TECHNICIAN TIPS</div></div>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-icon">🔌</div><h4>Port ไม่ค่อยพัง</h4><p>ร้าน Rossmann Group ระบุว่า <strong>Lightning port แทบไม่เคยเป็นต้นเหตุ</strong> ของ no charge ตัวจริงมักเป็น Tristar/Hydra เสมอ → ทดสอบ port แล้วข้ามไป Tristar ได้เลย</p></div>
+      <div class="tip-card"><div class="tip-icon">💧</div><h4>น้ำ → Tristar เสียก่อนเสมอ</h4><p>น้ำเข้า Lightning port จะถึง Tristar/Hydra ก่อน เพราะอยู่ใกล้ port มากที่สุด ถ้าลูกค้าบอกเคยตกน้ำ <strong>ตรวจ Tristar/Hydra ทันที</strong></p></div>
+      <div class="tip-card"><div class="tip-icon">📱</div><h4>ทดสอบ DC Supply</h4><p>ต่อ DC Supply 5V/1A เข้า VBUS โดยตรง ถ้า IC รับไฟแต่ไม่ชาร์จ = Tigris/Charging IC ปัญหา ถ้า DC Supply แสดง current = charger path ทำงาน = อาจเป็น <strong>battery authentication</strong></p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="fi"><div class="fl">คู่มือ <strong>วินิจฉัย No Charge</strong> · อ้างอิงจาก iFixit, iPad Rehab, Repair Wiki<br>ใช้คู่กับ ZXW Schematic · DT-17N Multimeter · Aifen 3006 DC Supply</div><div class="fr">v1.0 · 2024</div></div></footer>
+<a href="index.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:flex;align-items:center;gap:6px;background:rgba(14,30,56,.88);border:1px solid rgba(80,140,255,.35);color:#80b0ff;font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.08em;padding:7px 14px;border-radius:4px;text-decoration:none;backdrop-filter:blur(6px);transition:background .18s;" onmouseover="this.style.background='rgba(28,60,110,.95)'" onmouseout="this.style.background='rgba(14,30,56,.88)'">← BACK</a>
+</body>
+</html>

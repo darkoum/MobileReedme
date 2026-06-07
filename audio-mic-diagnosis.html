@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือวินิจฉัย Audio / Microphone / Speaker</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f0f4f8;--card:#fff;--surface:#e8edf5;--border:#cdd5e2;--accent:#1248a0;--green:#14703a;--orange:#b84200;--red:#aa1818;--yellow:#7a5c00;--teal:#0e7268;--text:#141c2c;--muted:#596070;--shadow:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05);--mono:'IBM Plex Mono',monospace;--thai:'Sarabun',sans-serif;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--thai);font-size:15px;line-height:1.72;}
+  header{background:linear-gradient(135deg,#001820 0%,#003040 55%,#001820 100%);border-bottom:3px solid #008888;padding:38px 0 30px;position:relative;overflow:hidden;}
+  header::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 90% at 88% 50%,rgba(0,136,136,.16) 0%,transparent 65%);}
+  .hdr{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,136,136,.22);border:1px solid rgba(0,200,200,.35);color:#00d8d8;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:4px 12px;border-radius:2px;margin-bottom:14px;}
+  .badge::before{content:'●';font-size:8px;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,5vw,56px);letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:6px;}
+  h1 span{color:#00d8d8;}
+  .subtitle{font-size:13.5px;color:#406060;font-family:var(--mono);margin-bottom:24px;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .bpill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:4px;padding:6px 13px;font-size:13px;}
+  .bpill .bl{color:#406060;font-size:10px;font-family:var(--mono);display:block;}
+  .bpill .bv{color:#fff;font-weight:600;font-family:var(--mono);}
+  main{max-width:1100px;margin:0 auto;padding:36px 32px 72px;}
+  .sec{display:flex;align-items:center;gap:12px;margin-bottom:16px;margin-top:44px;}
+  .sec:first-child{margin-top:0;}
+  .sec h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:var(--text);white-space:nowrap;}
+  .sec .ln{flex:1;height:1px;background:var(--border);}
+  .sec .tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;background:var(--surface);padding:2px 8px;border-radius:3px;border:1px solid var(--border);}
+  .warn{background:#fff7f0;border:1px solid #f0c090;border-left:4px solid var(--orange);border-radius:6px;padding:15px 20px;margin-bottom:28px;}
+  .warn .wt{color:var(--orange);font-weight:700;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;margin-bottom:7px;}
+  .warn ul{padding-left:17px;}
+  .warn li{margin-bottom:4px;color:#3a2010;font-size:13.5px;}
+  .warn li strong{color:#1a0800;}
+  .comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;}
+  @media(max-width:768px){.comp-grid{grid-template-columns:1fr;}}
+  .ccard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;box-shadow:var(--shadow);border-top:3px solid var(--border);}
+  .c-spk{border-top-color:var(--teal);}
+  .c-mic{border-top-color:var(--orange);}
+  .c-ear{border-top-color:var(--accent);}
+  .c-aud{border-top-color:var(--green);}
+  .cbadge{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:20px;margin-bottom:8px;letter-spacing:.08em;font-weight:700;}
+  .c-spk .cbadge{background:#e6f8f8;color:var(--teal);border:1px solid #a0d8d8;}
+  .c-mic .cbadge{background:#fff0e8;color:var(--orange);border:1px solid #f0b888;}
+  .c-ear .cbadge{background:#e8f0fc;color:var(--accent);border:1px solid #a8c8f0;}
+  .c-aud .cbadge{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .ccard h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;}
+  .ccard p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .tw{overflow-x:auto;border-radius:8px;border:1px solid var(--border);margin-bottom:12px;box-shadow:var(--shadow);background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead tr{background:#eef2f8;}
+  thead th{padding:10px 15px;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
+  tbody tr{border-bottom:1px solid #edf0f6;}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:#f4f8ff;}
+  tbody td{padding:10px 15px;vertical-align:middle;}
+  .ic-n{font-weight:600;color:var(--text);}
+  .ic-s{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
+  .rb{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap;}
+  .rb-ok{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .rb-bad{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+  .rb-warn{background:#fff8e6;color:var(--yellow);border:1px solid #e0d080;}
+  .note-td{font-size:12px;color:var(--muted);line-height:1.5;}
+  .note-td strong{color:var(--orange);}
+  .steps{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:13px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start;}
+  .s-num{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--border);flex-shrink:0;line-height:1;margin-top:1px;}
+  .s-body h4{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:3px;}
+  .s-body p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .s-body p strong{color:var(--text);}
+  .tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:768px){.tips-grid{grid-template-columns:1fr;}}
+  .tip-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:17px;box-shadow:var(--shadow);}
+  .tip-icon{font-size:20px;margin-bottom:7px;}
+  .tip-card h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;}
+  .tip-card p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .tip-card p strong{color:var(--teal);}
+  footer{border-top:1px solid var(--border);background:var(--card);padding:18px 32px;}
+  .fi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  footer .fl{font-size:12px;color:var(--muted);}
+  footer .fl strong{color:var(--teal);}
+  footer .fr{font-family:var(--mono);font-size:11px;color:#b0b8c8;}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  section,.warn{animation:fu .35s ease both;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div class="badge">DIAGNOSIS GUIDE · AUDIO · MIC · SPEAKER · 2024</div>
+    <h1>วินิจฉัย <span>AUDIO</span><br>ไมค์ · ลำโพง · เสียง</h1>
+    <div class="subtitle">Speaker · Earpiece · Microphone · Audio IC · iPhone & Android</div>
+    <div class="badge-row">
+      <div class="bpill"><span style="font-size:15px">🔊</span><div><span class="bl">SPEAKER</span><span class="bv">Bottom + Earpiece</span></div></div>
+      <div class="bpill"><span style="font-size:15px">🎤</span><div><span class="bl">MICROPHONE</span><span class="bv">Bottom + Top MEMS</span></div></div>
+      <div class="bpill"><span style="font-size:15px">🎵</span><div><span class="bl">AUDIO IC</span><span class="bv">Cirrus Logic / Realtek</span></div></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="warn">
+    <div class="wt">⚠ ทดสอบ Software ก่อนซ่อม Hardware</div>
+    <ul>
+      <li><strong>ลอง Volume + Media playback ก่อน</strong> — Silent switch (iPhone) อาจเปิดอยู่ / volume ต่ำ / Bluetooth เปิดแล้วเสียงไปออก BT</li>
+      <li><strong>ทดสอบด้วย Voice Memo / Phone call</strong> — เปิด Voice Memo ทดสอบ mic · โทรออกทดสอบ earpiece ฝั่งตรงข้าม</li>
+      <li><strong>ล้างฝุ่น / น้ำในรูลำโพงก่อน</strong> — ฝุ่นอุดรู speaker เป็นสาเหตุที่พบบ่อยที่สุด</li>
+    </ul>
+  </div>
+
+  <section>
+    <div class="sec"><h2>🔊 ส่วนประกอบ Audio ที่ต้องรู้</h2><div class="ln"></div><div class="tag">AUDIO COMPONENTS</div></div>
+    <div class="comp-grid">
+      <div class="ccard c-spk">
+        <span class="cbadge">LOUDSPEAKER</span>
+        <h3>ลำโพงล่าง (Bottom Speaker)</h3>
+        <p>ลำโพงหลัก เสียงดังมาจากด้านล่าง · ฝุ่น/น้ำเข้าบ่อย · เสียงแหบ/เบา มักเพราะฝุ่น</p>
+      </div>
+      <div class="ccard c-ear">
+        <span class="cbadge">EARPIECE</span>
+        <h3>ลำโพงหู (Earpiece)</h3>
+        <p>ลำโพงบนสำหรับโทรศัพท์ · อยู่ใกล้ Face ID module มาก · ไม่ค่อยเสีย เว้นแต่น้ำเข้า</p>
+      </div>
+      <div class="ccard c-mic">
+        <span class="cbadge">MICROPHONE</span>
+        <h3>ไมโครโฟน MEMS</h3>
+        <p>ไมค์ด้านล่าง (โทรศัพท์) และด้านบน (ยกเลิกเสียงรบกวน) · น้ำทำลายไมค์ได้ง่ายมาก</p>
+      </div>
+      <div class="ccard c-aud">
+        <span class="cbadge">AUDIO IC</span>
+        <h3>Audio IC (Cirrus Logic)</h3>
+        <p>iPhone ใช้ Cirrus Logic CS42xx · ถ้าเสียทำให้ไม่มีเสียงทุกช่องทาง หรือ Error 4013</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>📊 ตารางวินิจฉัยอาการ Audio</h2><div class="ln"></div><div class="tag">FAULT TABLE</div></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>อาการ</th><th>ทดสอบอย่างไร</th><th>สาเหตุ</th><th>แนวทาง</th></tr></thead>
+        <tbody>
+          <tr><td><div class="ic-n">ไม่มีเสียงทุกอย่าง</div><div class="ic-s">Speaker + Earpiece + Ringtone</div></td><td style="font-size:12px">เปิด YouTube · Ring test</td><td class="note-td">Audio IC เสีย · PP1V8_AUDIO short</td><td style="font-size:12px">Diode Audio rail → reflow Audio IC</td></tr>
+          <tr><td><div class="ic-n">ลำโพงไม่มีเสียง (Speaker)</div><div class="ic-s">แต่ Earpiece ได้ยิน</div></td><td style="font-size:12px">เปิด Music · ตรวจ Silent switch</td><td class="note-td">Speaker เสีย · Flex speaker · ฝุ่น</td><td style="font-size:12px">ล้างฝุ่น → เปลี่ยน speaker flex</td></tr>
+          <tr><td><div class="ic-n">เสียงแหบ / บิดเบี้ยว</div></td><td style="font-size:12px">เปิด Music เสียงสูง</td><td class="note-td">ฝุ่น/น้ำใน speaker · membrane ฉีก</td><td style="font-size:12px">ล้างด้วย compressed air → เปลี่ยน</td></tr>
+          <tr><td><div class="ic-n">ไมค์ล่างไม่ทำงาน</div><div class="ic-s">คนโทรไม่ได้ยิน</div></td><td style="font-size:12px">Voice Memo · โทรออก</td><td class="note-td">MEMS Mic เสีย · น้ำ · ฝุ่น · flex</td><td style="font-size:12px">ล้างรูไมค์ → เปลี่ยน flex/MEMS</td></tr>
+          <tr><td><div class="ic-n">ไมค์บนไม่ทำงาน</div><div class="ic-s">เสียงรบกวนตอนบันทึก</div></td><td style="font-size:12px">Video recording เสียง</td><td class="note-td">Top microphone เสีย · น้ำ · cable</td><td style="font-size:12px">ตรวจ top mic flex → เปลี่ยน</td></tr>
+          <tr><td><div class="ic-n">Earpiece ไม่มีเสียงตอนโทร</div></td><td style="font-size:12px">โทรออกแล้วฟัง</td><td class="note-td">Earpiece เสีย · flex · Audio IC</td><td style="font-size:12px">เปลี่ยน earpiece → ตรวจ Audio IC</td></tr>
+          <tr><td><div class="ic-n">เสียง Bluetooth ได้แต่ Speaker ไม่ได้</div></td><td style="font-size:12px">ปิด Bluetooth ทดสอบ</td><td class="note-td">Audio routing SW · Bluetooth stuck</td><td style="font-size:12px">Restart → Settings reset → Audio IC</td></tr>
+          <tr><td><div class="ic-n">หัวต่อหูฟัง 3.5mm ไม่ทำงาน</div></td><td style="font-size:12px">เสียบหูฟัง ทดสอบ</td><td class="note-td">Jack sensor ค้าง · ฝุ่น · เสีย</td><td style="font-size:12px">ล้าง jack → เป่าลม → เปลี่ยน</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>🔬 วิธีวินิจฉัย Audio IC เสีย</h2><div class="ln"></div><div class="tag">AUDIO IC DIAGNOSIS</div></div>
+    <div class="steps">
+      <div class="step"><div class="s-num">01</div><div class="s-body"><h4>ทดสอบทุก audio path</h4><p>Speaker · Earpiece · Microphone · Ringtone · ถ้า <strong>ไม่มีเสียงทุกอย่าง</strong> โอกาสสูงที่ Audio IC เสีย หรือ power rail ของ Audio IC ปัญหา</p></div></div>
+      <div class="step"><div class="s-num">02</div><div class="s-body"><h4>ตรวจ Diode Value บน Audio IC Power Rails</h4><p>ZXW: ค้น PP1V8_AUDIO หรือ AVDD · Multimeter Diode Mode · ค่าปกติ 0.40–0.55V · ถ้า 0.000 = short บน rail นั้น</p></div></div>
+      <div class="step"><div class="s-num">03</div><div class="s-body"><h4>ตรวจ iOS Error ใน Settings</h4><p>iPhone ที่ Audio IC เสียบางครั้งขึ้น <strong>"iPhone needs to cool down"</strong> หรือ Loop Disease (iPhone 7) — ขึ้นเส้น Flashlight/Camera ไม่ได้ · เกิดจาก Audio IC แตกร้าวจาก bending stress</p></div></div>
+      <div class="step"><div class="s-num">04</div><div class="s-body"><h4>iPhone 7 — Audio IC Loop Disease</h4><p>iPhone 7/7+ มีปัญหา Audio IC ร้าวจากการงอตัว ทำให้: <strong>ไมค์ไม่ทำงาน + Flashlight ค้าง + กล้องค้าง + respring วนซ้ำ</strong> ต้องซ่อมด้วยการ underfill / เปลี่ยน Audio IC พร้อม reballing</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>💡 Pro Tips</h2><div class="ln"></div></div>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-icon">🧹</div><h4>ล้างฝุ่นก่อนเสมอ</h4><p>ลำโพงเสียงเบา/แหบ 60% จบด้วยการ<strong>ล้างฝุ่นออกจากรู speaker</strong> ด้วย soft brush + compressed air ก่อนถอดหรือเปลี่ยนอะไร</p></div>
+      <div class="tip-card"><div class="tip-icon">📱</div><h4>iPhone 7 Audio IC Loop</h4><p>ถ้า iPhone 7 มีอาการ Loop Disease ต้อง<strong>ซ่อม Audio IC โดยเฉพาะ</strong> ไม่ใช่แค่เปลี่ยน speaker หรือ mic โดยทั่วไปต้องใช้ underfill + BGA rework</p></div>
+      <div class="tip-card"><div class="tip-icon">💧</div><h4>น้ำทำลาย MEMS Mic ก่อน</h4><p>MEMS Microphone เป็น<strong>ส่วนแรกที่น้ำทำลาย</strong>ในวงจร audio รูไมค์ที่เล็กมากทำให้น้ำกักอยู่ข้างใน ต้องเปลี่ยน MEMS ไม่สามารถล้างให้หายได้</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="fi"><div class="fl">คู่มือ <strong>วินิจฉัย Audio / Microphone / Speaker</strong> · อ้างอิงจาก iFixit, Rossmann Group<br>ใช้คู่กับ ZXW Schematic · DT-17N Multimeter · Water Damage Guide</div><div class="fr">v1.0 · 2024</div></div></footer>
+<a href="index.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:flex;align-items:center;gap:6px;background:rgba(14,30,56,.88);border:1px solid rgba(80,140,255,.35);color:#80b0ff;font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.08em;padding:7px 14px;border-radius:4px;text-decoration:none;backdrop-filter:blur(6px);transition:background .18s;" onmouseover="this.style.background='rgba(28,60,110,.95)'" onmouseout="this.style.background='rgba(14,30,56,.88)'">← BACK</a>
+</body>
+</html>

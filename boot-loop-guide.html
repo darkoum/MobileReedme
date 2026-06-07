@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือวินิจฉัย Boot Loop / Stuck Logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f0f4f8;--card:#fff;--surface:#e8edf5;--border:#cdd5e2;--accent:#1248a0;--green:#14703a;--orange:#b84200;--red:#aa1818;--yellow:#7a5c00;--purple:#5a1e90;--text:#141c2c;--muted:#596070;--shadow:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05);--mono:'IBM Plex Mono',monospace;--thai:'Sarabun',sans-serif;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--thai);font-size:15px;line-height:1.72;}
+  header{background:linear-gradient(135deg,#200a30 0%,#380a50 55%,#1a0828 100%);border-bottom:3px solid #8040c0;padding:38px 0 30px;position:relative;overflow:hidden;}
+  header::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 90% at 88% 50%,rgba(128,64,192,.16) 0%,transparent 65%);}
+  .hdr{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(128,64,192,.22);border:1px solid rgba(180,120,255,.35);color:#c090ff;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:4px 12px;border-radius:2px;margin-bottom:14px;}
+  .badge::before{content:'●';font-size:8px;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,5vw,56px);letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:6px;}
+  h1 span{color:#c090ff;}
+  .subtitle{font-size:13.5px;color:#604080;font-family:var(--mono);margin-bottom:24px;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .bpill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:4px;padding:6px 13px;font-size:13px;}
+  .bpill .bl{color:#506070;font-size:10px;font-family:var(--mono);display:block;}
+  .bpill .bv{color:#fff;font-weight:600;font-family:var(--mono);}
+  main{max-width:1100px;margin:0 auto;padding:36px 32px 72px;}
+  .sec{display:flex;align-items:center;gap:12px;margin-bottom:16px;margin-top:44px;}
+  .sec:first-child{margin-top:0;}
+  .sec h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:var(--text);white-space:nowrap;}
+  .sec .ln{flex:1;height:1px;background:var(--border);}
+  .sec .tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;background:var(--surface);padding:2px 8px;border-radius:3px;border:1px solid var(--border);}
+
+  /* SYMPTOM CARDS */
+  .sym-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;}
+  @media(max-width:768px){.sym-grid{grid-template-columns:1fr;}}
+  .scard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;box-shadow:var(--shadow);border-left:4px solid var(--border);}
+  .sc-stuck{border-left-color:var(--purple);}
+  .sc-loop{border-left-color:var(--orange);}
+  .sc-dfu{border-left-color:var(--accent);}
+  .sc-tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:8px;letter-spacing:.08em;}
+  .sc-stuck .sc-tag{background:#f0eaff;color:var(--purple);border:1px solid #c8a8f0;}
+  .sc-loop .sc-tag{background:#fff0e8;color:var(--orange);border:1px solid #f0b888;}
+  .sc-dfu .sc-tag{background:#e8f0fc;color:var(--accent);border:1px solid #a8c8f0;}
+  .scard h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .scard .sdesc{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:8px;}
+  .scard .scause{font-size:12px;color:var(--muted);padding:8px;background:var(--surface);border-radius:4px;}
+
+  /* FLOW */
+  .flow-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px;}
+  .fn{border-radius:8px;padding:12px 16px;border:1px solid var(--border);background:var(--surface);}
+  .fn-start{background:#5a1e90;border-color:#5a1e90;color:#fff;text-align:center;border-radius:24px;}
+  .fn-check{background:#fff8e6;border-left:4px solid #c09000;}
+  .fn-ok{background:#e6f7ee;border-left:4px solid var(--green);}
+  .fn-bad{background:#ffeaea;border-left:4px solid var(--red);}
+  .fn-warn{background:#fff0e8;border-left:4px solid var(--orange);}
+  .fn-fix{background:#e8f0fc;border-left:4px solid var(--accent);}
+  .fn-end-ok{background:var(--green);border-color:var(--green);text-align:center;border-radius:8px;}
+  .fn-end-bad{background:var(--red);border-color:var(--red);text-align:center;border-radius:8px;}
+  .ft{font-weight:700;font-size:13.5px;color:var(--text);margin-bottom:2px;}
+  .fs{font-size:12px;color:var(--muted);}
+  .fn-start .ft,.fn-start .fs,.fn-end-ok .ft,.fn-end-ok .fs,.fn-end-bad .ft,.fn-end-bad .fs{color:#fff;}
+  .arrow-d{display:flex;flex-direction:column;align-items:center;padding:3px 0;}
+  .arrow-d .al{width:1px;height:16px;background:var(--border);}
+  .arrow-d .ah{font-size:12px;color:var(--muted);}
+  .arrow-d .alb{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--surface);padding:1px 6px;border-radius:3px;border:1px solid var(--border);margin-top:2px;}
+  .br{display:grid;gap:10px;margin:4px 0;}
+  .br2{grid-template-columns:1fr 1fr;}
+  .br3{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:680px){.br2,.br3{grid-template-columns:1fr;}}
+  .br-lbl{text-align:center;font-family:var(--mono);font-size:10px;margin-bottom:3px;}
+  .brdiv{display:flex;align-items:center;gap:8px;margin:6px 0;}
+  .brdiv .bl{flex:1;height:1px;background:var(--border);}
+  .brdiv .bt{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--surface);padding:1px 8px;border-radius:20px;border:1px solid var(--border);}
+
+  /* TABLE */
+  .tw{overflow-x:auto;border-radius:8px;border:1px solid var(--border);margin-bottom:12px;box-shadow:var(--shadow);background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead tr{background:#eef2f8;}
+  thead th{padding:10px 15px;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
+  tbody tr{border-bottom:1px solid #edf0f6;}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:#f4f8ff;}
+  tbody td{padding:10px 15px;vertical-align:middle;}
+  .ic-n{font-weight:600;color:var(--text);}
+  .rb{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap;}
+  .rb-ok{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .rb-bad{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+  .rb-warn{background:#fff8e6;color:var(--yellow);border:1px solid #e0d080;}
+  .rb-sw{background:#e8f0fc;color:var(--accent);border:1px solid #a8c8f0;}
+  .note-td{font-size:12px;color:var(--muted);line-height:1.5;}
+
+  .tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:768px){.tips-grid{grid-template-columns:1fr;}}
+  .tip-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:17px;box-shadow:var(--shadow);}
+  .tip-icon{font-size:20px;margin-bottom:7px;}
+  .tip-card h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;}
+  .tip-card p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .tip-card p strong{color:var(--purple);}
+
+  .warn-box{background:#fff7f0;border:1px solid #f0c090;border-left:4px solid var(--orange);border-radius:6px;padding:15px 20px;margin-bottom:28px;}
+  .warn-box .wt{color:var(--orange);font-weight:700;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;margin-bottom:7px;}
+  .warn-box ul{padding-left:17px;}
+  .warn-box li{margin-bottom:4px;color:#3a2010;font-size:13.5px;}
+  .warn-box li strong{color:#1a0800;}
+  footer{border-top:1px solid var(--border);background:var(--card);padding:18px 32px;}
+  .fi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  footer .fl{font-size:12px;color:var(--muted);}
+  footer .fl strong{color:var(--purple);}
+  footer .fr{font-family:var(--mono);font-size:11px;color:#b0b8c8;}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  section,.warn-box{animation:fu .35s ease both;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div class="badge">DIAGNOSIS GUIDE · BOOT LOOP · 2024</div>
+    <h1>วินิจฉัย <span>BOOT LOOP</span><br>ค้าง Logo / รีบูทวนซ้ำ</h1>
+    <div class="subtitle">Software vs Hardware · NAND · Baseband · DFU · EDL</div>
+    <div class="badge-row">
+      <div class="bpill"><span style="font-size:15px">💾</span><div><span class="bl">HARDWARE</span><span class="bv">NAND · Baseband · PMIC</span></div></div>
+      <div class="bpill"><span style="font-size:15px">💻</span><div><span class="bl">SOFTWARE</span><span class="bv">DFU · EDL · Flash</span></div></div>
+      <div class="bpill"><span style="font-size:15px">📟</span><div><span class="bl">DIAGNOSIS</span><span class="bv">DC Supply mA pattern</span></div></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="warn-box">
+    <div class="wt">💡 Software ก่อน Hardware เสมอ</div>
+    <ul>
+      <li><strong>ลอง DFU restore ก่อนแตะบอร์ด</strong> — Boot loop 40–50% จบด้วย software restore ไม่ต้องซ่อมอะไร</li>
+      <li><strong>DC Supply บอกได้ทันที</strong> — ดูกระแส boot pattern ว่าตกตอน stage ไหน = รู้ได้ทันทีว่าปัญหาอยู่ที่ชิปไหน</li>
+      <li><strong>NAND vs Baseband</strong> — 2 ตัวนี้เป็นสาเหตุหลักของ boot loop hardware 80% ของเคสทั้งหมด</li>
+    </ul>
+  </div>
+
+  <!-- SYMPTOM TYPES -->
+  <section>
+    <div class="sec"><h2>🔍 ประเภทอาการ</h2><div class="ln"></div><div class="tag">SYMPTOM TYPES</div></div>
+    <div class="sym-grid">
+      <div class="scard sc-stuck">
+        <span class="sc-tag">STUCK LOGO</span>
+        <h3>ค้างที่ Logo</h3>
+        <div class="sdesc">เปิดเครื่องได้ ขึ้น Logo แต่ไม่ผ่านไป Home Screen ค้างอยู่อย่างนั้น</div>
+        <div class="scause">สาเหตุ: NAND corrupt · Bootloader fail · Baseband issue · Long screw damage</div>
+      </div>
+      <div class="scard sc-loop">
+        <span class="sc-tag">BOOT LOOP</span>
+        <h3>รีบูทวนซ้ำ</h3>
+        <div class="sdesc">เปิดเครื่อง Logo ขึ้นแล้วดับ แล้วเปิดใหม่ วนซ้ำไม่หยุด</div>
+        <div class="scause">สาเหตุ: OS corrupt · PMIC instability · WiFi/Baseband crash · NAND bad sector</div>
+      </div>
+      <div class="scard sc-dfu">
+        <span class="sc-tag">DFU / RECOVERY</span>
+        <h3>ติด DFU / Recovery</h3>
+        <div class="sdesc">เปิดขึ้น iTunes/Finder เห็นเครื่องแต่บูทปกติไม่ได้ · Error 4013/4014</div>
+        <div class="scause">สาเหตุ: NAND fail · Baseband firmware · PP3V0_NAND short</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOWCHART -->
+  <section>
+    <div class="sec"><h2>📋 Flow — วินิจฉัย Boot Loop / Stuck Logo</h2><div class="ln"></div><div class="tag">DIAGNOSIS FLOW</div></div>
+    <div class="flow-wrap">
+      <div class="fn fn-start"><div class="ft">🔄 Boot Loop / ค้าง Logo</div><div class="fs">เปิดไม่ผ่าน / รีบูทซ้ำ</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="fn fn-check"><div class="ft">ขั้น 1: ลอง DFU Restore (iPhone) / EDL Flash (Android)</div><div class="fs">iPhone: iTunes/Finder DFU mode → Restore · Android: SP Flash Tool / QFIL · ถ้าสำเร็จ = Software ปัญหา</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="brdiv"><div class="bl"></div><div class="bt">❓ Restore สำเร็จไหม?</div><div class="bl"></div></div>
+      <div class="br br2" style="margin-bottom:8px">
+        <div><div class="br-lbl" style="color:var(--green)">✓ สำเร็จ</div><div class="fn fn-end-ok"><div class="ft">✅ Software เสีย — จบแล้ว</div></div></div>
+        <div><div class="br-lbl" style="color:var(--red)">✗ Error / ไม่เห็น device</div><div class="fn fn-bad"><div class="ft">Hardware ปัญหา → ขั้น 2</div></div></div>
+      </div>
+      <div class="fn fn-check"><div class="ft">ขั้น 2: ต่อ DC Supply อ่าน Boot Pattern</div><div class="fs">3.80V / 0.5A limit · สังเกตกระแส Boot ขึ้นแล้วตกที่ stage ไหน</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="brdiv"><div class="bl"></div><div class="bt">❓ กระแสตกตอนไหน?</div><div class="bl"></div></div>
+      <div class="br br3" style="margin-bottom:8px">
+        <div><div class="br-lbl" style="color:var(--orange)">ตกที่ 80–150mA<br><small>ก่อน Logo</small></div><div class="fn fn-warn"><div class="ft">PMIC / Power Issue</div><div class="fs">ตรวจ PMIC output rails</div></div></div>
+        <div><div class="br-lbl" style="color:var(--red)">ค้างที่ 250mA<br><small>Boot loader stuck</small></div><div class="fn fn-bad"><div class="ft">NAND ปัญหา</div><div class="fs">ตรวจ PP3V0_NAND diode</div></div></div>
+        <div><div class="br-lbl" style="color:var(--purple)">ตกตอน 400–500mA<br><small>หลัง Logo ขึ้น</small></div><div class="fn fn-warn"><div class="ft">WiFi / Baseband crash</div><div class="fs">ถอด WiFi/BB ทดสอบ</div></div></div>
+      </div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div><div class="alb">NAND path</div></div>
+      <div class="fn fn-check"><div class="ft">ขั้น 3: ตรวจ NAND Rails Diode Value</div><div class="fs">iPhone: PP3V0_NAND · PP0V9_NAND · Android: VDD_IO · VCC_EMMC · ค่าปกติ 0.35–0.55V</div></div>
+      <div class="arrow-d"><div class="al"></div><div class="ah">▼</div></div>
+      <div class="br br2">
+        <div><div class="br-lbl" style="color:var(--red)">0.000 Short</div><div class="fn fn-bad"><div class="ft">NAND Rail Short</div><div class="fs">ถอด NAND → ตรวจ Diode ใหม่ · ถ้าหาย = NAND ตาย</div></div></div>
+        <div><div class="br-lbl" style="color:var(--green)">ปกติ</div><div class="fn fn-ok"><div class="ft">NAND Rail OK → ตรวจ Baseband</div><div class="fs">ถอด Baseband → ลอง boot ดู</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK TABLE -->
+  <section>
+    <div class="sec"><h2>📊 ตาราง Boot Stage — กระแส vs สาเหตุ</h2><div class="ln"></div><div class="tag">BOOT PATTERN TABLE</div></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>กระแส pattern</th><th>Stage</th><th>สาเหตุที่น่าจะเป็น</th><th>วิธีตรวจ</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rb rb-warn">ค้าง 250mA</span></td><td style="font-size:12px">Bootloader stuck</td><td class="note-td">NAND fail · PP3V0_NAND short</td><td style="font-size:12px">Diode PP3V0_NAND → ถอด NAND</td></tr>
+          <tr><td><span class="rb rb-warn">ขึ้นแล้วตก ตอน 400mA</span></td><td style="font-size:12px">OS loading crash</td><td class="note-td">WiFi IC crash · Baseband fail</td><td style="font-size:12px">ถอด WiFi ทดสอบ boot</td></tr>
+          <tr><td><span class="rb rb-bad">Error 4013 iTunes</span></td><td style="font-size:12px">DFU fail</td><td class="note-td">NAND write fail · PP3V0_NAND issue</td><td style="font-size:12px">Diode NAND rails</td></tr>
+          <tr><td><span class="rb rb-bad">Error 4014 iTunes</span></td><td style="font-size:12px">NAND communication</td><td class="note-td">NAND bad · SoC-NAND line issue</td><td style="font-size:12px">ตรวจ NAND data lines diode</td></tr>
+          <tr><td><span class="rb rb-sw">Boot loop ทุก 3–5 วิ</span></td><td style="font-size:12px">OS crash</td><td class="note-td">Software corrupt เท่านั้น</td><td style="font-size:12px">DFU restore → จบ</td></tr>
+          <tr><td><span class="rb rb-bad">ค้างแค่หน้า Logo</span></td><td style="font-size:12px">Baseband init fail</td><td class="note-td">Baseband modem crash · BB firmware</td><td style="font-size:12px">ถอด Baseband → boot test</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>💡 Pro Tips</h2><div class="ln"></div></div>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-icon">💻</div><h4>Software ก่อนเสมอ</h4><p>ลอง DFU/EDL restore ก่อนแตะบอร์ดทุกครั้ง ประหยัดเวลา 30 นาที และถ้า software แก้ได้ก็ไม่เสี่ยงทำลายบอร์ดด้วย hot air โดยเปล่าประโยชน์</p></div>
+      <div class="tip-card"><div class="tip-icon">📊</div><h4>อ่าน Boot Pattern</h4><p>DC Supply คือ "ECG" ของบอร์ด กระแสที่ตกใน stage ไหน บอกได้ทันทีว่าชิปไหนปัญหา <strong>จดบันทึก mA ที่ตกไว้</strong> เพื่อวิเคราะห์</p></div>
+      <div class="tip-card"><div class="tip-icon">📡</div><h4>WiFi IC มักเป็นต้นเหตุ Boot Loop</h4><p>Boot loop ที่เกิดตอน 400–500mA มักเป็น WiFi IC crash ลอง <strong>ถอด WiFi IC</strong> แล้ว boot ดู — ถ้าผ่านได้เลย = WiFi IC พัง</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="fi"><div class="fl">คู่มือ <strong>วินิจฉัย Boot Loop / Stuck Logo</strong> · อ้างอิงจาก iFixit, iPad Rehab, Rossmann Group<br>ใช้คู่กับ Aifen 3006 DC Supply · DT-17N Multimeter · ZXW Schematic</div><div class="fr">v1.0 · 2024</div></div></footer>
+<a href="index.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:flex;align-items:center;gap:6px;background:rgba(14,30,56,.88);border:1px solid rgba(80,140,255,.35);color:#80b0ff;font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.08em;padding:7px 14px;border-radius:4px;text-decoration:none;backdrop-filter:blur(6px);transition:background .18s;" onmouseover="this.style.background='rgba(28,60,110,.95)'" onmouseout="this.style.background='rgba(14,30,56,.88)'">← BACK</a>
+</body>
+</html>

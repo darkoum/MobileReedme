@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือ Flux & Solder Paste — ช่างซ่อมมือถือ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f0f4f8;--card:#fff;--surface:#e8edf5;--border:#cdd5e2;
+    --accent:#1248a0;--accent2:#1c64cc;
+    --green:#14703a;--teal:#0e7268;--orange:#b84200;--red:#aa1818;
+    --yellow:#7a5c00;--purple:#5a1e90;--amber:#8a5c00;
+    --text:#141c2c;--muted:#596070;
+    --shadow:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05);
+    --mono:'IBM Plex Mono',monospace;--thai:'Sarabun',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--thai);font-size:15px;line-height:1.72;}
+
+  /* HEADER */
+  header{
+    background:linear-gradient(135deg,#1a1000 0%,#2e1c00 55%,#1a0e00 100%);
+    border-bottom:3px solid #c07020;padding:38px 0 30px;
+    position:relative;overflow:hidden;
+  }
+  header::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 55% 90% at 85% 50%,rgba(192,112,32,.18) 0%,transparent 65%),
+      radial-gradient(ellipse 35% 55% at 8% 80%,rgba(20,112,58,.09) 0%,transparent 60%);
+  }
+  .hdr{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(192,112,32,.22);border:1px solid rgba(255,180,80,.35);
+    color:#ffb060;font-family:var(--mono);font-size:11px;
+    letter-spacing:.12em;padding:4px 12px;border-radius:2px;margin-bottom:14px;
+  }
+  .badge::before{content:'●';font-size:8px;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5.5vw,58px);
+     letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:6px;}
+  h1 span{color:#ffcc70;}
+  .subtitle{font-size:13.5px;color:#806040;font-family:var(--mono);margin-bottom:24px;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .bpill{display:flex;align-items:center;gap:8px;
+      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+      border-radius:4px;padding:6px 13px;font-size:13px;}
+  .bpill .bl{color:#806040;font-size:10px;font-family:var(--mono);display:block;}
+  .bpill .bv{color:#fff;font-weight:600;font-family:var(--mono);}
+
+  main{max-width:1100px;margin:0 auto;padding:36px 32px 72px;}
+
+  .sec{display:flex;align-items:center;gap:12px;margin-bottom:16px;margin-top:44px;}
+  .sec:first-child{margin-top:0;}
+  .sec h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:var(--text);white-space:nowrap;}
+  .sec .ln{flex:1;height:1px;background:var(--border);}
+  .sec .tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;
+            background:var(--surface);padding:2px 8px;border-radius:3px;border:1px solid var(--border);}
+
+  .warn{background:#fff7f0;border:1px solid #f0c090;border-left:4px solid var(--orange);
+        border-radius:6px;padding:15px 20px;margin-bottom:28px;}
+  .warn .wt{color:var(--orange);font-weight:700;font-family:var(--mono);
+            font-size:11.5px;letter-spacing:.1em;margin-bottom:7px;}
+  .warn ul{padding-left:17px;}
+  .warn li{margin-bottom:4px;color:#3a2010;font-size:13.5px;}
+  .warn li strong{color:#1a0800;}
+
+  /* FLUX TYPE CARDS */
+  .flux-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:12px;}
+  @media(max-width:768px){.flux-grid{grid-template-columns:1fr;}}
+  .fcard{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:20px;box-shadow:var(--shadow);
+    border-top:4px solid var(--border);position:relative;overflow:hidden;
+  }
+  .fcard::before{
+    content:'';position:absolute;top:0;right:0;width:60px;height:60px;
+    border-radius:0 0 0 60px;opacity:.06;
+  }
+  .fc-nc{border-top-color:#1c64cc;}  .fc-nc::before{background:#1c64cc;}
+  .fc-rma{border-top-color:#c07020;} .fc-rma::before{background:#c07020;}
+  .fc-ra{border-top-color:var(--red);} .fc-ra::before{background:var(--red);}
+
+  .fc-badge{
+    display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;
+    padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.1em;
+  }
+  .fc-nc   .fc-badge{background:#e8f0fc;color:var(--accent);border:1px solid #a8c8f0;}
+  .fc-rma  .fc-badge{background:#fff2e0;color:#8a5000;border:1px solid #e8b870;}
+  .fc-ra   .fc-badge{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+
+  .fcard h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .fc-thai{font-size:13px;color:var(--muted);margin-bottom:12px;}
+
+  .prop-row{display:flex;justify-content:space-between;align-items:center;
+            padding:5px 0;border-bottom:1px solid #f0f2f8;font-size:13px;}
+  .prop-row:last-of-type{border-bottom:none;}
+  .prop-label{color:var(--muted);font-size:12px;}
+  .prop-val{font-weight:600;font-size:12px;}
+
+  .star-row{display:flex;gap:3px;margin:4px 0;}
+  .star{width:10px;height:10px;border-radius:2px;background:var(--border);}
+  .star.on{background:currentColor;}
+
+  .fc-use{
+    margin-top:12px;background:var(--surface);border-radius:6px;padding:10px 12px;
+    font-size:12.5px;color:var(--muted);line-height:1.6;
+  }
+  .fc-use strong{color:var(--text);}
+
+  .rec-badge{
+    display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 7px;
+    border-radius:3px;margin-top:8px;
+  }
+  .rec-best{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .rec-ok{background:#fdf6e0;color:var(--yellow);border:1px solid #e0d090;}
+  .rec-adv{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+
+  /* BRAND CARDS */
+  .brand-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px;}
+  @media(max-width:600px){.brand-grid{grid-template-columns:1fr;}}
+  .bcard{
+    background:var(--card);border:1px solid var(--border);border-radius:8px;
+    padding:18px;box-shadow:var(--shadow);
+  }
+  .bcard-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+  .brand-dot{
+    width:40px;height:40px;border-radius:8px;display:flex;align-items:center;
+    justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;
+    flex-shrink:0;
+  }
+  .bd-amber{background:#fff2e0;color:#8a5000;border:1px solid #e8b870;}
+  .bd-blue{background:#e8f0fc;color:var(--accent);border:1px solid #a8c8f0;}
+  .bd-green{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .bd-purple{background:#f0eaff;color:var(--purple);border:1px solid #c8a8f0;}
+
+  .bcard h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px;}
+  .bcard .bsub{font-size:12px;color:var(--muted);}
+  .bcard .btype{
+    display:inline-block;font-family:var(--mono);font-size:10px;
+    padding:2px 7px;border-radius:3px;margin-bottom:8px;
+  }
+  .bcard ul{list-style:none;padding:0;}
+  .bcard li{font-size:12.5px;color:var(--muted);padding:4px 0;
+            border-bottom:1px solid #f0f2f8;display:flex;gap:7px;align-items:baseline;}
+  .bcard li:last-child{border-bottom:none;}
+  .bcard li::before{content:'▸';font-size:9px;flex-shrink:0;}
+  .bcard li::before{color:var(--amber);}
+  .bpro::before{color:var(--green) !important;}
+  .bcon::before{color:var(--red) !important;}
+
+  /* SOLDER PASTE SECTION */
+  .paste-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px;}
+  @media(max-width:650px){.paste-grid{grid-template-columns:1fr;}}
+  .paste-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;box-shadow:var(--shadow);}
+  .paste-card h4{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:12px;}
+  .paste-spec{display:flex;flex-direction:column;gap:6px;}
+  .ps-row{display:flex;justify-content:space-between;align-items:center;
+          padding:5px 0;border-bottom:1px solid #f0f2f8;font-size:13px;}
+  .ps-row:last-child{border-bottom:none;}
+  .ps-l{color:var(--muted);font-size:12px;}
+  .ps-v{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--text);}
+
+  /* APPLICATION STEP */
+  .app-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;}
+  .astep{
+    background:var(--card);border:1px solid var(--border);border-radius:8px;
+    padding:15px 18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start;
+  }
+  .as-num{
+    font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--border);
+    flex-shrink:0;line-height:1;margin-top:2px;
+  }
+  .as-body h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .as-body p{font-size:13px;color:var(--muted);line-height:1.6;}
+  .as-body p strong{color:var(--text);}
+  .as-tag{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:3px;margin-bottom:5px;}
+  .at-flux{background:#e8f0fc;color:var(--accent);border:1px solid #b0c8f0;}
+  .at-paste{background:#fff2e0;color:#8a5000;border:1px solid #e8b870;}
+  .at-clean{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .at-warn{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+
+  /* CHOICE TABLE */
+  .tw{overflow-x:auto;border-radius:8px;border:1px solid var(--border);
+      margin-bottom:12px;box-shadow:var(--shadow);background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead tr{background:#eef2f8;}
+  thead th{padding:10px 15px;text-align:left;font-family:var(--mono);
+           font-size:10px;letter-spacing:.1em;color:var(--muted);
+           border-bottom:1px solid var(--border);white-space:nowrap;}
+  tbody tr{border-bottom:1px solid #edf0f6;transition:background .1s;}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:#f4f8ff;}
+  tbody td{padding:10px 15px;vertical-align:middle;}
+  .ic{font-weight:600;color:var(--text);}
+  .ic-s{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
+  .rb{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap;}
+  .rb-nc{background:#e8f0fc;color:var(--accent);border:1px solid #a8c8f0;}
+  .rb-rma{background:#fff2e0;color:#8a5000;border:1px solid #e8b870;}
+  .rb-ra{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+  .rb-paste{background:#f0eaff;color:var(--purple);border:1px solid #c8a8f0;}
+  .rb-ok{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .rb-bad{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+  .note-td{font-size:12px;color:var(--muted);line-height:1.5;}
+  .note-td strong{color:var(--orange);}
+
+  /* TROUBLE TABLE */
+  .trouble-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+  @media(max-width:650px){.trouble-grid{grid-template-columns:1fr;}}
+  .tcard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;box-shadow:var(--shadow);}
+  .tcard h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .tcard p,.tcard li{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .tcard ul{padding-left:16px;}
+  .tcard li{margin-bottom:3px;}
+
+  /* TIPS */
+  .tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:768px){.tips-grid{grid-template-columns:1fr;}}
+  .tip-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:17px;box-shadow:var(--shadow);}
+  .tip-icon{font-size:20px;margin-bottom:7px;}
+  .tip-card h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;}
+  .tip-card p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .tip-card p strong{color:var(--accent);}
+
+  /* STORAGE */
+  .storage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:700px){.storage-grid{grid-template-columns:1fr;}}
+  .scard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;box-shadow:var(--shadow);}
+  .scard-icon{font-size:24px;margin-bottom:8px;}
+  .scard h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;}
+  .scard p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .scard p strong{color:var(--text);}
+
+  .note-box{background:#fffbe8;border:1px solid #e0d080;border-left:4px solid #c0a000;
+            border-radius:6px;padding:14px 18px;margin-top:12px;font-size:13px;color:#3a3000;line-height:1.6;}
+  .note-box strong{color:#1a1800;}
+
+  footer{border-top:1px solid var(--border);background:var(--card);padding:18px 32px;}
+  .fi{max-width:1100px;margin:0 auto;display:flex;align-items:center;
+      justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  footer .fl{font-size:12px;color:var(--muted);}
+  footer .fl strong{color:var(--amber);}
+  footer .fr{font-family:var(--mono);font-size:11px;color:#b0b8c8;}
+
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  section,.warn{animation:fu .35s ease both;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="badge">PROFESSIONAL REPAIR GUIDE · FLUX & SOLDER PASTE · 2024</div>
+    <h1>FLUX &amp; <span>SOLDER PASTE</span><br>COMPLETE GUIDE</h1>
+    <div class="subtitle">เลือก Flux ให้ถูกงาน · วิธีทา · วิธีทำความสะอาด · Solder Paste BGA</div>
+    <div class="badge-row">
+      <div class="bpill"><span style="font-size:15px">🧪</span><div><span class="bl">FLUX TYPES</span><span class="bv">No-Clean · RMA · RA</span></div></div>
+      <div class="bpill"><span style="font-size:15px">⚗️</span><div><span class="bl">SOLDER PASTE</span><span class="bv">SAC305 Lead-Free</span></div></div>
+      <div class="bpill"><span style="font-size:15px">🧴</span><div><span class="bl">CLEANING</span><span class="bv">IPA 99%</span></div></div>
+      <div class="bpill"><span style="font-size:15px">❄️</span><div><span class="bl">STORAGE</span><span class="bv">2–10°C Fridge</span></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- WHY FLUX MATTERS -->
+  <div class="warn">
+    <div class="wt">⚡ ทำไม Flux ถึงสำคัญ — ช่างมือใหม่มักข้ามขั้นตอนนี้</div>
+    <ul>
+      <li><strong>ทุก pad และ pin มี oxide ปกคลุม</strong> — เมื่อทองแดงสัมผัสอากาศจะเกิด oxidation ทันที Flux ทำหน้าที่กำจัด oxide ให้ดีบุกไหลเข้าสู่ pad ได้</li>
+      <li><strong>ไม่มี Flux = ดีบุกไม่ยึด</strong> — ดีบุก "นั่งทับ" บน pad แต่ไม่ได้ wetting จริง joint ดูดีตอนทำ แต่เปราะและหลุดง่าย</li>
+      <li><strong>Flux มากเกินก็มีปัญหา</strong> — ทา flux มากเกินทำให้กระเด็น ทิ้งคราบ และอาจทำให้เกิด leakage current ระหว่าง pin</li>
+      <li><strong>ต้องทำความสะอาดหลังบัดกรีเสมอ</strong> — แม้แต่ No-Clean flux ก็ควรล้างออก โดยเฉพาะบนบอร์ดที่ precision สูง</li>
+    </ul>
+  </div>
+
+  <!-- FLUX SCIENCE -->
+  <section>
+    <div class="sec"><h2>🔬 Flux ทำงานอย่างไร</h2><div class="ln"></div><div class="tag">HOW FLUX WORKS</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px">
+      <div class="paste-card">
+        <h4 style="color:var(--accent)">▶ STEP 1 — ACTIVATE</h4>
+        <div class="paste-spec">
+          <div style="font-size:13px;color:var(--muted);line-height:1.7">
+            เมื่อ Flux โดนความร้อน <strong style="color:var(--text)">150–200°C</strong> สารกรดใน Flux จะ activate ทำปฏิกิริยากับ oxide (CuO) บน pad ให้กลายเป็นสาร complex ที่ละลายน้ำได้
+          </div>
+        </div>
+      </div>
+      <div class="paste-card">
+        <h4 style="color:var(--amber)">▶ STEP 2 — CLEAN & WET</h4>
+        <div class="paste-spec">
+          <div style="font-size:13px;color:var(--muted);line-height:1.7">
+            Surface ที่สะอาดทำให้ดีบุก <strong style="color:var(--text)">"wetting"</strong> ดีขึ้น — ดีบุกไหลแผ่คลุม pad อย่างสม่ำเสมอ สร้าง intermetallic bond ที่แข็งแรง
+          </div>
+        </div>
+      </div>
+      <div class="paste-card">
+        <h4 style="color:var(--green)">▶ STEP 3 — PROTECT</h4>
+        <div class="paste-spec">
+          <div style="font-size:13px;color:var(--muted);line-height:1.7">
+            Flux ยัง <strong style="color:var(--text)">ป้องกัน re-oxidation</strong> ขณะบัดกรี โดยสร้างชั้นปกป้อง surface ไว้จนกว่าดีบุกจะแข็งตัว
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLUX TYPES -->
+  <section>
+    <div class="sec"><h2>🧪 ประเภท Flux — เลือกให้ถูกงาน</h2><div class="ln"></div><div class="tag">FLUX TYPES</div></div>
+    <div class="flux-grid">
+
+      <!-- NO-CLEAN -->
+      <div class="fcard fc-nc">
+        <span class="fc-badge">NO-CLEAN</span>
+        <h3>No-Clean Flux</h3>
+        <div class="fc-thai">ไม่ต้องล้าง (แต่ควรล้าง)</div>
+        <div class="prop-row">
+          <span class="prop-label">Activity Level</span>
+          <span class="prop-val" style="color:var(--accent)">
+            <span class="star-row" style="color:var(--accent)">
+              <span class="star on"></span><span class="star on"></span><span class="star"></span><span class="star"></span><span class="star"></span>
+            </span>
+          </span>
+        </div>
+        <div class="prop-row">
+          <span class="prop-label">Residue หลังบัดกรี</span>
+          <span class="prop-val" style="color:var(--green);font-size:12px">น้อยมาก / ใสไม่มีสี</span>
+        </div>
+        <div class="prop-row">
+          <span class="prop-label">ต้องล้างไหม?</span>
+          <span class="prop-val" style="color:var(--green);font-size:12px">ไม่บังคับ (แต่ควรล้าง)</span>
+        </div>
+        <div class="prop-row">
+          <span class="prop-label">ทำงานกับ Oxidation</span>
+          <span class="prop-val" style="color:var(--muted);font-size:12px">เบา–ปานกลาง</span>
+        </div>
+        <div class="fc-use">
+          <strong>ใช้กับ:</strong> งาน BGA reflow / reball · jumper wire · SMD ทั่วไป · pad ที่สะอาดดี · งานที่ต้องการ residue น้อย
+        </div>
+        <span class="rec-badge rec-best">⭐ แนะนำสำหรับงานทั่วไป</span>
+      </div>
+
+      <!-- RMA -->
+      <div class="fcard fc-rma">
+        <span class="fc-badge">RMA</span>
+        <h3>Rosin Mildly Activated</h3>
+        <div class="fc-thai">Rosin + activator เล็กน้อย</div>
+        <div class="prop-row">
+          <span class="prop-label">Activity Level</span>
+          <span class="prop-val">
+            <span class="star-row" style="color:#c07020">
+              <span class="star on"></span><span class="star on"></span><span class="star on"></span><span class="star"></span><span class="star"></span>
+            </span>
+          </span>
+        </div>
+        <div class="prop-row">
+          <span class="prop-label">Residue หลังบัดกรี</span>
+          <span class="prop-val" style="color:#8a5000;font-size:12px">เหลืองอ่อน / sticky เล็กน้อย</span>
+        </div>
+        <div class="prop-row">
+          <span class="prop-label">ต้องล้างไหม?</span>
+          <span class="prop-val" style="color:#8a5000;font-size:12px">แนะนำล้าง</span>
+        </div>
+        <div class="prop-row">
+          <span class="prop-label">ทำงานกับ Oxidation</span>
+          <span class="prop-val" style="color:var(--text);font-size:12px">ปานกลาง–ดี</span>
+        </div>
+        <div class="fc-use">
+          <strong>ใช้กับ:</strong> pad ที่มี oxidation พอสมควร · งานที่ต้องการ activity สูงขึ้น · lex braid ดูดดีบุก · connector ที่เก่า
+        </div>
+        <span class="rec-badge rec-ok">✓ ใช้ได้ดี ต้องล้าง</span>
+      </div>
+
+      <!-- RA -->
+      <div class="fcard fc-ra">
+        <span class="fc-badge">RA</span>
+        <h3>Rosin Activated</h3>
+        <div class="fc-thai">Rosin + activator เต็มที่</div>
+        <div class="prop-row">
+          <span class="prop-label">Activity Level</span>
+          <span class="prop-val">
+            <span class="star-row" style="color:var(--red)">
+              <span class="star on"></span><span class="star on"></span><span class="star on"></span><span class="star on"></span><span class="star on"></span>
+            </span>
+          </span>
+        </div>
+        <div class="prop-row">
+          <span class="prop-label">Residue หลังบัดกรี</span>
+          <span class="prop-val" style="color:var(--red);font-size:12px">เยอะ / corrosive ถ้าไม่ล้าง</span>
+        </div>
+        <div class="prop-row">
+          <span class="prop-label">ต้องล้างไหม?</span>
+          <span class="prop-val" style="color:var(--red);font-size:12px">ต้องล้างทันที !</span>
+        </div>
+        <div class="prop-row">
+          <span class="prop-label">ทำงานกับ Oxidation</span>
+          <span class="prop-val" style="color:var(--text);font-size:12px">สูงมาก / pad ขึ้นสนิม</span>
+        </div>
+        <div class="fc-use">
+          <strong>ใช้กับ:</strong> pad ที่ oxidize หนักมาก · งานซ่อมเก่า / เครื่องเก่า · ต้องล้างออกด้วย IPA ทันทีหลังงาน
+        </div>
+        <span class="rec-badge rec-adv">⚠ ช่างมีประสบการณ์</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section>
+    <div class="sec"><h2>🏷️ Flux แนะนำ — ยี่ห้อที่ช่างนิยมใช้</h2><div class="ln"></div><div class="tag">RECOMMENDED BRANDS</div></div>
+    <div class="brand-grid">
+
+      <div class="bcard">
+        <div class="bcard-top">
+          <div class="brand-dot bd-amber">AMT</div>
+          <div>
+            <h4>Amtech NC-559-V2-TF</h4>
+            <div class="bsub">ยอดนิยมอันดับ 1 ในงาน Logic Board</div>
+          </div>
+        </div>
+        <span class="btype" style="background:#fff2e0;color:#8a5000;border:1px solid #e8b870">No-Clean Tacky Gel</span>
+        <ul>
+          <li class="bpro">ทน heat นาน ก่อน burn away ดีกว่า flux อื่นมาก</li>
+          <li class="bpro">Louis Rossmann ใช้เป็นหลักในการซ่อม Logic Board</li>
+          <li class="bpro">ล้างออกง่ายหลัง burn · residue น้อย</li>
+          <li class="bpro">Made in USA (Inventec) — ของแท้จาก Deep River, CT</li>
+          <li class="bcon">ของปลอมเยอะมากบน Amazon / Lazada — ซื้อจากร้านที่เชื่อถือได้</li>
+          <li class="bcon">ราคาสูงกว่า flux จีน 3–5 เท่า</li>
+        </ul>
+      </div>
+
+      <div class="bcard">
+        <div class="bcard-top">
+          <div class="brand-dot bd-blue">MEC</div>
+          <div>
+            <h4>Mechanic UV-559 / RMA-UV10</h4>
+            <div class="bsub">ทางเลือกคุณภาพดีจากจีน</div>
+          </div>
+        </div>
+        <span class="btype" style="background:#e8f0fc;color:var(--accent);border:1px solid #a8c8f0">No-Clean / RMA Gel</span>
+        <ul>
+          <li class="bpro">ราคาประหยัด หาซื้อง่ายในไทย</li>
+          <li class="bpro">UV-559 residue ใสมาก ไม่ขาวขุ่น</li>
+          <li class="bpro">เหมาะกับงาน BGA, SMD, jumper wire</li>
+          <li class="bcon">Burn away เร็วกว่า Amtech NC-559</li>
+          <li class="bcon">ต้องเติม flux บ่อยกว่าเมื่อทำงานนาน</li>
+        </ul>
+      </div>
+
+      <div class="bcard">
+        <div class="bcard-top">
+          <div class="brand-dot bd-green">KES</div>
+          <div>
+            <h4>Kester 951 / 186</h4>
+            <div class="bsub">Flux เหลว สำหรับงานเฉพาะทาง</div>
+          </div>
+        </div>
+        <span class="btype" style="background:#e6f5ee;color:var(--green);border:1px solid #a8dec0">No-Clean Liquid</span>
+        <ul>
+          <li class="bpro">Flux เหลวแผ่กระจายดีกว่า gel — ดีสำหรับ BGA reflow</li>
+          <li class="bpro">Kester 951: No-clean · ล้างง่าย · residue น้อย</li>
+          <li class="bpro">Kester 186: สำหรับ desoldering wick / drag soldering</li>
+          <li class="bcon">ไม่ tacky เหมือน gel — อาจไหลออกนอกพื้นที่</li>
+          <li class="bcon">ต้องใช้กับ applicator หรือ pen เพื่อควบคุม</li>
+        </ul>
+      </div>
+
+      <div class="bcard">
+        <div class="bcard-top">
+          <div class="brand-dot bd-purple">CHN</div>
+          <div>
+            <h4>Flux ยี่ห้อจีนทั่วไป (Kaisi, PPD ฯลฯ)</h4>
+            <div class="bsub">สำหรับฝึกหัด / งานทั่วไป</div>
+          </div>
+        </div>
+        <span class="btype" style="background:#f0eaff;color:var(--purple);border:1px solid #c8a8f0">Various Types</span>
+        <ul>
+          <li class="bpro">ราคาถูกมาก เหมาะฝึกหัด</li>
+          <li class="bpro">หาได้ทุกร้านในไทย</li>
+          <li class="bcon">คุณภาพไม่สม่ำเสมอ — burn away เร็ว / residue เยอะ</li>
+          <li class="bcon">บาง brand มีกรดสูง — ต้องล้างออกทุกครั้ง</li>
+          <li class="bcon">ไม่แนะนำสำหรับงาน critical เช่น BGA / Logic Board</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="note-box">
+      <strong>💡 สรุปการเลือกซื้อ:</strong> งานซ่อมมืออาชีพ → <strong>Amtech NC-559-V2</strong> (ของแท้จากร้านเชื่อถือได้) หรือ <strong>Mechanic UV-559</strong> · งานฝึกหัด/ทดสอบ → flux จีนราคาประหยัดได้ · สิ่งสำคัญที่สุด: ทำความสะอาดหลังบัดกรีเสมอ ไม่ว่าจะใช้ flux ยี่ห้อไหน
+    </div>
+  </section>
+
+  <!-- HOW TO USE FLUX -->
+  <section>
+    <div class="sec"><h2>🎯 วิธีใช้ Flux ให้ถูกต้อง</h2><div class="ln"></div><div class="tag">APPLICATION GUIDE</div></div>
+    <div class="app-steps">
+      <div class="astep">
+        <div class="as-num">01</div>
+        <div class="as-body">
+          <span class="as-tag at-clean">เตรียม</span>
+          <h4>ทำความสะอาด pad ก่อนทา flux</h4>
+          <p>ถ้า pad มีคราบเก่า / oxidize → แปรง IPA 99% เบาๆ ก่อน รอแห้ง · Flux ทำงานได้ดีที่สุดกับ surface ที่สะอาดอยู่แล้ว ไม่ใช่ตัวแก้ปัญหาคราบสกปรก</p>
+        </div>
+      </div>
+      <div class="astep">
+        <div class="as-num">02</div>
+        <div class="as-body">
+          <span class="as-tag at-flux">Flux</span>
+          <h4>ทา flux ปริมาณพอดี — "น้อยกว่า" มักดีกว่า</h4>
+          <p>ใช้ <strong>syringe เข็มเล็ก</strong> หรือ toothpick ทา flux บางๆ บน pad เท่านั้น ปริมาณที่ถูกต้อง: เห็นได้ชัดว่ามีแต่ไม่ถึงขั้นไหลออกข้าง · flux มากเกิน = กระเด็นขณะบัดกรี / ทิ้งคราบเยอะ / อาจ bridge pad</p>
+        </div>
+      </div>
+      <div class="astep">
+        <div class="as-num">03</div>
+        <div class="as-body">
+          <span class="as-tag at-flux">Flux</span>
+          <h4>ให้ความร้อน — Flux ทำงานที่ 150–200°C</h4>
+          <p>Flux activate เมื่อถูกความร้อน <strong>150–200°C</strong> ถ้าร้อนเกิน 300°C+ flux จะ burn away ก่อนดีบุกจะไหล — ต้องทา flux ใหม่ · ช่าง pro จะสังเกตว่า flux "ฟู่" เล็กน้อยเป็นสัญญาณว่า activate แล้ว</p>
+        </div>
+      </div>
+      <div class="astep">
+        <div class="as-num">04</div>
+        <div class="as-body">
+          <span class="as-tag at-clean">ทำความสะอาด</span>
+          <h4>ล้าง flux ออกด้วย IPA 99% ทุกครั้ง</h4>
+          <p>หยด IPA 99% บริเวณงาน → แปรงฟัน / ลวดทองเหลืองเบาๆ → เช็ดด้วย cotton bud หรือ lint-free wipe · ทำซ้ำจนพื้นผิว <strong>ใสสะอาด ไม่มีคราบเหลือง/น้ำตาล</strong> · IPA ควรเป็น 99% ขึ้นไป ถ้าใช้ 70% ระเหยช้าและทิ้งน้ำไว้</p>
+        </div>
+      </div>
+      <div class="astep">
+        <div class="as-num">05</div>
+        <div class="as-body">
+          <span class="as-tag at-warn">⚠ ห้าม</span>
+          <h4>สิ่งที่ไม่ควรทำกับ Flux</h4>
+          <p><strong>อย่า</strong>ทา flux แล้วทิ้งไว้นาน flux จะแห้งและหมดประสิทธิภาพ · <strong>อย่า</strong>นำ flux เก่าจาก syringe ที่เปิดแล้วกลับใส่กระปุกใหม่ · <strong>อย่า</strong>ใช้ flux เกรด plumbing กับ PCB เด็ดขาด (acid สูงมาก ทำลาย pad)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLDER PASTE -->
+  <section>
+    <div class="sec"><h2>⚗️ Solder Paste — BGA & SMD Reflow</h2><div class="ln"></div><div class="tag">SOLDER PASTE GUIDE</div></div>
+    <div class="paste-grid">
+      <div class="paste-card">
+        <h4 style="color:var(--purple)">▶ SOLDER PASTE คืออะไร?</h4>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px">
+          Solder Paste = <strong style="color:var(--text)">ผงดีบุก + flux</strong> ผสมกันเป็นเนื้อครีม ใช้ในงาน SMT / BGA reballing เมื่อ reflow ด้วยความร้อน ผงดีบุกจะละลายและ flux จะ activate พร้อมกัน
+        </div>
+        <div class="paste-spec">
+          <div class="ps-row"><span class="ps-l">มาตรฐาน</span><span class="ps-v">SAC305 (Lead-Free)</span></div>
+          <div class="ps-row"><span class="ps-l">องค์ประกอบ</span><span class="ps-v">Sn96.5 / Ag3.0 / Cu0.5</span></div>
+          <div class="ps-row"><span class="ps-l">จุดหลอมเหลว</span><span class="ps-v">217–220°C</span></div>
+          <div class="ps-row"><span class="ps-l">Reflow temp</span><span class="ps-v">235–245°C (peak)</span></div>
+          <div class="ps-row"><span class="ps-l">อายุหลังเปิด</span><span class="ps-v">ไม่เกิน 4–6 ชม ที่ room temp</span></div>
+          <div class="ps-row"><span class="ps-l">เก็บรักษา</span><span class="ps-v">2–10°C (ตู้เย็น)</span></div>
+        </div>
+      </div>
+      <div class="paste-card">
+        <h4 style="color:var(--orange)">▶ ความแตกต่าง Flux vs Solder Paste</h4>
+        <table style="width:100%;font-size:12.5px;border-collapse:collapse">
+          <tr style="background:#f4f8ff">
+            <th style="padding:7px 10px;text-align:left;font-family:var(--mono);font-size:10px;color:var(--muted)">คุณสมบัติ</th>
+            <th style="padding:7px 10px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--accent)">FLUX</th>
+            <th style="padding:7px 10px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--purple)">SOLDER PASTE</th>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:7px 10px;color:var(--muted)">มีดีบุกไหม?</td>
+            <td style="padding:7px 10px;text-align:center">❌ ไม่มี</td>
+            <td style="padding:7px 10px;text-align:center">✅ มีผงดีบุก</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:7px 10px;color:var(--muted)">ใช้กับ</td>
+            <td style="padding:7px 10px;text-align:center;font-size:12px">หัวแร้ง, hot air</td>
+            <td style="padding:7px 10px;text-align:center;font-size:12px">BGA, stencil, SMT</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:7px 10px;color:var(--muted)">วิธีทา</td>
+            <td style="padding:7px 10px;text-align:center;font-size:12px">syringe / toothpick</td>
+            <td style="padding:7px 10px;text-align:center;font-size:12px">stencil / syringe</td>
+          </tr>
+          <tr>
+            <td style="padding:7px 10px;color:var(--muted)">อายุการใช้งาน</td>
+            <td style="padding:7px 10px;text-align:center;font-size:12px">หลายเดือน</td>
+            <td style="padding:7px 10px;text-align:center;font-size:12px">4–6 ชม. (หลังเปิด)</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- PASTE APPLICATION -->
+    <div class="app-steps">
+      <div class="astep">
+        <div class="as-num">01</div>
+        <div class="as-body">
+          <span class="as-tag at-paste">Paste</span>
+          <h4>นำ solder paste ออกจากตู้เย็น — พักให้ถึง room temp ก่อน</h4>
+          <p>Paste ที่เย็นเกินไปจะเนื้อข้น ทาไม่สม่ำเสมอ ต้องพักที่ <strong>room temp 20–25°C ประมาณ 30–60 นาที</strong> ก่อนใช้งาน ห้ามอุ่นด้วย microwave หรือ hot plate</p>
+        </div>
+      </div>
+      <div class="astep">
+        <div class="as-num">02</div>
+        <div class="as-body">
+          <span class="as-tag at-paste">Paste</span>
+          <h4>ทา paste บาง สม่ำเสมอ ตรงบน pad</h4>
+          <p>งาน BGA: ใช้ <strong>stencil + squeegee</strong> สำหรับ ball attachment · งานทั่วไป: syringe เข็มเล็ก ทา paste เล็กน้อยบน pad แต่ละจุด · paste มากเกินทำให้ ball ชนกัน / solder bridge หลัง reflow</p>
+        </div>
+      </div>
+      <div class="astep">
+        <div class="as-num">03</div>
+        <div class="as-body">
+          <span class="as-tag at-paste">Paste</span>
+          <h4>Reflow ทันที — ไม่ทิ้งไว้เกิน 4–6 ชม.</h4>
+          <p>Solder paste มีอายุสั้นมากหลังเปิดใช้ <strong>ต้อง reflow ภายใน 4–6 ชม.</strong> ที่ room temp ถ้าทิ้งไว้นาน flux จะแห้ง paste จะ "tack dry" ทำให้ wetting แย่ · เมื่อ reflow: Peak temp <strong>235–245°C</strong> นาน 20–40 วิ</p>
+        </div>
+      </div>
+      <div class="astep">
+        <div class="as-num">04</div>
+        <div class="as-body">
+          <span class="as-tag at-clean">ทำความสะอาด</span>
+          <h4>ล้าง flux residue ออกด้วย IPA ทันทีหลัง reflow</h4>
+          <p>Paste residue สะอาดง่ายมากขณะยังสด หลัง reflow ล้าง IPA ทันที · ถ้าปล่อยให้แห้ง residue จะแข็งและขูดออกยาก บางครั้งต้องใช้ flux remover เฉพาะแทน IPA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHOICE BY TASK TABLE -->
+  <section>
+    <div class="sec"><h2>📋 ตารางเลือก Flux / Paste ตามประเภทงาน</h2><div class="ln"></div><div class="tag">CHOOSE BY TASK</div></div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>งาน</th><th>แนะนำ</th><th>ยี่ห้อแนะนำ</th><th>วิธีทา</th><th>ต้องล้างไหม?</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="ic">Jumper Wire</div><div class="ic-s">Micro jumper 36–40AWG</div></td>
+            <td><span class="rb rb-nc">No-Clean Gel</span></td>
+            <td style="font-size:12.5px;color:var(--muted)">Amtech NC-559 / Mechanic UV-559</td>
+            <td style="font-size:12.5px">Toothpick / syringe เล็กบน pad</td>
+            <td><span class="rb rb-ok">แนะนำล้าง</span></td>
+          </tr>
+          <tr>
+            <td><div class="ic">SMD Chip ติดตั้ง</div><div class="ic-s">Cap / Resistor / IC</div></td>
+            <td><span class="rb rb-nc">No-Clean Gel</span></td>
+            <td style="font-size:12.5px;color:var(--muted)">Amtech NC-559 / Mechanic UV-559</td>
+            <td style="font-size:12.5px">Toothpick บางๆ บน pad</td>
+            <td><span class="rb rb-ok">แนะนำล้าง</span></td>
+          </tr>
+          <tr>
+            <td><div class="ic">Desoldering Wick</div><div class="ic-s">ดูดดีบุกด้วย braid</div></td>
+            <td><span class="rb rb-rma">RMA Gel / Liquid</span></td>
+            <td style="font-size:12.5px;color:var(--muted)">Kester 186 / Mechanic RMA-UV10</td>
+            <td style="font-size:12.5px">ทาบน wick ก่อนกดลง pad</td>
+            <td><span class="rb rb-bad">ต้องล้างทันที</span></td>
+          </tr>
+          <tr>
+            <td><div class="ic">BGA Reflow (Hot Air)</div><div class="ic-s">CPU / NAND reflow</div></td>
+            <td><span class="rb rb-nc">No-Clean Gel/Liquid</span></td>
+            <td style="font-size:12.5px;color:var(--muted)">Amtech NC-559 / Kester 951</td>
+            <td style="font-size:12.5px">ล้อมรอบชิป บน pad โดยรอบ</td>
+            <td><span class="rb rb-ok">ล้างหลัง reflow</span></td>
+          </tr>
+          <tr>
+            <td><div class="ic">BGA Reballing</div><div class="ic-s">วาง solder ball ใหม่</div></td>
+            <td><span class="rb rb-paste">Solder Paste SAC305</span></td>
+            <td style="font-size:12.5px;color:var(--muted)">Amtech NC-559-ASM / Mechanic paste</td>
+            <td style="font-size:12.5px">stencil + squeegee บน BGA pad</td>
+            <td><span class="rb rb-bad">ล้างทันทีหลัง reflow</span></td>
+          </tr>
+          <tr>
+            <td><div class="ic">Pad Oxidize หนัก</div><div class="ic-s">เก่า / น้ำเข้า</div></td>
+            <td><span class="rb rb-rma">RMA Gel</span></td>
+            <td style="font-size:12.5px;color:var(--muted)">Mechanic RMA-UV10 / Kester RMA</td>
+            <td style="font-size:12.5px">ทาบน pad ก่อน tin ด้วยดีบุก</td>
+            <td><span class="rb rb-bad">ต้องล้างทุกครั้ง</span></td>
+          </tr>
+          <tr>
+            <td><div class="ic">USB-C / FPC Connector</div><div class="ic-s">Connector ติดตั้ง</div></td>
+            <td><span class="rb rb-nc">No-Clean Gel</span></td>
+            <td style="font-size:12.5px;color:var(--muted)">Amtech NC-559 / UV-559</td>
+            <td style="font-size:12.5px">เล็กน้อยบน pad แต่ละ pin</td>
+            <td><span class="rb rb-ok">แนะนำล้าง</span></td>
+          </tr>
+          <tr>
+            <td><div class="ic">Shield Can Solder</div><div class="ic-s">EMI shield reattach</div></td>
+            <td><span class="rb rb-rma">RMA / No-Clean</span></td>
+            <td style="font-size:12.5px;color:var(--muted)">Mechanic UV-559 / RMA-UV10</td>
+            <td style="font-size:12.5px">ทาตลอดขอบ shield</td>
+            <td><span class="rb rb-ok">แนะนำล้าง</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TROUBLESHOOTING -->
+  <section>
+    <div class="sec"><h2>🔧 แก้ปัญหาจาก Flux ที่ใช้ผิด</h2><div class="ln"></div><div class="tag">TROUBLESHOOTING</div></div>
+    <div class="trouble-grid">
+      <div class="tcard">
+        <h4>😰 ดีบุกไม่ไหล / ไม่ยึด pad</h4>
+        <ul>
+          <li>Flux น้อยเกินไป หรือ burn away ก่อนดีบุกละลาย</li>
+          <li>Pad มี oxidize หนัก ต้องใช้ RMA แทน No-Clean</li>
+          <li>ทา flux แล้วรอนานเกิน flux แห้งหมดประสิทธิภาพ</li>
+          <li>อุณหภูมิต่ำเกินไป flux activate ไม่ทัน</li>
+        </ul>
+        <p style="margin-top:8px;font-size:12px;color:var(--green)">✓ แก้: ทา flux ใหม่ เพิ่มอุณหภูมิเล็กน้อย หรือเปลี่ยนเป็น RMA</p>
+      </div>
+      <div class="tcard">
+        <h4>😰 Solder Bridge ระหว่าง pad</h4>
+        <ul>
+          <li>Flux มากเกินทำให้ดีบุกไหลข้ามไปยัง pad ข้างๆ</li>
+          <li>ทา paste มากเกินบน pad ที่ pitch แคบ</li>
+          <li>ลม hot air แรงเกินทำให้ดีบุกกระจาย</li>
+        </ul>
+        <p style="margin-top:8px;font-size:12px;color:var(--green)">✓ แก้: ทา flux น้อยลง ใช้ braid + flux ดูดออก แล้วทำใหม่</p>
+      </div>
+      <div class="tcard">
+        <h4>😰 คราบ flux ไม่ออก / ขาวขุ่น</h4>
+        <ul>
+          <li>ใช้ IPA น้อยกว่า 90% — น้ำในนั้นทิ้งคราบ</li>
+          <li>ล้างช้าเกิน flux แห้งแข็งแล้ว</li>
+          <li>ใช้ flux RA ที่ residue มาก แต่ล้างด้วยแค่ IPA</li>
+        </ul>
+        <p style="margin-top:8px;font-size:12px;color:var(--green)">✓ แก้: ใช้ IPA 99% + แปรง ขัดเบาๆ หรือใช้ flux remover เฉพาะ</p>
+      </div>
+      <div class="tcard">
+        <h4>😰 บอร์ดมีกระแสรั่ว / leak หลังซ่อม</h4>
+        <ul>
+          <li>Flux residue ยังเหลือระหว่าง pin ของ IC</li>
+          <li>เนื่องจาก flux เป็น insulator รั่ว อาจนำกระแสได้เมื่อ moisture</li>
+          <li>ใช้ flux กรดสูง (RA) แล้วล้างไม่สะอาด</li>
+        </ul>
+        <p style="margin-top:8px;font-size:12px;color:var(--green)">✓ แก้: ล้าง IPA 99% ซ้ำหลายรอบ ใช้ ultrasonic cleaner ถ้ามี</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORAGE -->
+  <section>
+    <div class="sec"><h2>❄️ การเก็บรักษา Flux & Solder Paste</h2><div class="ln"></div><div class="tag">STORAGE GUIDE</div></div>
+    <div class="storage-grid">
+      <div class="scard">
+        <div class="scard-icon">🧪</div>
+        <h4>Flux Gel / Paste</h4>
+        <p>เก็บที่ <strong>room temp ในที่มืด และเย็น</strong> ห่างจากแสงแดด · ปิดฝา syringe ให้แน่นทุกครั้งหลังใช้ · อายุปกติ <strong>1–2 ปี</strong> ถ้าเก็บถูกวิธี · สัญญาณหมดอายุ: สีเปลี่ยน / แยกชั้น / ไม่ sticky แล้ว</p>
+      </div>
+      <div class="scard">
+        <div class="scard-icon">❄️</div>
+        <h4>Solder Paste</h4>
+        <p>ต้องเก็บใน <strong>ตู้เย็น 2–10°C เสมอ</strong> · ก่อนใช้ต้องพักที่ room temp <strong>30–60 นาที</strong> · หลังเปิดใช้ได้ <strong>4–6 ชม.</strong> เท่านั้น · อย่านำ paste ที่ใช้แล้วกลับลงกระปุกใหม่ · อายุรวม <strong>3–6 เดือน</strong> ในตู้เย็น</p>
+      </div>
+      <div class="scard">
+        <div class="scard-icon">⚠️</div>
+        <h4>สิ่งที่ต้องระวัง</h4>
+        <p>อย่า <strong>แช่แข็ง solder paste</strong> ผงดีบุกจะตกตะกอนแยก · อย่าเก็บ flux ใกล้ความร้อน / เตา · Solder paste ที่หมดอายุ: wetting แย่ / solder ball ไม่กลม / void เยอะ · ดูวันหมดอายุบนกล่อง เสมอ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRO TIPS -->
+  <section>
+    <div class="sec"><h2>💡 เทคนิคจากช่างมืออาชีพ</h2><div class="ln"></div><div class="tag">PRO TIPS</div></div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🎯</div>
+        <h4>Flux น้อยกว่า มักดีกว่า</h4>
+        <p>ช่างมือใหม่มักทา flux มากเกิน จนกระเด็นและทิ้งคราบ ช่างเก่งใช้ flux <strong>เพียงพอที่ pad จะ wet ได้</strong> — เห็นได้ชัดว่ามีแต่ไม่ล้น การทา flux น้อยแล้วทำใหม่ ดีกว่าทามากแล้วแก้ปัญหาคราบ</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🧴</div>
+        <h4>IPA 99% เท่านั้น</h4>
+        <p>IPA 70% มีน้ำ 30% ทำให้คราบไม่หมดและทิ้งน้ำบนบอร์ด ใช้ <strong>IPA 99%+ เสมอ</strong> สำหรับล้าง flux · ถ้าหา 99% ไม่ได้ ใช้ 91% แล้วเป่า compressed air ตาม</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">⏱️</div>
+        <h4>ล้าง flux ทันทีหลังงาน</h4>
+        <p>Flux ที่แห้งแล้วล้างออกยากกว่า 10 เท่า นิสัยที่ดี: <strong>ล้าง IPA ทันทีหลังบัดกรีเสร็จแต่ละจุด</strong> ไม่รอล้างทีเดียวตอนจบ โดยเฉพาะ RMA flux ที่ sticky</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📦</div>
+        <h4>Solder Paste — ตู้เย็นเสมอ</h4>
+        <p>Solder paste ที่เก็บผิดวิธีจะเสียเร็วมาก ซื้อมาแล้ว <strong>เก็บตู้เย็ดทันที</strong> อย่าทิ้งไว้บนโต๊ะ ซื้อแพ็คเล็ก (10cc) ดีกว่าแพ็คใหญ่ที่เปิดแล้วใช้นาน</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🛡️</div>
+        <h4>No-Clean ≠ ไม่ต้องล้าง</h4>
+        <p>"No-Clean" แปลว่า <strong>ไม่จำเป็นต้องล้าง</strong> ไม่ใช่ "ห้ามล้าง" residue ยังสามารถนำกระแสได้ในสภาพชื้น ช่างมือโปรล้าง flux ทุกครั้งแม้จะ no-clean เป็นมาตรฐาน</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔬</div>
+        <h4>Flux ที่ดี = งานง่ายขึ้น</h4>
+        <p>ลงทุนใน <strong>Amtech NC-559 ของแท้</strong> แม้แพงกว่า flux จีน 5 เท่า แต่ทำงานง่ายกว่า burn away ช้ากว่า และล้างออกง่ายกว่า — ประหยัดเวลาและ rework มากกว่าราคาที่จ่ายไป</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="fi">
+    <div class="fl">คู่มือ <strong>Flux & Solder Paste</strong> · อ้างอิงจากช่างซ่อมมืออาชีพ, Rossmann Group, Chemtronics, Zbotic, JLCPCBx<br>สำหรับงานซ่อมมือถือ board-level repair — ใช้คู่กับ Aifen A9 Plus และ YCS R1 Pro</div>
+    <div class="fr">v1.0 · 2024</div>
+  </div>
+</footer>
+
+</body>
+</html>

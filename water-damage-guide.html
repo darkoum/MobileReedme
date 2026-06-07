@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือซ่อมน้ำเข้า Water Damage</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f0f4f8;--card:#fff;--surface:#e8edf5;--border:#cdd5e2;--accent:#1248a0;--green:#14703a;--orange:#b84200;--red:#aa1818;--yellow:#7a5c00;--teal:#0e7268;--blue:#1470a0;--text:#141c2c;--muted:#596070;--shadow:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05);--mono:'IBM Plex Mono',monospace;--thai:'Sarabun',sans-serif;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--thai);font-size:15px;line-height:1.72;}
+  header{background:linear-gradient(135deg,#001428 0%,#002040 55%,#001020 100%);border-bottom:3px solid #0060c0;padding:38px 0 30px;position:relative;overflow:hidden;}
+  header::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 90% at 88% 50%,rgba(0,96,192,.18) 0%,transparent 65%);}
+  .hdr{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,96,192,.22);border:1px solid rgba(80,160,255,.35);color:#80c0ff;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:4px 12px;border-radius:2px;margin-bottom:14px;}
+  .badge::before{content:'●';font-size:8px;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5.5vw,58px);letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:6px;}
+  h1 span{color:#80c0ff;}
+  .subtitle{font-size:13.5px;color:#406080;font-family:var(--mono);margin-bottom:24px;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .bpill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:4px;padding:6px 13px;font-size:13px;}
+  .bpill .bl{color:#406080;font-size:10px;font-family:var(--mono);display:block;}
+  .bpill .bv{color:#fff;font-weight:600;font-family:var(--mono);}
+  main{max-width:1100px;margin:0 auto;padding:36px 32px 72px;}
+  .sec{display:flex;align-items:center;gap:12px;margin-bottom:16px;margin-top:44px;}
+  .sec:first-child{margin-top:0;}
+  .sec h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:var(--text);white-space:nowrap;}
+  .sec .ln{flex:1;height:1px;background:var(--border);}
+  .sec .tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;background:var(--surface);padding:2px 8px;border-radius:3px;border:1px solid var(--border);}
+
+  /* TIMELINE */
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px;}
+  @media(max-width:700px){.timeline{grid-template-columns:1fr 1fr;}}
+  .tl{padding:18px;border-right:1px solid var(--border);}
+  .tl:last-child{border-right:none;}
+  .tl-n{font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;color:var(--border);margin-bottom:6px;}
+  .tl-t{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:6px;}
+  .tl-rate{font-family:var(--mono);font-size:18px;font-weight:700;margin-bottom:4px;}
+  .tl-time{font-size:12px;color:var(--muted);margin-bottom:6px;}
+  .tl-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+  .t90 .tl-t,.t90 .tl-rate{color:#14703a;}
+  .t70 .tl-t,.t70 .tl-rate{color:#7a7000;}
+  .t50 .tl-t,.t50 .tl-rate{color:#b84200;}
+  .t20 .tl-t,.t20 .tl-rate{color:#aa1818;}
+  .t90{border-top:3px solid #14703a;}
+  .t70{border-top:3px solid #a0a000;}
+  .t50{border-top:3px solid #b84200;}
+  .t20{border-top:3px solid #aa1818;}
+
+  /* STEP CARDS */
+  .steps{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:15px 18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start;}
+  .s-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--border);flex-shrink:0;line-height:1;margin-top:2px;}
+  .s-body h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .s-body p{font-size:13px;color:var(--muted);line-height:1.6;}
+  .s-body p strong{color:var(--text);}
+  .stag{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:3px;margin-bottom:5px;}
+  .st-ipa{background:#e8f0fc;color:var(--accent);border:1px solid #b0c8f0;}
+  .st-us{background:#f0eaff;color:#5a1e90;border:1px solid #c8a8f0;}
+  .st-dry{background:#fff0e8;color:var(--orange);border:1px solid #f0b888;}
+  .st-warn{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+  .st-ok{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+
+  /* CORROSION COLOR */
+  .cor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+  @media(max-width:650px){.cor-grid{grid-template-columns:1fr;}}
+  .ccard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:10px;}
+  .cor-dot{width:24px;height:24px;border-radius:50%;flex-shrink:0;margin-top:2px;}
+  .ccard h4{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:3px;}
+  .ccard p{font-size:12px;color:var(--muted);line-height:1.55;}
+
+  /* TABLE */
+  .tw{overflow-x:auto;border-radius:8px;border:1px solid var(--border);margin-bottom:12px;box-shadow:var(--shadow);background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead tr{background:#eef2f8;}
+  thead th{padding:10px 15px;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
+  tbody tr{border-bottom:1px solid #edf0f6;}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:#f4f8ff;}
+  tbody td{padding:10px 15px;vertical-align:middle;}
+  .ic-n{font-weight:600;color:var(--text);}
+  .ic-s{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
+  .rb{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap;}
+  .rb-ok{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .rb-bad{background:#ffeaea;color:var(--red);border:1px solid #f0a0a0;}
+  .rb-warn{background:#fff8e6;color:var(--yellow);border:1px solid #e0d080;}
+  .note-td{font-size:12px;color:var(--muted);line-height:1.5;}
+
+  /* TIPS */
+  .tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:768px){.tips-grid{grid-template-columns:1fr;}}
+  .tip-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:17px;box-shadow:var(--shadow);}
+  .tip-icon{font-size:20px;margin-bottom:7px;}
+  .tip-card h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;}
+  .tip-card p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .tip-card p strong{color:var(--blue);}
+
+  .warn-box{background:#fff7f0;border:1px solid #f0c090;border-left:4px solid var(--orange);border-radius:6px;padding:15px 20px;margin-bottom:28px;}
+  .warn-box .wt{color:var(--orange);font-weight:700;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;margin-bottom:7px;}
+  .warn-box ul{padding-left:17px;}
+  .warn-box li{margin-bottom:4px;color:#3a2010;font-size:13.5px;}
+  .warn-box li strong{color:#1a0800;}
+  .note-box{background:#fffbe8;border:1px solid #e0d080;border-left:4px solid #c0a000;border-radius:6px;padding:14px 18px;margin-top:12px;font-size:13px;color:#3a3000;line-height:1.6;}
+  .note-box strong{color:#1a1800;}
+  footer{border-top:1px solid var(--border);background:var(--card);padding:18px 32px;}
+  .fi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  footer .fl{font-size:12px;color:var(--muted);}
+  footer .fl strong{color:var(--blue);}
+  footer .fr{font-family:var(--mono);font-size:11px;color:#b0b8c8;}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  section,.warn-box{animation:fu .35s ease both;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div class="badge">REPAIR GUIDE · WATER DAMAGE · 2024</div>
+    <h1>ซ่อม <span>WATER DAMAGE</span><br>น้ำเข้ามือถือ</h1>
+    <div class="subtitle">ลำดับขั้นตอน · ทำความสะอาด · อัตราการรอดรอด · อาการที่พบ</div>
+    <div class="badge-row">
+      <div class="bpill"><span style="font-size:15px">🧴</span><div><span class="bl">CLEAN</span><span class="bv">IPA 99% + แปรง</span></div></div>
+      <div class="bpill"><span style="font-size:15px">🔊</span><div><span class="bl">ADVANCED</span><span class="bv">Ultrasonic Cleaner</span></div></div>
+      <div class="bpill"><span style="font-size:15px">⏱️</span><div><span class="bl">CRITICAL</span><span class="bv">4 ชม. แรก = 90% รอด</span></div></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="warn-box">
+    <div class="wt">⚠ สิ่งที่ห้ามทำเมื่อโทรศัพท์โดนน้ำ</div>
+    <ul>
+      <li><strong>ห้ามเปิดเครื่อง</strong> — กระแสไฟจะสร้าง short circuit ที่คราบน้ำ ทำลายบอร์ดทันที</li>
+      <li><strong>ห้ามอบข้าวสาร</strong> — ข้าวสารดูดน้ำไม่ได้จริง ช่วยได้น้อยมาก เสียเวลาโดยเปล่าประโยชน์</li>
+      <li><strong>ห้ามเป่าลมร้อน / hair dryer</strong> — ดันน้ำเข้าลึก และทำลาย component จากความร้อน</li>
+      <li><strong>ห้ามรอนาน</strong> — corrosion เริ่มภายในนาที ยิ่งรอยิ่งเสียหายมากขึ้น</li>
+    </ul>
+  </div>
+
+  <!-- SURVIVAL TIMELINE -->
+  <section>
+    <div class="sec"><h2>⏱️ อัตราการรอด — เวลาสำคัญมาก</h2><div class="ln"></div><div class="tag">SURVIVAL RATE</div></div>
+    <div class="timeline">
+      <div class="tl t90">
+        <div class="tl-n">01</div>
+        <div class="tl-t">GOLDEN HOUR</div>
+        <div class="tl-rate">~90%</div>
+        <div class="tl-time">0 – 4 ชั่วโมง</div>
+        <div class="tl-desc">น้ำยังสด corrosion เพิ่งเริ่ม Ultrasonic cleaning มีโอกาสสูงมาก</div>
+      </div>
+      <div class="tl t70">
+        <div class="tl-n">02</div>
+        <div class="tl-t">RECOVERABLE</div>
+        <div class="tl-rate">~70%</div>
+        <div class="tl-time">4 – 24 ชั่วโมง</div>
+        <div class="tl-desc">Oxidation เริ่มขึ้น ยังทำความสะอาดได้ บางชิ้นส่วนอาจต้องเปลี่ยน</div>
+      </div>
+      <div class="tl t50">
+        <div class="tl-n">03</div>
+        <div class="tl-t">DIFFICULT</div>
+        <div class="tl-rate">~50%</div>
+        <div class="tl-time">1 – 7 วัน</div>
+        <div class="tl-desc">คราบเขียว/ขาวปรากฏ track เริ่มกัดกร่อน ต้องใช้ micro-soldering</div>
+      </div>
+      <div class="tl t20">
+        <div class="tl-n">04</div>
+        <div class="tl-t">CRITICAL</div>
+        <div class="tl-rate">&lt;20%</div>
+        <div class="tl-time">1 สัปดาห์+</div>
+        <div class="tl-desc">Corrosion รุนแรง track ละลาย pad หลุด มักเหลือแค่ data recovery</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORROSION COLORS -->
+  <section>
+    <div class="sec"><h2>🔬 สีของ Corrosion — บอกอะไรได้</h2><div class="ln"></div><div class="tag">VISUAL INSPECTION</div></div>
+    <div class="cor-grid">
+      <div class="ccard"><div class="cor-dot" style="background:#40c040;border:2px solid #208020"></div><div><h4>เขียว / สีเขียวอมฟ้า</h4><p>Copper oxidation (CuO₂) — เกิดจากน้ำสัมผัสทองแดง พบมากที่สุด ยังแก้ได้ด้วย IPA + แปรง</p></div></div>
+      <div class="ccard"><div class="cor-dot" style="background:#e0e0e0;border:2px solid #b0b0b0"></div><div><h4>ขาว / ผงขาว</h4><p>Mineral deposits (แร่ธาตุจากน้ำ) — ล้างออกได้ด้วย IPA แต่ถ้าหนามากต้องใช้ ultrasonic</p></div></div>
+      <div class="ccard"><div class="cor-dot" style="background:#8a6020;border:2px solid #604010"></div><div><h4>น้ำตาล / เหลืองเข้ม</h4><p>Flux burned + น้ำ หรือ organic residue ล้างออกด้วย IPA ได้ ไม่ค่อยอันตราย</p></div></div>
+      <div class="ccard"><div class="cor-dot" style="background:#404040;border:2px solid #202020"></div><div><h4>ดำ / เกรียม</h4><p>Short circuit เกิดขึ้นแล้ว — ไฟฟ้าเผา track pad หรือชิปตาย บริเวณนั้นมักซ่อมไม่ได้</p></div></div>
+      <div class="ccard"><div class="cor-dot" style="background:#e06060;border:2px solid #c03030"></div><div><h4>แดง / ชมพู (LCI)</h4><p>Liquid Contact Indicator เปลี่ยนสี — ยืนยันว่าน้ำเข้าถึงจุดนั้น ไม่บอกความรุนแรง</p></div></div>
+      <div class="ccard"><div class="cor-dot" style="background:#c0c0ff;border:2px solid #8080e0"></div><div><h4>ม่วง / น้ำเงินอ่อน</h4><p>พบบน solder ball BGA — corrosion ระหว่างชิปกับบอร์ด ต้องใช้ micro-soldering หรือ reball</p></div></div>
+    </div>
+  </section>
+
+  <!-- CLEANING STEPS -->
+  <section>
+    <div class="sec"><h2>🧴 ขั้นตอนทำความสะอาด — Standard Protocol</h2><div class="ln"></div><div class="tag">CLEANING PROCEDURE</div></div>
+    <div class="steps">
+      <div class="step"><div class="s-num">01</div><div class="s-body"><span class="stag st-warn">ห้าม</span><h4>ปิดเครื่อง + ถอดแบตทันที</h4><p>ก่อนทำอะไร <strong>ปิดเครื่องและถอดแบตออกทันที</strong> ถ้าเปิดอยู่ให้กด Power ค้างปิด แล้วถอดแบตโดยเร็ว กระแสไฟที่ไหลผ่านคราบน้ำสร้าง electrolytic corrosion ที่ทำลายบอร์ดเร็วมาก</p></div></div>
+      <div class="step"><div class="s-num">02</div><div class="s-body"><span class="stag st-ok">ตรวจ</span><h4>ถอดบอร์ด + ตรวจ LCI + บันทึกความเสียหาย</h4><p>ถอดทุก flex cable, shield can, battery · ดู LCI sticker สีแดง = น้ำเข้า · ใช้ <strong>กล้อง microscope</strong> ตรวจหาจุดที่มี corrosion · ถ่ายภาพบันทึกก่อนล้าง เพื่อ quote ลูกค้า</p></div></div>
+      <div class="step"><div class="s-num">03</div><div class="s-body"><span class="stag st-ipa">IPA Clean</span><h4>ล้างด้วย IPA 99% + แปรงฟัน</h4><p>หยด <strong>IPA 99%</strong> บนบอร์ด → แปรงฟันนุ่มๆ ขัดบริเวณที่มี corrosion เบาๆ → เช็ดด้วย cotton bud · ทำซ้ำ 2–3 รอบจนพื้นผิวสะอาด · <strong>อย่าใช้ IPA 70%</strong> มีน้ำ 30% ทิ้งคราบ</p></div></div>
+      <div class="step"><div class="s-num">04</div><div class="s-body"><span class="stag st-ipa">Advanced</span><h4>iPad Rehab Secret: ทา RMA Flux ก่อน ultrasonic</h4><p>Flux กำจัด oxidation ได้ดีกว่า IPA เพียงอย่างเดียว ทา <strong>Kester 951 หรือ RMA flux</strong> บริเวณ corrosion ก่อน → ล้าง IPA → จะได้ผลลัพธ์ดีกว่า (เทคนิคจาก iPad Rehab)</p></div></div>
+      <div class="step"><div class="s-num">05</div><div class="s-body"><span class="stag st-us">Ultrasonic</span><h4>Ultrasonic Cleaner — ถ้ามี (ดีที่สุด)</h4><p>ใส่บอร์ดใน ultrasonic bath ที่มี <strong>IPA หรือ cleaning solution</strong> · ตั้ง 200W นาน 20–30 นาที · ล้างน้ำสะอาด → IPA 100% อีกรอบ 5 นาที · Ultrasonic ดึงสิ่งสกปรกออกจากใต้ชิปได้ ที่แปรงไปไม่ถึง</p></div></div>
+      <div class="step"><div class="s-num">06</div><div class="s-body"><span class="stag st-dry">Dry</span><h4>เป่าแห้งด้วย compressed air + พัก 30 นาที</h4><p>เป่า <strong>compressed air</strong> ทุก connector และ port · วางบนที่อุ่น 40–50°C หรือ oven ต่ำสุด นาน 30 นาที · ห้ามใช้ hair dryer โดยตรง · รอให้แน่ใจว่าแห้งสนิทก่อนต่อไฟ</p></div></div>
+      <div class="step"><div class="s-num">07</div><div class="s-body"><span class="stag st-ok">ทดสอบ</span><h4>ตรวจ Diode Value → ทดสอบ DC Supply</h4><p>หลังแห้งสนิท → ตรวจ Diode value บน main power rail (ควร 0.35–0.55V) → ต่อ DC Supply ทดสอบ boot · ถ้ายังมีปัญหา → ตรวจ component เฉพาะจุด ด้วย Schematic + Multimeter</p></div></div>
+    </div>
+  </section>
+
+  <!-- COMPONENT FAILURE TABLE -->
+  <section>
+    <div class="sec"><h2>📊 ชิ้นส่วนที่น้ำทำลายก่อน</h2><div class="ln"></div><div class="tag">FAILURE PRIORITY</div></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>ชิ้นส่วน</th><th>ความเสี่ยง</th><th>อาการ</th><th>แนวทาง</th></tr></thead>
+        <tbody>
+          <tr><td><div class="ic-n">Charging Port / Connector</div></td><td><span class="rb rb-bad">สูงมาก</span></td><td class="note-td">ชาร์จไม่เข้า / ไม่ sync</td><td style="font-size:12px">ทำความสะอาด → เปลี่ยน port</td></tr>
+          <tr><td><div class="ic-n">Tristar / Hydra (iPhone)</div></td><td><span class="rb rb-bad">สูงมาก</span></td><td class="note-td">ชาร์จไม่เข้า / "not supported"</td><td style="font-size:12px">ทำความสะอาด → เปลี่ยน IC</td></tr>
+          <tr><td><div class="ic-n">SMD Capacitors รอบ port</div></td><td><span class="rb rb-bad">สูง</span></td><td class="note-td">Short / กระแสกิน</td><td style="font-size:12px">ถอดทีละตัว ตรวจ Diode</td></tr>
+          <tr><td><div class="ic-n">PMIC</div></td><td><span class="rb rb-warn">ปานกลาง</span></td><td class="note-td">No power / boot loop</td><td style="font-size:12px">ตรวจ Diode PMIC rail</td></tr>
+          <tr><td><div class="ic-n">SIM / Audio Flex</div></td><td><span class="rb rb-warn">ปานกลาง</span></td><td class="note-td">ไม่มี SIM / ไมค์/ลำโพงตาย</td><td style="font-size:12px">เปลี่ยน flex</td></tr>
+          <tr><td><div class="ic-n">CPU / NAND</div></td><td><span class="rb rb-ok">ต่ำ</span></td><td class="note-td">พบเมื่อน้ำรุนแรงมากเท่านั้น</td><td style="font-size:12px">ต้อง reball หรือเปลี่ยน</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>💡 Pro Tips</h2><div class="ln"></div><div class="tag">EXPERT ADVICE</div></div>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-icon">⏰</div><h4>4 ชม. แรกคือทอง</h4><p>อัตรารอดสูงถึง <strong>90%</strong> ถ้าทำความสะอาดภายใน 4 ชม. บอกลูกค้าว่า "รีบนำมาให้เร็วที่สุด" เป็นสิ่งที่สำคัญที่สุดที่จะบอก</p></div>
+      <div class="tip-card"><div class="tip-icon">🧪</div><h4>Flux ก่อน IPA — เทคนิค iPad Rehab</h4><p>ทา <strong>RMA flux ก่อน</strong> แล้วค่อย ultrasonic หรือ IPA clean flux กำจัด oxidation ได้ดีกว่า IPA อย่างเดียวอย่างเห็นได้ชัด</p></div>
+      <div class="tip-card"><div class="tip-icon">🔬</div><h4>Microscope ก่อน ultrasonic</h4><p>ดู microscope ก่อน บันทึกตำแหน่งที่มี corrosion ไว้ หลัง ultrasonic บางจุดอาจดูดีขึ้นแต่ยัง fail ภายใน → มี reference ว่าต้องตรวจจุดไหน</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="fi"><div class="fl">คู่มือ <strong>Water Damage Repair</strong> · อ้างอิงจาก iFixit, iPad Rehab, iFixElectronics, iMobile Denver<br>ใช้คู่กับ DT-17N Multimeter · Aifen 3006 · Schematic ZXW</div><div class="fr">v1.0 · 2024</div></div></footer>
+<a href="index.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:flex;align-items:center;gap:6px;background:rgba(14,30,56,.88);border:1px solid rgba(80,140,255,.35);color:#80b0ff;font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.08em;padding:7px 14px;border-radius:4px;text-decoration:none;backdrop-filter:blur(6px);transition:background .18s;" onmouseover="this.style.background='rgba(28,60,110,.95)'" onmouseout="this.style.background='rgba(14,30,56,.88)'">← BACK</a>
+</body>
+</html>

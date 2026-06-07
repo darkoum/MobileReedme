@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือวินิจฉัย No Power — มือถือเปิดไม่ติด</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f0f4f8; --card:#fff; --surface:#e8edf5; --border:#cdd5e2;
+    --accent:#1248a0; --accent2:#1c64cc;
+    --green:#14703a; --teal:#0e7268; --orange:#b84200; --red:#aa1818;
+    --yellow:#7a5c00; --purple:#5a1e90; --gray:#4a5568;
+    --text:#141c2c; --muted:#596070;
+    --shadow:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05);
+    --mono:'IBM Plex Mono',monospace; --thai:'Sarabun',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--thai);font-size:15px;line-height:1.72;}
+
+  /* HEADER */
+  header{
+    background:linear-gradient(135deg,#0e1e38 0%,#162e58 55%,#0e1c30 100%);
+    border-bottom:3px solid var(--accent2); padding:38px 0 30px;
+    position:relative; overflow:hidden;
+  }
+  header::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 55% 90% at 88% 50%,rgba(28,100,204,.14) 0%,transparent 65%),
+      radial-gradient(ellipse 35% 55% at 8% 80%,rgba(170,24,24,.09) 0%,transparent 60%);
+  }
+  .hdr{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(28,100,204,.22);border:1px solid rgba(80,140,255,.35);
+    color:#80b0ff;font-family:var(--mono);font-size:11px;
+    letter-spacing:.12em;padding:4px 12px;border-radius:2px;margin-bottom:14px;
+  }
+  .badge::before{content:'●';font-size:8px;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5.5vw,58px);
+     letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:6px;}
+  h1 span{color:#ff8a7a;}
+  .subtitle{font-size:13.5px;color:#7a90aa;font-family:var(--mono);margin-bottom:24px;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .bpill{
+    display:flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+    border-radius:4px;padding:5px 12px;font-size:12px;
+  }
+  .bpill .bl{color:#6a80a0;font-size:10px;font-family:var(--mono);display:block;}
+  .bpill .bv{color:#fff;font-weight:600;font-family:var(--mono);}
+
+  /* MAIN */
+  main{max-width:1100px;margin:0 auto;padding:36px 32px 72px;}
+  .sec{display:flex;align-items:center;gap:12px;margin-bottom:16px;margin-top:44px;}
+  .sec:first-child{margin-top:0;}
+  .sec h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:var(--text);white-space:nowrap;}
+  .sec .ln{flex:1;height:1px;background:var(--border);}
+  .sec .tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;
+            background:var(--surface);padding:2px 8px;border-radius:3px;border:1px solid var(--border);}
+
+  /* WARN */
+  .warn{background:#fff7f0;border:1px solid #f0c090;border-left:4px solid var(--orange);
+        border-radius:6px;padding:15px 20px;margin-bottom:28px;}
+  .warn .wt{color:var(--orange);font-weight:700;font-family:var(--mono);
+            font-size:11.5px;letter-spacing:.1em;margin-bottom:7px;}
+  .warn ul{padding-left:17px;}
+  .warn li{margin-bottom:4px;color:#3a2010;font-size:13.5px;}
+  .warn li strong{color:#1a0800;}
+
+  /* FLOWCHART INTERACTIVE */
+  .flowchart-wrap{
+    background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:24px;box-shadow:var(--shadow);margin-bottom:16px;overflow-x:auto;
+  }
+
+  /* FLOW NODE BASE */
+  .fn{
+    border-radius:8px;padding:12px 16px;cursor:pointer;
+    border:1px solid var(--border);background:var(--surface);
+    transition:all .15s;user-select:none;position:relative;
+  }
+  .fn:hover{border-color:var(--accent2);background:#eef4ff;}
+  .fn .fn-icon{font-size:18px;margin-bottom:4px;}
+  .fn .fn-title{font-weight:700;font-size:14px;color:var(--text);margin-bottom:2px;}
+  .fn .fn-sub{font-size:12px;color:var(--muted);}
+
+  /* NODE VARIANTS */
+  .fn-start{background:var(--accent);border-color:var(--accent);color:#fff;text-align:center;border-radius:24px;}
+  .fn-start .fn-title{color:#fff;}
+  .fn-start .fn-sub{color:rgba(255,255,255,.75);}
+  .fn-start:hover{background:var(--accent2);}
+
+  .fn-check{background:#fff8e6;border-color:#e0c060;border-left:4px solid #c09000;}
+  .fn-check .fn-title{color:#5a4000;}
+  .fn-check .fn-sub{color:#7a6020;}
+
+  .fn-ok{background:#e6f7ee;border-color:#80c8a0;border-left:4px solid var(--green);}
+  .fn-ok .fn-title{color:#0a4020;}
+
+  .fn-bad{background:#ffeaea;border-color:#f0a0a0;border-left:4px solid var(--red);}
+  .fn-bad .fn-title{color:#5a0808;}
+
+  .fn-warn{background:#fff0e6;border-color:#f0b080;border-left:4px solid var(--orange);}
+  .fn-warn .fn-title{color:#5a2000;}
+
+  .fn-fix{background:#e8f0fc;border-color:#90b8e8;border-left:4px solid var(--accent);}
+  .fn-fix .fn-title{color:#0a2060;}
+
+  .fn-end-ok{background:var(--green);border-color:var(--green);color:#fff;text-align:center;border-radius:8px;}
+  .fn-end-ok .fn-title{color:#fff;font-size:13px;}
+
+  .fn-end-bad{background:var(--red);border-color:var(--red);text-align:center;border-radius:8px;}
+  .fn-end-bad .fn-title{color:#fff;font-size:13px;}
+
+  /* ARROW */
+  .arrow{
+    display:flex;align-items:center;justify-content:center;
+    padding:4px 0;color:var(--muted);font-size:12px;gap:6px;
+  }
+  .arrow-line{flex:1;max-width:60px;height:1px;background:var(--border);}
+  .arrow-label{font-family:var(--mono);font-size:10px;color:var(--muted);
+               background:var(--surface);padding:1px 6px;border-radius:3px;
+               border:1px solid var(--border);}
+  .arrow-down{display:flex;flex-direction:column;align-items:center;gap:0;padding:2px 0;}
+  .arrow-down .ad-line{width:1px;height:18px;background:var(--border);}
+  .arrow-down .ad-head{font-size:14px;color:var(--muted);line-height:1;}
+  .arrow-down .ad-label{font-family:var(--mono);font-size:10px;color:var(--muted);
+                        background:var(--surface);padding:1px 6px;border-radius:3px;
+                        border:1px solid var(--border);margin-top:2px;}
+
+  /* BRANCH ROW */
+  .branch-row{display:grid;gap:12px;margin:0;}
+  .branch-2{grid-template-columns:1fr 1fr;}
+  .branch-3{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:700px){.branch-2,.branch-3{grid-template-columns:1fr;}}
+
+  .branch-header{
+    display:grid;gap:12px;
+  }
+  .bh-2{grid-template-columns:1fr 1fr;}
+  .bh-3{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:700px){.bh-2,.bh-3{grid-template-columns:1fr;}}
+
+  /* DIVIDER with label */
+  .branch-div{
+    position:relative;display:flex;align-items:center;
+    margin:8px 0;gap:8px;
+  }
+  .bd-line{flex:1;height:1px;background:var(--border);}
+  .bd-label{
+    font-family:var(--mono);font-size:10px;color:var(--muted);
+    background:var(--surface);padding:2px 10px;border-radius:20px;
+    border:1px solid var(--border);white-space:nowrap;
+  }
+
+  /* TOOL BADGE */
+  .tool-badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-family:var(--mono);font-size:10px;padding:2px 7px;
+    border-radius:3px;margin-right:4px;margin-bottom:2px;
+  }
+  .tb-dc{background:#e8f0fc;color:var(--accent);border:1px solid #b0c8f0;}
+  .tb-mm{background:#f0eaff;color:var(--purple);border:1px solid #c8a8f0;}
+  .tb-ha{background:#fff0e8;color:var(--orange);border:1px solid #f0b888;}
+  .tb-eye{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+
+  /* DETAIL PANEL */
+  .detail-panel{
+    background:var(--card);border:1px solid var(--border);border-radius:8px;
+    padding:20px;box-shadow:var(--shadow);margin-bottom:12px;
+  }
+  .dp-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.05em;
+            color:var(--text);margin-bottom:12px;}
+
+  /* TABLE */
+  .tw{overflow-x:auto;border-radius:8px;border:1px solid var(--border);
+      margin-bottom:12px;box-shadow:var(--shadow);background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead tr{background:#eef2f8;}
+  thead th{padding:10px 15px;text-align:left;font-family:var(--mono);
+           font-size:10px;letter-spacing:.1em;color:var(--muted);
+           border-bottom:1px solid var(--border);white-space:nowrap;}
+  tbody tr{border-bottom:1px solid #edf0f6;transition:background .1s;}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:#f4f8ff;}
+  tbody td{padding:10px 15px;vertical-align:middle;}
+  .ic{font-weight:600;color:var(--text);}
+  .ic-s{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
+  .rb{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap;}
+  .rb-ok{background:#e6f5ee;color:var(--green);border:1px solid #a8dec0;}
+  .rb-bad{background:#ffeaea;color:var(--red);border:1px solid #f0a8a8;}
+  .rb-warn{background:#fff8e6;color:var(--yellow);border:1px solid #e0d080;}
+  .note-td{font-size:12px;color:var(--muted);line-height:1.5;}
+  .note-td strong{color:var(--orange);}
+
+  /* TIPS */
+  .tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:768px){.tips-grid{grid-template-columns:1fr;}}
+  .tip-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:17px;box-shadow:var(--shadow);}
+  .tip-icon{font-size:20px;margin-bottom:7px;}
+  .tip-card h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;}
+  .tip-card p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .tip-card p strong{color:var(--accent);}
+
+  /* KAPTON */
+  .kapton-list{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;
+               display:grid;grid-template-columns:repeat(2,1fr);gap:6px;box-shadow:var(--shadow);}
+  @media(max-width:600px){.kapton-list{grid-template-columns:1fr;}}
+  .ki{display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 10px;
+      background:#fafbfe;border-radius:5px;border:1px solid transparent;
+      cursor:pointer;transition:all .15s;user-select:none;}
+  .ki:hover{border-color:var(--border);background:#f0f4ff;}
+  .kb{width:16px;height:16px;border:1.5px solid var(--border);border-radius:3px;
+      flex-shrink:0;display:flex;align-items:center;justify-content:center;
+      font-size:10px;color:var(--green);transition:all .15s;}
+  .ki.ck .kb{background:#e4f7ee;border-color:var(--green);}
+  .ki.ck .kb::after{content:'✓';font-weight:700;}
+  .ki.ck{border-color:#b0e0c8;background:#f0fbf5;}
+  .ki.ck .kl{color:var(--muted);text-decoration:line-through;}
+
+  .note-box{background:#fffbe8;border:1px solid #e0d080;border-left:4px solid #c0a000;
+            border-radius:6px;padding:14px 18px;margin-top:12px;font-size:13px;color:#3a3000;line-height:1.6;}
+  .note-box strong{color:#1a1800;}
+
+  footer{border-top:1px solid var(--border);background:var(--card);padding:18px 32px;}
+  .fi{max-width:1100px;margin:0 auto;display:flex;align-items:center;
+      justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  footer .fl{font-size:12px;color:var(--muted);}
+  footer .fl strong{color:var(--accent);}
+  footer .fr{font-family:var(--mono);font-size:11px;color:#b0b8c8;}
+
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  section,.warn{animation:fu .35s ease both;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="badge">DIAGNOSIS GUIDE · NO POWER · 2024</div>
+    <h1>วินิจฉัย <span>NO POWER</span><br>มือถือเปิดไม่ติด</h1>
+    <div class="subtitle">Flow Chart · iPhone & Android · ใช้คู่กับ DC Supply + Multimeter</div>
+    <div class="badge-row">
+      <div class="bpill"><span style="font-size:15px">🔋</span><div><span class="bl">DC SUPPLY</span><span class="bv">Aifen 3006</span></div></div>
+      <div class="bpill"><span style="font-size:15px">📟</span><div><span class="bl">MULTIMETER</span><span class="bv">DT-17N V2.0</span></div></div>
+      <div class="bpill"><span style="font-size:15px">🔥</span><div><span class="bl">HOT AIR</span><span class="bv">YCS R1 Pro</span></div></div>
+      <div class="bpill"><span style="font-size:15px">🔩</span><div><span class="bl">SOLDERING</span><span class="bv">Aifen A9 Plus</span></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- WARN -->
+  <div class="warn">
+    <div class="wt">⚠ ก่อนเริ่มวินิจฉัยทุกครั้ง</div>
+    <ul>
+      <li><strong>ตรวจ Short ก่อนต่อไฟ</strong> — Continuity mode แตะ + และ − แบต ถ้า Beep ทั้งสองทาง = Hard Short หยุดทันที อย่าต่อไฟ</li>
+      <li><strong>ตรวจสภาพน้ำก่อน</strong> — ดูคราบ oxidation สีเขียว/ขาว ถ้ามีน้ำต้องทำความสะอาดด้วย IPA 99% ก่อนวินิจฉัยไฟฟ้า</li>
+      <li><strong>ถอดแบตเตอรี่ก่อนเสมอ</strong> — ก่อนต่อสาย DC Supply ต้องถอดแบตออก ยกเว้นขั้นตอนที่ต้องใส่แบต</li>
+      <li><strong>"No Power" มีหลายสาเหตุ</strong> — อ่าน flowchart ตามลำดับ อย่าข้ามขั้น เพราะสาเหตุที่ง่ายที่สุดมักอยู่ต้น flow</li>
+    </ul>
+  </div>
+
+  <!-- FLOWCHART SECTION 1: INITIAL CHECK -->
+  <section>
+    <div class="sec"><h2>🔍 Phase 1 — ตรวจเบื้องต้น ก่อนต่อไฟ (Cold Test)</h2><div class="ln"></div><div class="tag">NO POWER / NO TOOLS YET</div></div>
+    <div class="flowchart-wrap">
+
+      <!-- START -->
+      <div class="fn fn-start">
+        <div class="fn-title">📱 มือถือเปิดไม่ติด — เริ่มต้น</div>
+        <div class="fn-sub">กด Power ไม่ขึ้น / จอดำ / ไม่สั่น</div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+
+      <!-- STEP 1: Visual -->
+      <div class="fn fn-check">
+        <div class="fn-icon">👁️</div>
+        <div class="fn-title">ตรวจสภาพบอร์ดด้วยตา</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-eye">Visual</span>
+          ดูคราบน้ำ (เขียว/ขาว), ไหม้, บวม, ชิปแตก, pad หาย
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+
+      <!-- BRANCH: water damage? -->
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">❓ พบคราบน้ำ / ไหม้ไหม?</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-2" style="margin-bottom:8px">
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px">✓ มีคราบน้ำ</div>
+          <div class="fn fn-warn">
+            <div class="fn-title">🧴 ทำความสะอาดก่อน</div>
+            <div class="fn-sub">แช่ IPA 99% + แปรง → เป่าแห้ง → กลับมาทดสอบใหม่</div>
+          </div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:4px">✗ ไม่มี ปกติ</div>
+          <div class="fn fn-ok">
+            <div class="fn-title">✓ บอร์ดดูสะอาด</div>
+            <div class="fn-sub">ดำเนินการตรวจต่อ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+
+      <!-- STEP 2: Short Check -->
+      <div class="fn fn-check">
+        <div class="fn-icon">📟</div>
+        <div class="fn-title">ตรวจ Short ก่อนต่อไฟทุกครั้ง</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-mm">Multimeter</span>
+          Continuity mode · แตะ + และ − connector แบต · ทดสอบทั้งสองทิศทาง
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+
+      <!-- BRANCH: Short? -->
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">❓ Beep ทั้งสองทาง?</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-2">
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:4px">🔴 Beep ทั้งสองทาง = HARD SHORT</div>
+          <div class="fn fn-bad">
+            <div class="fn-title">💥 Hard Short — อันตราย</div>
+            <div class="fn-sub">→ ต่อ DC Supply 0.5V/0.1A · หาชิปร้อน IPA/Thermal · ถอดชิปทีละตัว → ดู Phase 3</div>
+          </div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px">✓ ไม่ Beep = ไม่มี Short</div>
+          <div class="fn fn-ok">
+            <div class="fn-title">✓ ปลอดภัย ไม่มี Short</div>
+            <div class="fn-sub">ดำเนินการต่อ → Phase 2</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP: Diode Check -->
+      <div class="arrow-down" style="margin-top:8px"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+      <div class="fn fn-check">
+        <div class="fn-icon">⬛</div>
+        <div class="fn-title">ตรวจ Diode Value บน VBAT / Main Rail</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-mm">Multimeter Diode Mode</span>
+          ดำ = GND · แดง = VBAT test point · ค่าปกติ 0.35–0.55V
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">❓ ค่า Diode เป็นเท่าไหร่?</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-3">
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px">0.35–0.55V</div>
+          <div class="fn fn-ok"><div class="fn-title">✓ VBAT ปกติ</div><div class="fn-sub">→ Phase 2 ต่อ DC Supply</div></div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--yellow);margin-bottom:4px">0.05–0.25V</div>
+          <div class="fn fn-warn"><div class="fn-title">⚠ Partial Short</div><div class="fn-sub">ชิปบน VBAT rail รั่ว → Phase 3 หาจุด</div></div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--purple);margin-bottom:4px">OL / 1.2V</div>
+          <div class="fn fn-bad"><div class="fn-title">🔴 Open Circuit</div><div class="fn-sub">Rail ขาด / Fuse blown → ตรวจ fuse</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOWCHART SECTION 2: DC SUPPLY -->
+  <section>
+    <div class="sec"><h2>⚡ Phase 2 — ต่อ DC Supply อ่านกระแส</h2><div class="ln"></div><div class="tag">AIFEN 3006 · 3.80V</div></div>
+    <div class="flowchart-wrap">
+
+      <div class="fn fn-fix">
+        <div class="fn-icon">🔋</div>
+        <div class="fn-title">ตั้ง DC Supply: 3.80V / Limit 0.5A → ต่อสาย → เปิด Output</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-dc">DC Supply</span>
+          ถอดแบตออก · ต่อสาย Boot Cable · สังเกตกระแสทันทีที่เปิด Output
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div><div class="ad-label">อ่านกระแส Standby (ก่อนกด Power)</div></div>
+
+      <!-- Standby current branch -->
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">❓ กระแส Standby เป็นเท่าไหร่?</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-3" style="margin-bottom:8px">
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px">0 – 15mA ✓</div>
+          <div class="fn fn-ok"><div class="fn-title">✓ ปกติ</div><div class="fn-sub">กด Power แล้วดูกระแส Boot ▼</div></div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--yellow);margin-bottom:4px">30 – 300mA ⚠</div>
+          <div class="fn fn-warn"><div class="fn-title">⚠ Partial Short</div><div class="fn-sub">มีชิปรั่ว → Phase 3 หาจุด</div></div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:4px">500mA – 1A+ 🔴</div>
+          <div class="fn fn-bad"><div class="fn-title">💥 Hard Short</div><div class="fn-sub">Short Killer ตัด → Phase 3 ทันที</div></div>
+        </div>
+      </div>
+
+      <!-- 0mA path -->
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">หรือ 0mA เลย?</div><div class="bd-line"></div></div>
+      <div style="margin-bottom:8px">
+        <div class="fn fn-bad">
+          <div class="fn-title">🔴 0mA — Open Circuit / สายไม่ถึงบอร์ด</div>
+          <div class="fn-sub">ตรวจ: สาย Boot Cable · connector แบต · Fuse บนบอร์ด · PP_BATT_VCC line → Phase 4 ตรวจ PMIC</div>
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div><div class="ad-label">กด Power Button</div></div>
+
+      <!-- Boot current branch -->
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">❓ กระแสหลังกด Power?</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-3">
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px">ขึ้นเป็นขั้น ✓<br><span style="font-size:10px">50→150→300→500mA</span></div>
+          <div class="fn fn-ok">
+            <div class="fn-title">✓ Boot ปกติ!</div>
+            <div class="fn-sub">กระแส idle 200–400mA → บอร์ดสุขภาพดี ตรวจ software / display</div>
+          </div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--yellow);margin-bottom:4px">ขึ้นแล้วตก ⚠<br><span style="font-size:10px">กลับ 0 แล้ววนซ้ำ</span></div>
+          <div class="fn fn-warn">
+            <div class="fn-title">⚠ Boot Loop / Crash</div>
+            <div class="fn-sub">ดูว่า crash ตอน Stage ไหน → ตรวจ NAND / WiFi / Baseband</div>
+          </div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--purple);margin-bottom:4px">กดแล้วไม่ขึ้น 🔴<br><span style="font-size:10px">กระแสไม่เปลี่ยน</span></div>
+          <div class="fn fn-bad">
+            <div class="fn-title">🔴 PMIC / Power Button</div>
+            <div class="fn-sub">Power button ขาด หรือ PMIC ไม่รับ → Phase 4</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boot stuck -->
+      <div class="arrow-down" style="margin-top:8px"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">กระแสค้างที่ 250mA ไม่ขยับ?</div><div class="bd-line"></div></div>
+      <div class="fn fn-warn" style="margin-bottom:8px">
+        <div class="fn-title">⚠ Preloader Stuck — NAND / CPU Boot Fail</div>
+        <div class="fn-sub">
+          iPhone: ลอง DFU restore · Android: ลอง EDL / SP Flash Tool · ถ้าไม่ได้ = NAND เสีย → Phase 5
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FLOWCHART SECTION 3: SHORT HUNTING -->
+  <section>
+    <div class="sec"><h2>🔬 Phase 3 — ตามหา Short Circuit</h2><div class="ln"></div><div class="tag">SHORT HUNTING</div></div>
+    <div class="flowchart-wrap">
+
+      <div class="fn fn-fix">
+        <div class="fn-title">⚡ ตั้ง DC Supply: 0.5V / 0.1–0.2A → เปิด output</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-dc">DC Supply</span>
+          แรงดันต่ำมาก พอให้ชิปที่ short ร้อนขึ้น แต่ไม่ทำลายชิปอื่น
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+
+      <!-- Methods branch -->
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">วิธีหาจุด Short</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-3" style="margin-bottom:12px">
+        <div class="fn fn-check">
+          <div class="fn-icon">🧴</div>
+          <div class="fn-title">วิธี IPA Alcohol</div>
+          <div class="fn-sub">หยด IPA 99% บนบอร์ด → เปิด output → จุดที่แห้งเร็วกว่า = Short อยู่ที่นั่น</div>
+        </div>
+        <div class="fn fn-check">
+          <div class="fn-icon">🌡️</div>
+          <div class="fn-title">วิธี Thermal Camera</div>
+          <div class="fn-sub">เปิด output → ถ่าย thermal → จุดร้อนสีเหลือง/แดง = ชิปที่ short</div>
+        </div>
+        <div class="fn fn-check">
+          <div class="fn-icon">🤚</div>
+          <div class="fn-title">วิธีสัมผัส (ระวัง)</div>
+          <div class="fn-sub">แตะปลายนิ้วรอบบอร์ด 2–3 วิ → ร้อนผิดปกติ = สงสัยชิปนั้น</div>
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div><div class="ad-label">พบชิปที่สงสัย</div></div>
+
+      <div class="fn fn-check">
+        <div class="fn-icon">⬛</div>
+        <div class="fn-title">ตรวจ Diode Value รอบชิปที่สงสัย</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-mm">Multimeter Diode</span>
+          ดำ = GND · วัดทุก pin ของชิปที่สงสัย · ค่า 0.000 = pin นั้น short
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div><div class="ad-label">ยืนยันชิป</div></div>
+
+      <div class="fn fn-fix">
+        <div class="fn-title">🔥 ถอดชิปที่สงสัยออก → ตรวจ Diode ใหม่</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-ha">Hot Air YCS R1</span>
+          ถอดชิปทีละตัว → ตรวจ Diode ใหม่หลังถอดแต่ละตัว · ถ้าค่ากลับปกติ = ชิปตัวนั้นคือต้นเหตุ
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">❓ Short หายไปหลังถอดชิปไหน?</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-2">
+        <div class="fn fn-ok">
+          <div class="fn-title">✓ Short หาย = ชิปตัวนั้นคือปัญหา</div>
+          <div class="fn-sub">เปลี่ยนชิปใหม่ (reflow/reball) → ตรวจ Diode ยืนยัน → Phase 2 Boot test</div>
+        </div>
+        <div class="fn fn-warn">
+          <div class="fn-title">⚠ Short ยังอยู่ = cap / resistor บน rail</div>
+          <div class="fn-sub">ดู schematic หา cap บน rail นั้น → ถอดทีละตัว → ตรวจ Diode ซ้ำ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOWCHART SECTION 4: PMIC / POWER CHAIN -->
+  <section>
+    <div class="sec"><h2>🔌 Phase 4 — ตรวจ PMIC & Power Chain</h2><div class="ln"></div><div class="tag">0mA / NO BOOT / PMIC</div></div>
+    <div class="flowchart-wrap">
+
+      <div class="fn fn-check">
+        <div class="fn-icon">🔍</div>
+        <div class="fn-title">ตรวจ Fuse บน Power Rail ทั้งหมด</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-mm">Multimeter Continuity</span>
+          Fuse หมดประกัน → ไม่ Beep → เปลี่ยน Fuse หรือ Bridge ด้วย jumper wire
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+
+      <div class="fn fn-check">
+        <div class="fn-icon">📡</div>
+        <div class="fn-title">วัด PMIC Input Voltage (VBAT line)</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-mm">Multimeter Voltage</span>
+          <span class="tool-badge tb-dc">DC Supply ON</span>
+          แดง = VBAT pin ของ PMIC · ต้องมีแรงดัน 3.8V ถ้า 0V = สายจาก connector ถึง PMIC ขาด
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">❓ PMIC มี Input ไหม?</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-2" style="margin-bottom:8px">
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px">✓ มี 3.8V Input</div>
+          <div class="fn fn-ok"><div class="fn-title">PMIC รับไฟได้</div><div class="fn-sub">→ ตรวจ Output rails ▼</div></div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:4px">🔴 0V ไม่มี Input</div>
+          <div class="fn fn-bad"><div class="fn-title">Track / Pad ขาด</div><div class="fn-sub">ตรวจ continuity ตาม line → jumper wire ซ่อม track</div></div>
+        </div>
+      </div>
+
+      <div class="fn fn-check">
+        <div class="fn-icon">📊</div>
+        <div class="fn-title">วัด PMIC Output Rails ขณะ Boot</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-mm">Multimeter Voltage</span>
+          วัด PP_VDD_MAIN / PP1V8 / PP3V0 / PP_CPU ทีละ rail ตาม schematic · ต้องมีแรงดัน
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">❓ PMIC Output?</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-2">
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px">✓ ทุก Rail มีแรงดัน</div>
+          <div class="fn fn-ok"><div class="fn-title">PMIC ทำงาน</div><div class="fn-sub">→ Phase 5 ตรวจ CPU / NAND</div></div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:4px">🔴 บาง Rail ไม่มีแรงดัน</div>
+          <div class="fn fn-bad"><div class="fn-title">PMIC เสีย / Rail short</div><div class="fn-sub">ตรวจ Diode บน Rail ที่ 0V → ถ้าไม่ Short = PMIC ตาย → เปลี่ยน PMIC</div></div>
+        </div>
+      </div>
+
+      <!-- Power button check -->
+      <div class="arrow-down" style="margin-top:8px"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+      <div class="fn fn-check">
+        <div class="fn-icon">🔘</div>
+        <div class="fn-title">ตรวจ Power Button Line</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-mm">Multimeter Continuity</span>
+          ตรวจ continuity ตาม PWR_BTN line · ถ้า Beep เมื่อกดปุ่ม = Power button ดี · ไม่ Beep = สายขาด / button เสีย
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOWCHART SECTION 5: ADVANCED -->
+  <section>
+    <div class="sec"><h2>🧠 Phase 5 — CPU / NAND / Baseband</h2><div class="ln"></div><div class="tag">ADVANCED · PMIC OK</div></div>
+    <div class="flowchart-wrap">
+
+      <div class="fn fn-check">
+        <div class="fn-icon">💻</div>
+        <div class="fn-title">ลอง DFU / EDL Mode ก่อน</div>
+        <div class="fn-sub">iPhone: DFU restore ใน iTunes · Android: EDL mode + QFIL / SP Flash Tool · ถ้า restore สำเร็จ = software ปัญหา ไม่ใช่ hardware</div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">❓ Restore สำเร็จไหม?</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-2" style="margin-bottom:8px">
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px">✓ สำเร็จ</div>
+          <div class="fn fn-end-ok"><div class="fn-title">✅ ซ่อมสำเร็จ! Software ปัญหา</div></div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:4px">🔴 ไม่สำเร็จ / ไม่เห็น device</div>
+          <div class="fn fn-bad"><div class="fn-title">Hardware ปัญหา → ตรวจ NAND</div></div>
+        </div>
+      </div>
+
+      <div class="fn fn-check">
+        <div class="fn-icon">💾</div>
+        <div class="fn-title">ตรวจ NAND Rail Diode Value</div>
+        <div class="fn-sub">
+          <span class="tool-badge tb-mm">Multimeter Diode</span>
+          iPhone: PP3V0_NAND, PP0V9_NAND · Android: VDD_IO, VCC_EMMC · ค่า 0.000 = rail short → ถอด NAND ตรวจ
+        </div>
+      </div>
+
+      <div class="arrow-down"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">❓ Diode value บน NAND rails?</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-3">
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px">0.35–0.55V ✓</div>
+          <div class="fn fn-ok"><div class="fn-title">NAND Rail ปกติ</div><div class="fn-sub">→ ตรวจ CPU / AP</div></div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:4px">0.000 🔴</div>
+          <div class="fn fn-bad"><div class="fn-title">NAND Short</div><div class="fn-sub">ถอด NAND → ตรวจ Diode ใหม่ · ถ้าหาย = NAND ตาย → เปลี่ยน</div></div>
+        </div>
+        <div>
+          <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--purple);margin-bottom:4px">OL 🔴</div>
+          <div class="fn fn-bad"><div class="fn-title">Rail Open</div><div class="fn-sub">Track ขาด / coil หาย → ซ่อม track</div></div>
+        </div>
+      </div>
+
+      <div class="arrow-down" style="margin-top:8px"><div class="ad-line"></div><div class="ad-head">▼</div></div>
+
+      <!-- Results -->
+      <div class="branch-div"><div class="bd-line"></div><div class="bd-label">สรุปผลการซ่อม</div><div class="bd-line"></div></div>
+      <div class="branch-row branch-2">
+        <div class="fn fn-end-ok" style="padding:16px">
+          <div class="fn-title">✅ ซ่อมสำเร็จ</div>
+          <div class="fn-sub" style="color:rgba(255,255,255,.8)">Boot สำเร็จ · กระแส idle ปกติ · ทดสอบ function ทั้งหมด</div>
+        </div>
+        <div class="fn fn-end-bad" style="padding:16px">
+          <div class="fn-title">❌ เกินศักยภาพ / Board ตาย</div>
+          <div class="fn-sub" style="color:rgba(255,255,255,.8)">CPU / AP เสีย · Secure Enclave fail · แจ้งลูกค้า</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK REF TABLE -->
+  <section>
+    <div class="sec"><h2>📊 ตารางอ้างอิงด่วน — กระแส vs สาเหตุ</h2><div class="ln"></div><div class="tag">QUICK REFERENCE</div></div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>กระแส Standby (ก่อน Power)</th>
+          <th>กระแสหลัง Power</th>
+          <th>สาเหตุที่น่าจะเป็น</th>
+          <th>Phase ถัดไป</th>
+          <th>เครื่องมือ</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="rb rb-bad">0 mA</span></td>
+            <td style="color:var(--muted);font-size:12px">—</td>
+            <td><div class="ic">Open Circuit</div><div class="ic-s">Fuse ขาด / Track ขาด / connector</div></td>
+            <td><span class="rb rb-warn">Phase 4</span></td>
+            <td style="font-size:12px">Multimeter Continuity</td>
+          </tr>
+          <tr>
+            <td><span class="rb rb-ok">0–15 mA</span></td>
+            <td style="color:var(--muted);font-size:12px">ไม่ขึ้น / ค้าง</td>
+            <td><div class="ic">PMIC ไม่ init / Power button</div><div class="ic-s">PMIC ตาย หรือ PWR line ขาด</div></td>
+            <td><span class="rb rb-warn">Phase 4</span></td>
+            <td style="font-size:12px">Multimeter Voltage + Diode</td>
+          </tr>
+          <tr>
+            <td><span class="rb rb-ok">0–15 mA</span></td>
+            <td style="color:var(--muted);font-size:12px">ขึ้นขั้น → ค้าง 250mA</td>
+            <td><div class="ic">Preloader Stuck</div><div class="ic-s">NAND / Bootloader ปัญหา</div></td>
+            <td><span class="rb rb-warn">Phase 5</span></td>
+            <td style="font-size:12px">DFU/EDL + Diode NAND</td>
+          </tr>
+          <tr>
+            <td><span class="rb rb-ok">0–15 mA</span></td>
+            <td style="color:var(--muted);font-size:12px">ขึ้นขั้น → 300–500mA idle</td>
+            <td><div class="ic">Boot สำเร็จ</div><div class="ic-s">บอร์ดปกติ ปัญหาอื่น</div></td>
+            <td><span class="rb rb-ok">ตรวจ Display</span></td>
+            <td style="font-size:12px">ทดสอบ function</td>
+          </tr>
+          <tr>
+            <td><span class="rb rb-warn">30–300 mA</span></td>
+            <td style="color:var(--muted);font-size:12px">—</td>
+            <td><div class="ic">Partial Short</div><div class="ic-s">ชิปรั่ว / leakage บน power rail</div></td>
+            <td><span class="rb rb-bad">Phase 3</span></td>
+            <td style="font-size:12px">IPA + Thermal + Diode</td>
+          </tr>
+          <tr>
+            <td><span class="rb rb-bad">500mA – 1A+</span></td>
+            <td style="color:var(--muted);font-size:12px">Short Killer ตัด</td>
+            <td><div class="ic">Hard Short</div><div class="ic-s">Cap ระเบิด / น้ำ / ชิป short</div></td>
+            <td><span class="rb rb-bad">Phase 3 ทันที</span></td>
+            <td style="font-size:12px">0.5V/0.1A + IPA/Thermal</td>
+          </tr>
+          <tr>
+            <td><span class="rb rb-ok">0–15 mA</span></td>
+            <td style="color:var(--muted);font-size:12px">ขึ้น-ลง วนซ้ำ</td>
+            <td><div class="ic">Boot Loop</div><div class="ic-s">NAND bad / WiFi crash / OS corrupt</div></td>
+            <td><span class="rb rb-warn">Phase 5</span></td>
+            <td style="font-size:12px">DFU/EDL → Diode NAND</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- IPHONE vs ANDROID -->
+  <section>
+    <div class="sec"><h2>📱 ความแตกต่าง iPhone vs Android</h2><div class="ln"></div><div class="tag">PLATFORM DIFFERENCES</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px">
+      <div class="detail-panel">
+        <div class="dp-title">🍎 iPhone — Power Rails หลัก</div>
+        <table style="width:100%;font-size:12.5px;border-collapse:collapse">
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:6px 0;font-family:var(--mono);font-size:11px;color:var(--accent)">PP_BATT_VCC</td>
+            <td style="padding:6px 0;color:var(--muted)">Main battery input</td>
+            <td style="padding:6px 0;text-align:right"><span class="rb rb-ok">~3.8V</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:6px 0;font-family:var(--mono);font-size:11px;color:var(--accent)">PP_VDD_MAIN</td>
+            <td style="padding:6px 0;color:var(--muted)">Main system rail</td>
+            <td style="padding:6px 0;text-align:right"><span class="rb rb-ok">~3.8V</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:6px 0;font-family:var(--mono);font-size:11px;color:var(--accent)">PP1V8_S3</td>
+            <td style="padding:6px 0;color:var(--muted)">1.8V IO rail</td>
+            <td style="padding:6px 0;text-align:right"><span class="rb rb-ok">1.8V</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:6px 0;font-family:var(--mono);font-size:11px;color:var(--accent)">PP3V0_NAND</td>
+            <td style="padding:6px 0;color:var(--muted)">NAND power</td>
+            <td style="padding:6px 0;text-align:right"><span class="rb rb-ok">3.0V</span></td>
+          </tr>
+          <tr>
+            <td style="padding:6px 0;font-family:var(--mono);font-size:11px;color:var(--accent)">PP_CPU</td>
+            <td style="padding:6px 0;color:var(--muted)">CPU core</td>
+            <td style="padding:6px 0;text-align:right"><span class="rb rb-ok">0.8–1.2V</span></td>
+          </tr>
+        </table>
+        <div style="margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6">
+          ⚠ iPhone 8+ มี 2 ชั้น (bi-layer) ต้องระวัง trace ที่ผ่านระหว่างชั้น
+        </div>
+      </div>
+      <div class="detail-panel">
+        <div class="dp-title">🤖 Android — Power Rails หลัก (Qualcomm)</div>
+        <table style="width:100%;font-size:12.5px;border-collapse:collapse">
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:6px 0;font-family:var(--mono);font-size:11px;color:var(--orange)">VPH_PWR</td>
+            <td style="padding:6px 0;color:var(--muted)">Main battery rail</td>
+            <td style="padding:6px 0;text-align:right"><span class="rb rb-ok">~3.8V</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:6px 0;font-family:var(--mono);font-size:11px;color:var(--orange)">VIO</td>
+            <td style="padding:6px 0;color:var(--muted)">IO voltage</td>
+            <td style="padding:6px 0;text-align:right"><span class="rb rb-ok">1.8V</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:6px 0;font-family:var(--mono);font-size:11px;color:var(--orange)">VCORE</td>
+            <td style="padding:6px 0;color:var(--muted)">CPU core</td>
+            <td style="padding:6px 0;text-align:right"><span class="rb rb-ok">0.9–1.0V</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:6px 0;font-family:var(--mono);font-size:11px;color:var(--orange)">VCC_EMMC</td>
+            <td style="padding:6px 0;color:var(--muted)">UFS/eMMC power</td>
+            <td style="padding:6px 0;text-align:right"><span class="rb rb-ok">2.9V</span></td>
+          </tr>
+          <tr>
+            <td style="padding:6px 0;font-family:var(--mono);font-size:11px;color:var(--orange)">VREG_L</td>
+            <td style="padding:6px 0;color:var(--muted)">LDO sub-rails</td>
+            <td style="padding:6px 0;text-align:right"><span class="rb rb-ok">1.2–3.0V</span></td>
+          </tr>
+        </table>
+        <div style="margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6">
+          ⚠ Samsung Exynos มักมี Underfill บน CPU/Modem ต้องตัดก่อนถอด
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRO TIPS -->
+  <section>
+    <div class="sec"><h2>💡 เทคนิคจากช่างมืออาชีพ</h2><div class="ln"></div><div class="tag">PRO TIPS</div></div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">📋</div>
+        <h4>ทำตาม Phase ตามลำดับ</h4>
+        <p>อย่าข้าม Phase เพราะอยากได้คำตอบเร็ว สาเหตุที่ง่ายที่สุด (fuse ขาด, connector หลวม) มักอยู่ใน Phase ต้น ถ้าข้ามแล้วไปเปลี่ยน PMIC โดยไม่จำเป็น เสียทั้งเงินและเวลา</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📚</div>
+        <h4>เปรียบกับ Reference Board</h4>
+        <p>ค่า Diode value บนบอร์ดดีคือเป้าหมาย ถ้ามีบอร์ดดีเครื่องเดิมก็ดีมาก หรือใช้ schematic จาก <strong>ZXW / Wuxinji / Vipfix</strong> เพื่อดูค่า reference แต่ละ test point</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🧴</div>
+        <h4>IPA ก่อน Thermal Camera</h4>
+        <p>ถ้าไม่มี thermal camera, IPA 99% ก็ทำงานได้ดีมาก ตั้ง <strong>0.5V/0.1A</strong> หยด IPA แล้วเปิด output ดูจุดที่แห้งก่อน = short นั้นเอง ง่ายและถูกมาก</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔴</div>
+        <h4>Hard Short — ปรับ Voltage ต่ำ</h4>
+        <p>เมื่อพบ Hard Short อย่าต่อที่ 3.8V เด็ดขาด ให้ลด <strong>0.5V/0.1A</strong> เพื่อให้ความร้อนเพียงพอหาจุด short แต่ไม่ทำลายชิปอื่น current limit สำคัญมาก</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💾</div>
+        <h4>NAND ถอดตรวจก่อน</h4>
+        <p>ถ้าบอร์ดค้างที่ 250mA หรือ Boot loop, <strong>ถอด NAND ออกแล้วตรวจ Diode</strong> บน NAND rail ใหม่ก่อน ถ้า Short หาย = NAND ตาย ถ้า Short ยังอยู่ = cap บน rail นั้น</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📱</div>
+        <h4>จอดำ ≠ No Power</h4>
+        <p>ถ้ากระแส idle ปกติ 300–500mA แต่จอดำ ให้ <strong>โทรหาเครื่องก่อน</strong> ถ้ามีเสียงกริ่ง = บอร์ดปกติ ปัญหาอยู่ที่จอ / backlight / FPC connector ไม่ใช่ board-level</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section>
+    <div class="sec"><h2>✅ Checklist ก่อนวินิจฉัย No Power</h2><div class="ln"></div><div class="tag">ทุกครั้งก่อนเริ่ม</div></div>
+    <div class="kapton-list">
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">ถอดแบตเตอรี่ออกแล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">ตรวจน้ำ / คราบ oxidation ด้วยตาก่อน</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">Continuity test ที่ + และ − แบต (Short check) ผ่านแล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">ตั้ง DC Supply: 3.80V / 0.5A limit แล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">Boot Cable ถูกรุ่น / ถูกขั้วแล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">Multimeter พร้อมใช้งาน (Diode mode / Voltage)</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">มี Schematic / ZXW พร้อมอ้างอิงแล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">IPA 99% และ Thermal Camera / นิ้วพร้อมใช้</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">จดบันทึกค่ากระแส Standby ก่อนกด Power</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">ปฏิบัติตาม Phase ตามลำดับ ไม่ข้าม</span></label>
+    </div>
+    <div class="note-box">
+      <strong>💡 จำไว้:</strong> "No Power" มีสาเหตุได้หลายสิบอย่าง ช่างที่เก่งไม่ใช่คนที่เดาถูก แต่คือคนที่ <strong>ทำตาม flow อย่างเป็นระบบ</strong> และรู้ว่าต้องวัดอะไรในแต่ละขั้น ข้อมูลที่ได้จากเครื่องมือคือความจริง ไม่ใช่การเดา
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="fi">
+    <div class="fl">คู่มือ <strong>วินิจฉัย No Power</strong> · อ้างอิงจากช่างซ่อม board-level มืออาชีพ (Rossmann Group, iPad Rehab, TechGuru, PhoneHub)<br>ใช้ร่วมกับ Aifen 3006 · DT-17N V2.0 · YCS R1 Pro · Aifen A9 Plus</div>
+    <div class="fr">v1.0 · 2024</div>
+  </div>
+</footer>
+
+<a href="index.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:flex;align-items:center;gap:6px;background:rgba(14,30,56,.88);border:1px solid rgba(80,140,255,.35);color:#80b0ff;font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.08em;padding:7px 14px;border-radius:4px;text-decoration:none;backdrop-filter:blur(6px);transition:background .18s;" onmouseover="this.style.background='rgba(28,60,110,.95)'" onmouseout="this.style.background='rgba(14,30,56,.88)'">← BACK</a>
+</body>
+</html>

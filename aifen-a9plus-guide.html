@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือ Aifen A9 Plus — ตารางอุณหภูมิ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #f2f5f8;
+    --card:     #ffffff;
+    --surface:  #e8ecf2;
+    --border:   #d4dae6;
+    --accent:   #1a56b0;
+    --accent2:  #2d7dd2;
+    --orange:   #c4540a;
+    --green:    #1a7a42;
+    --yellow:   #7a6200;
+    --red:      #b02020;
+    --text:     #17202e;
+    --muted:    #637085;
+    --shadow:   0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+    --mono:     'IBM Plex Mono', monospace;
+    --thai:     'Sarabun', sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:var(--thai); font-size:15px; line-height:1.72; }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d2248 0%, #1a3a70 55%, #0d2040 100%);
+    border-bottom: 3px solid var(--accent2);
+    padding: 38px 0 30px;
+    position: relative; overflow: hidden;
+  }
+  header::before {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 55% 90% at 85% 50%, rgba(45,125,210,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 35% 55% at 8%  80%, rgba(61,180,120,0.09) 0%, transparent 60%);
+  }
+  .hdr { max-width:1100px; margin:0 auto; padding:0 32px; position:relative; }
+  .badge {
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(45,125,210,0.22); border:1px solid rgba(100,170,255,0.35);
+    color:#90c0ff; font-family:var(--mono); font-size:11px;
+    letter-spacing:.12em; padding:4px 12px; border-radius:2px; margin-bottom:14px;
+  }
+  .badge::before { content:'●'; font-size:8px; }
+  h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(34px,5.5vw,60px);
+       letter-spacing:.04em; color:#fff; line-height:1; margin-bottom:6px; }
+  h1 span { color:#6eb4ff; }
+  .subtitle { font-size:13.5px; color:#8090aa; font-family:var(--mono); margin-bottom:24px; }
+
+  .spec-strip { display:flex; flex-wrap:wrap; gap:8px; }
+  .sp {
+    display:flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.13);
+    border-radius:4px; padding:6px 13px; font-size:13px;
+  }
+  .sp .lbl { color:#7a90a8; font-size:10px; font-family:var(--mono); display:block; }
+  .sp .val { color:#fff; font-weight:600; font-family:var(--mono); }
+
+  /* ── MAIN ── */
+  main { max-width:1100px; margin:0 auto; padding:36px 32px 72px; }
+
+  /* SECTION TITLE */
+  .sec {
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:16px; margin-top:44px;
+  }
+  .sec:first-child { margin-top:0; }
+  .sec h2 { font-family:'Bebas Neue',sans-serif; font-size:23px; letter-spacing:.06em; color:var(--text); white-space:nowrap; }
+  .sec .ln { flex:1; height:1px; background:var(--border); }
+  .sec .tag {
+    font-family:var(--mono); font-size:10px; color:var(--muted);
+    letter-spacing:.1em; background:var(--surface);
+    padding:2px 8px; border-radius:3px; border:1px solid var(--border);
+  }
+
+  /* WARNING */
+  .warn {
+    background:#fff8f5; border:1px solid #f0c0a0; border-left:4px solid var(--orange);
+    border-radius:6px; padding:15px 20px; margin-bottom:30px;
+  }
+  .warn .wt { color:var(--orange); font-weight:700; font-family:var(--mono);
+              font-size:11.5px; letter-spacing:.1em; margin-bottom:7px; }
+  .warn ul { padding-left:17px; }
+  .warn li { margin-bottom:4px; color:#3a2010; font-size:13.5px; }
+  .warn li strong { color:#1a0a00; }
+
+  /* TABLE */
+  .tw { overflow-x:auto; border-radius:8px; border:1px solid var(--border);
+        margin-bottom:12px; box-shadow:var(--shadow); background:var(--card); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  thead tr { background:#eef2f8; }
+  thead th { padding:10px 15px; text-align:left; font-family:var(--mono);
+             font-size:10px; letter-spacing:.1em; color:var(--muted);
+             border-bottom:1px solid var(--border); white-space:nowrap; }
+  tbody tr { border-bottom:1px solid #edf0f6; transition:background .1s; }
+  tbody tr:last-child { border-bottom:none; }
+  tbody tr:hover { background:#f5f8ff; }
+  tbody td { padding:10px 15px; vertical-align:middle; }
+  .ic { font-weight:600; color:var(--text); }
+  .ic-s { font-size:11px; color:var(--muted); font-family:var(--mono); margin-top:1px; }
+
+  /* TEMP BADGE */
+  .t { font-family:var(--mono); font-size:12px; font-weight:700;
+       padding:3px 9px; border-radius:3px; display:inline-block; white-space:nowrap; }
+  .t1 { background:#e6f5ee; color:var(--green);  border:1px solid #a8dfc0; }
+  .t2 { background:#fdf6e0; color:var(--yellow); border:1px solid #e4d090; }
+  .t3 { background:#fff0e8; color:var(--orange); border:1px solid #f0b888; }
+  .t4 { background:#fff0e8; color:#c46010; border:1px solid #e8a860; }
+  .t5 { background:#ffeaea; color:var(--red);    border:1px solid #f0a8a8; }
+
+  /* TIP CHIP */
+  .tip { display:inline-flex; align-items:center; gap:4px;
+         padding:2px 8px; border-radius:3px; font-size:10px; font-family:var(--mono); }
+  .tip210 { background:#e8f2fe; color:var(--accent); border:1px solid #b0ccf0; }
+  .tip245 { background:#fdf6e0; color:var(--yellow); border:1px solid #e0c870; }
+  .tip115 { background:#f0faf4; color:var(--green);  border:1px solid #a8d8b8; }
+  .tip-any{ background:var(--surface); color:var(--muted); border:1px solid var(--border); }
+
+  .note { font-size:12px; color:var(--muted); max-width:220px; line-height:1.5; }
+  .note strong { color:var(--orange); }
+
+  /* TIP SHAPE CHIPS */
+  .sh { display:inline-flex; align-items:center; gap:4px;
+        padding:2px 7px; border-radius:3px; font-size:10px; font-family:var(--mono);
+        background:#f4f0ff; color:#5540b0; border:1px solid #ccc0f0; }
+
+  /* ── HANDLE COMPARE ── */
+  .handle-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:12px; }
+  @media(max-width:700px){ .handle-grid { grid-template-columns:1fr; } }
+  .hcard {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:8px; padding:18px; box-shadow:var(--shadow);
+  }
+  .hcard-top { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .hnum { font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:1;
+          color:var(--border); margin-right:2px; }
+  .hname { font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.08em; }
+  .hcard.t210 .hname { color:var(--accent); }
+  .hcard.t245 .hname { color:var(--yellow); }
+  .hcard.t115 .hname { color:var(--green); }
+  .hcard { border-top:3px solid var(--border); }
+  .hcard.t210 { border-top-color:var(--accent2); }
+  .hcard.t245 { border-top-color:#c4a000; }
+  .hcard.t115 { border-top-color:var(--green); }
+  .hspec { display:flex; flex-direction:column; gap:5px; }
+  .hrow { display:flex; justify-content:space-between; align-items:center;
+          font-size:13px; padding:5px 0; border-bottom:1px solid #f0f2f8; }
+  .hrow:last-child { border-bottom:none; }
+  .hrow .hl { color:var(--muted); font-size:12px; }
+  .hrow .hv { font-family:var(--mono); font-size:12px; font-weight:600; }
+  .hcard.t210 .hv { color:var(--accent); }
+  .hcard.t245 .hv { color:var(--yellow); }
+  .hcard.t115 .hv { color:var(--green); }
+  .hcard p { font-size:12.5px; color:var(--muted); line-height:1.55; margin-top:10px; }
+
+  /* ── PRESET BUILDER ── */
+  .preset-box {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:8px; padding:20px; box-shadow:var(--shadow); margin-bottom:12px;
+  }
+  .preset-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+  .preset-label { font-family:var(--mono); font-size:10px; letter-spacing:.1em;
+                  color:var(--muted); margin-bottom:6px; }
+  .ch-slot {
+    display:flex; align-items:center; gap:8px;
+    background:#f4f7fc; border:1px solid var(--border);
+    border-radius:5px; padding:8px 14px; min-width:150px;
+  }
+  .ch-num { font-family:'Bebas Neue',sans-serif; font-size:24px; color:var(--border); }
+  .ch-info { display:flex; flex-direction:column; }
+  .ch-info .cn { font-family:var(--mono); font-size:10px; color:var(--muted); }
+  .ch-info .cv { font-family:var(--mono); font-size:16px; font-weight:700; }
+  .ch-1 .cv { color:var(--green); }
+  .ch-2 .cv { color:var(--yellow); }
+  .ch-3 .cv { color:var(--orange); }
+  .ch-4 .cv { color:var(--red); }
+  .preset-note { font-size:12.5px; color:var(--muted); line-height:1.6; }
+  .preset-note strong { color:var(--text); }
+
+  /* ── TIPS GRID ── */
+  .tips-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media(max-width:768px){ .tips-grid { grid-template-columns:1fr; } }
+  .tip-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:8px; padding:17px; box-shadow:var(--shadow);
+  }
+  .tip-icon { font-size:20px; margin-bottom:7px; }
+  .tip-card h4 { font-size:14px; font-weight:700; color:var(--text); margin-bottom:5px; }
+  .tip-card p { font-size:12.5px; color:var(--muted); line-height:1.6; }
+  .tip-card p strong { color:var(--accent); }
+
+  /* ── TIP SHAPE GUIDE ── */
+  .shape-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  @media(max-width:600px){ .shape-grid { grid-template-columns:1fr; } }
+  .shape-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:8px; padding:16px; box-shadow:var(--shadow);
+  }
+  .shape-card h4 { font-family:var(--mono); font-size:11px; font-weight:700;
+                   letter-spacing:.1em; margin-bottom:10px; }
+  .sc-i  h4 { color:var(--accent); }
+  .sc-k  h4 { color:var(--orange); }
+  .sc-bc h4 { color:var(--green); }
+  .sc-c  h4 { color:var(--yellow); }
+  .shape-card ul { list-style:none; padding:0; }
+  .shape-card li { font-size:13px; padding:5px 0;
+                   border-bottom:1px solid #f0f2f8;
+                   display:flex; align-items:baseline; gap:7px; }
+  .shape-card li:last-child { border-bottom:none; }
+  .sc-i  li::before { content:'▸'; color:var(--accent); font-size:10px; flex-shrink:0; }
+  .sc-k  li::before { content:'▸'; color:var(--orange); font-size:10px; flex-shrink:0; }
+  .sc-bc li::before { content:'▸'; color:var(--green);  font-size:10px; flex-shrink:0; }
+  .sc-c  li::before { content:'▸'; color:var(--yellow); font-size:10px; flex-shrink:0; }
+
+  /* ── KAPTON ── */
+  .kapton-list {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:8px; padding:18px;
+    display:grid; grid-template-columns:repeat(2,1fr); gap:6px;
+    box-shadow:var(--shadow);
+  }
+  @media(max-width:600px){ .kapton-list { grid-template-columns:1fr; } }
+  .ki {
+    display:flex; align-items:center; gap:10px; font-size:13px;
+    padding:8px 10px; background:#fafbfe; border-radius:5px;
+    border:1px solid transparent; cursor:pointer; transition:all .15s; user-select:none;
+  }
+  .ki:hover { border-color:var(--border); background:#f0f5ff; }
+  .kb {
+    width:16px; height:16px; border:1.5px solid var(--border); border-radius:3px;
+    flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:10px; color:var(--green); transition:all .15s;
+  }
+  .ki.ck .kb { background:#e4f7ee; border-color:var(--green); }
+  .ki.ck .kb::after { content:'✓'; font-weight:700; }
+  .ki.ck { border-color:#b0e0c8; background:#f0fbf5; }
+  .ki.ck .kl { color:var(--muted); text-decoration:line-through; }
+
+  /* FOOTER */
+  footer { border-top:1px solid var(--border); background:var(--card); padding:18px 32px; }
+  .fi { max-width:1100px; margin:0 auto; display:flex; align-items:center;
+        justify-content:space-between; flex-wrap:wrap; gap:6px; }
+  footer .fl { font-size:12px; color:var(--muted); }
+  footer .fl strong { color:var(--accent); }
+  footer .fr { font-family:var(--mono); font-size:11px; color:#bcc4d0; }
+
+  @keyframes fu { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+  section,.warn { animation:fu .35s ease both; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr">
+    <div class="badge">PROFESSIONAL SOLDERING GUIDE · 2024</div>
+    <h1>AIFEN <span>A9 PLUS</span><br>SOLDERING GUIDE</h1>
+    <div class="subtitle">ตารางอุณหภูมิ · คู่มือการใช้งาน · แยกตามประเภทงาน</div>
+    <div class="spec-strip">
+      <div class="sp"><span style="font-size:16px">⚡</span><div><span class="lbl">POWER</span><span class="val">120W / 160W</span></div></div>
+      <div class="sp"><span style="font-size:16px">🌡️</span><div><span class="lbl">TEMP RANGE</span><span class="val">100 – 450°C</span></div></div>
+      <div class="sp"><span style="font-size:16px">🔌</span><div><span class="lbl">COMPATIBLE</span><span class="val">T210 / T245 / T115</span></div></div>
+      <div class="sp"><span style="font-size:16px">💾</span><div><span class="lbl">PRESET CH</span><span class="val">4 Channels</span></div></div>
+      <div class="sp"><span style="font-size:16px">💤</span><div><span class="lbl">SMART</span><span class="val">Auto Sleep</span></div></div>
+      <div class="sp"><span style="font-size:16px">📺</span><div><span class="lbl">DISPLAY</span><span class="val">HD Color Screen</span></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- WARNING -->
+  <div class="warn">
+    <div class="wt">⚠ คำเตือนสำคัญก่อนใช้งาน</div>
+    <ul>
+      <li><strong>ตัวเลขอุณหภูมิในตารางเป็นค่าแนะนำ</strong> — ปลายหัวแร้งขนาดเล็กต้องใช้อุณหภูมิต่ำกว่า ปลายใหญ่ใช้ได้สูงกว่า ปรับตามหัวที่ใช้จริง</li>
+      <li><strong>Lead-free สูงกว่า Leaded ประมาณ 20–30°C</strong> — ดีบุก lead-free จุดหลอมเหลว ~217°C ต้องเพิ่ม margin มากกว่าดีบุก leaded (183°C)</li>
+      <li><strong>อย่าค้างหัวแร้งนานเกิน 2–3 วินาที</strong> — โดยเฉพาะชิ้นส่วนขนาดเล็ก pad และ FPC connector ความร้อนสะสมจะทำให้ pad ลอกหรือชิปเสียหาย</li>
+      <li><strong>Flux เป็นสิ่งจำเป็น</strong> — ทา flux ก่อนเสมอ ช่วยให้ดีบุกไหลดีขึ้น ลดอุณหภูมิที่ต้องใช้ และป้องกัน oxidation บน pad</li>
+    </ul>
+  </div>
+
+  <!-- HANDLE COMPARE -->
+  <section>
+    <div class="sec">
+      <h2>🔌 เปรียบเทียบ Handle / หัวแร้ง</h2>
+      <div class="ln"></div>
+      <div class="tag">T210 · T245 · T115</div>
+    </div>
+    <div class="handle-grid">
+      <div class="hcard t210">
+        <div class="hcard-top">
+          <div class="hnum">210</div>
+          <div>
+            <div class="hname">T210 HANDLE</div>
+            <div style="font-size:12px;color:var(--muted)">งานละเอียด / ซ่อมมือถือ</div>
+          </div>
+        </div>
+        <div class="hspec">
+          <div class="hrow"><span class="hl">พลังงาน</span><span class="hv">75W</span></div>
+          <div class="hrow"><span class="hl">ปลายหัว</span><span class="hv">C210 series</span></div>
+          <div class="hrow"><span class="hl">ขนาดปลาย</span><span class="hv">เล็ก-กลาง</span></div>
+          <div class="hrow"><span class="hl">เหมาะกับ</span><span class="hv">งาน SMD / jumper</span></div>
+        </div>
+        <p>หัวแร้งที่นิยมที่สุดในงานซ่อมมือถือ ขนาดพอดี ปลายให้เลือกหลายแบบ เหมาะกับงาน precision ทุกประเภท</p>
+      </div>
+      <div class="hcard t245">
+        <div class="hcard-top">
+          <div class="hnum">245</div>
+          <div>
+            <div class="hname">T245 HANDLE</div>
+            <div style="font-size:12px;color:var(--muted)">งานหนัก / connector ใหญ่</div>
+          </div>
+        </div>
+        <div class="hspec">
+          <div class="hrow"><span class="hl">พลังงาน</span><span class="hv">130W</span></div>
+          <div class="hrow"><span class="hl">ปลายหัว</span><span class="hv">C245 series</span></div>
+          <div class="hrow"><span class="hl">ขนาดปลาย</span><span class="hv">กลาง-ใหญ่</span></div>
+          <div class="hrow"><span class="hl">เหมาะกับ</span><span class="hv">connector / shield</span></div>
+        </div>
+        <p>พลังงานสูงกว่า คืนความร้อนเร็วกว่า เหมาะกับ connector ขนาดใหญ่, Shield can, จุด ground ขนาดใหญ่ที่ต้องการความร้อนมาก</p>
+      </div>
+      <div class="hcard t115">
+        <div class="hcard-top">
+          <div class="hnum">115</div>
+          <div>
+            <div class="hname">T115 HANDLE</div>
+            <div style="font-size:12px;color:var(--muted)">งานจิ๋ว / micro-soldering</div>
+          </div>
+        </div>
+        <div class="hspec">
+          <div class="hrow"><span class="hl">พลังงาน</span><span class="hv">45W</span></div>
+          <div class="hrow"><span class="hl">ปลายหัว</span><span class="hv">C115 series</span></div>
+          <div class="hrow"><span class="hl">ขนาดปลาย</span><span class="hv">เล็กมาก</span></div>
+          <div class="hrow"><span class="hl">เหมาะกับ</span><span class="hv">0201 SMD / jumper</span></div>
+        </div>
+        <p>หัวแร้งขนาดเล็กที่สุด เหมาะกับงาน micro-soldering จุดเดียว, jumper สาย 36AWG+, SMD 0201 และงานที่ต้องการความแม่นยำสูงสุด</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESET CH GUIDE -->
+  <section>
+    <div class="sec">
+      <h2>💾 แนะนำตั้งค่า Preset 4 Channel</h2>
+      <div class="ln"></div>
+      <div class="tag">CH1–CH4</div>
+    </div>
+    <div class="preset-box">
+      <div class="preset-label">แนะนำตั้งค่า Preset สำหรับช่างซ่อมมือถือ</div>
+      <div class="preset-row">
+        <div class="ch-slot ch-1"><div class="ch-num">1</div><div class="ch-info"><span class="cn">CH 1 — ต่ำสุด</span><span class="cv" style="color:var(--green)">310°C</span></div></div>
+        <div class="ch-slot ch-2"><div class="ch-num">2</div><div class="ch-info"><span class="cn">CH 2 — งานทั่วไป</span><span class="cv" style="color:var(--yellow)">340°C</span></div></div>
+        <div class="ch-slot ch-3"><div class="ch-num">3</div><div class="ch-info"><span class="cn">CH 3 — งานหนัก</span><span class="cv" style="color:var(--orange)">365°C</span></div></div>
+        <div class="ch-slot ch-4"><div class="ch-num">4</div><div class="ch-info"><span class="cn">CH 4 — สูงสุด</span><span class="cv" style="color:var(--red)">390°C</span></div></div>
+      </div>
+      <div class="preset-note">
+        <strong>วิธีบันทึก:</strong> ตั้งอุณหภูมิที่ต้องการ → กดค้าง CH1/CH2/CH3/CH4 นาน 3 วินาที → เสียง beep ยืนยัน ·
+        <strong>วิธีเรียกใช้:</strong> กด CH สั้น 1 ครั้ง เพื่อดึงค่า preset ·
+        <strong>Sleep Mode:</strong> วางหัวแร้งบน bracket → สลีปอัตโนมัติ ยกขึ้น → ร้อนทันที
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE 1: งานหลัก -->
+  <section>
+    <div class="sec">
+      <h2>📋 ตารางอุณหภูมิ — งานซ่อมมือถือหลัก</h2>
+      <div class="ln"></div>
+      <div class="tag">LEAD-FREE · T210 / T245</div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>ประเภทงาน</th>
+          <th>รายละเอียด</th>
+          <th>อุณหภูมิ (°C)</th>
+          <th>Handle แนะนำ</th>
+          <th>ปลายหัว</th>
+          <th>หมายเหตุ</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="ic">Tin หัวแร้ง / เตรียมปลาย</div><div class="ic-s">Pre-tinning</div></td>
+            <td style="font-size:12px;color:var(--muted)">เคลือบดีบุกปลายหัวแร้งใหม่</td>
+            <td><span class="t t2">280 – 300</span></td>
+            <td><span class="tip tip-any">ANY</span></td>
+            <td><span class="sh">ANY</span></td>
+            <td class="note">ทันทีหลังเปลี่ยนปลาย หรือหลังทำความสะอาด</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Jumper Wire เบอร์เล็ก</div><div class="ic-s">Micro Jumper 36–40AWG</div></td>
+            <td style="font-size:12px;color:var(--muted)">ต่อสายจิ๋ว pad เล็กมาก</td>
+            <td><span class="t t2">310 – 325</span></td>
+            <td><span class="tip tip210">T210</span></td>
+            <td><span class="sh">I / IS</span></td>
+            <td class="note">ปลายเข็ม ลมไม่แตะรอบข้าง</td>
+          </tr>
+          <tr>
+            <td><div class="ic">SMD 0201 / 0402</div><div class="ic-s">Tiny Capacitor / Resistor</div></td>
+            <td style="font-size:12px;color:var(--muted)">ติดตั้งหรือย้ายชิ้นส่วนเล็กมาก</td>
+            <td><span class="t t2">315 – 330</span></td>
+            <td><span class="tip tip210">T210</span><span class="tip tip115" style="margin-left:3px">T115</span></td>
+            <td><span class="sh">I / BC</span></td>
+            <td class="note">ปลายเล็ก flux เยอะ แตะเร็ว</td>
+          </tr>
+          <tr>
+            <td><div class="ic">ดีบุก / Tinning pad</div><div class="ic-s">Pad Preparation</div></td>
+            <td style="font-size:12px;color:var(--muted)">เตรียม pad ก่อนติดชิป</td>
+            <td><span class="t t2">320 – 335</span></td>
+            <td><span class="tip tip210">T210</span></td>
+            <td><span class="sh">I / BC</span></td>
+            <td class="note">ดีบุกบางๆ อย่าให้นูน</td>
+          </tr>
+          <tr>
+            <td><div class="ic">ดูดดีบุก / Wick</div><div class="ic-s">Desoldering Braid</div></td>
+            <td style="font-size:12px;color:var(--muted)">ดูดดีบุกเก่าออกด้วย braid</td>
+            <td><span class="t t3">340 – 360</span></td>
+            <td><span class="tip tip210">T210</span><span class="tip tip245" style="margin-left:3px">T245</span></td>
+            <td><span class="sh">C / BC</span></td>
+            <td class="note">ปลายแบน กด braid แน่น flux ช่วย</td>
+          </tr>
+          <tr>
+            <td><div class="ic">FPC Connector</div><div class="ic-s">Display / Battery / Charge</div></td>
+            <td style="font-size:12px;color:var(--muted)">ติด/ถอด FPC connector บนบอร์ด</td>
+            <td><span class="t t2">320 – 340</span></td>
+            <td><span class="tip tip210">T210</span></td>
+            <td><span class="sh">I / BC</span></td>
+            <td class="note">ระวัง pad ยกจาก PCB ถ้าร้อนเกิน</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Coaxial Connector / SIM slot</div><div class="ic-s">Through-hole / Press-fit</div></td>
+            <td style="font-size:12px;color:var(--muted)">Antenna, SIM tray connector</td>
+            <td><span class="t t3">340 – 360</span></td>
+            <td><span class="tip tip245">T245</span></td>
+            <td><span class="sh">BC / C</span></td>
+            <td class="note">T245 คืนความร้อนเร็วกว่า</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Jumper Wire เบอร์ใหญ่</div><div class="ic-s">Jumper 28–32AWG</div></td>
+            <td style="font-size:12px;color:var(--muted)">ต่อสาย ground หรือสายใหญ่กว่า</td>
+            <td><span class="t t3">340 – 355</span></td>
+            <td><span class="tip tip210">T210</span><span class="tip tip245" style="margin-left:3px">T245</span></td>
+            <td><span class="sh">I / K</span></td>
+            <td class="note">380°C สำหรับบริเวณ ground plane</td>
+          </tr>
+          <tr>
+            <td><div class="ic">IC QFN / DFN ขนาดเล็ก</div><div class="ic-s">Small IC reflow / solder</div></td>
+            <per>
+            <td style="font-size:12px;color:var(--muted)">Charging IC, Audio IC, NFC</td>
+            <td><span class="t t3">345 – 360</span></td>
+            <td><span class="tip tip210">T210</span></td>
+            <td><span class="sh">K / BC</span></td>
+            <td class="note">ปลายมีด/มุม reflow ทีละด้าน</td>
+          </tr>
+          <tr>
+            <td><div class="ic">BGA Reflow / Reball assist</div><div class="ic-s">BGA Solder Paste Reflow</div></td>
+            <td style="font-size:12px;color:var(--muted)">Reflow paste หลัง hot air</td>
+            <td><span class="t t3">350 – 365</span></td>
+            <td><span class="tip tip245">T245</span></td>
+            <td><span class="sh">BC / C</span></td>
+            <td class="note">ใช้คู่กับ hot air ไม่ใช่แทน</td>
+          </tr>
+          <tr>
+            <td><div class="ic">EMI Shield Solder</div><div class="ic-s">Shield Can Reattach</div></td>
+            <td style="font-size:12px;color:var(--muted)">บัดกรี shield กลับเข้าที่</td>
+            <td><span class="t t3">350 – 370</span></td>
+            <td><span class="tip tip245">T245</span></td>
+            <td><span class="sh">C / BC</span></td>
+            <td class="note">T245 จำเป็น Shield ดูดความร้อนมาก</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Ground Point / Via</div><div class="ic-s">Heavy Ground Connection</div></td>
+            <td style="font-size:12px;color:var(--muted)">จุด Ground ขนาดใหญ่บน PCB</td>
+            <td><span class="t t4">365 – 385</span></td>
+            <td><span class="tip tip245">T245</span></td>
+            <td><span class="sh">C / BC</span></td>
+            <td class="note"><strong>T245 เท่านั้น</strong> Ground plane ดูดความร้อนสูง</td>
+          </tr>
+          <tr>
+            <td><div class="ic">USB-C / Lightning Port</div><div class="ic-s">Tail Plug SMD Pad</div></td>
+            <td style="font-size:12px;color:var(--muted)">ถอด/ติด port ชาร์จ</td>
+            <td><span class="t t3">340 – 355</span></td>
+            <td><span class="tip tip245">T245</span></td>
+            <td><span class="sh">BC / I</span></td>
+            <td class="note">ระวัง pad ใต้ port ถ้า pad ยกให้หยุดทันที</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TABLE 2: งานเฉพาะทาง -->
+  <section>
+    <div class="sec">
+      <h2>🔬 ตารางอุณหภูมิ — งาน Micro-Soldering เฉพาะทาง</h2>
+      <div class="ln"></div>
+      <div class="tag">ADVANCED WORK</div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>ประเภทงาน</th>
+          <th>รายละเอียด</th>
+          <th>อุณหภูมิ (°C)</th>
+          <th>Handle</th>
+          <th>ปลายหัว</th>
+          <th>หมายเหตุ</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="ic">Pad Repair / Bridge Pad</div><div class="ic-s">Lifted Pad Fix</div></td>
+            <td style="font-size:12px;color:var(--muted)">ซ่อม pad ที่หลุดหรือลอก</td>
+            <td><span class="t t2">310 – 325</span></td>
+            <td><span class="tip tip210">T210</span><span class="tip tip115" style="margin-left:3px">T115</span></td>
+            <td><span class="sh">I (เข็ม)</span></td>
+            <td class="note">อุณหภูมิต่ำ ใช้ flux เยอะ แตะน้อยครั้ง</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Ball จุด Solder Paste</div><div class="ic-s">BGA Reballing Iron assist</div></td>
+            <td style="font-size:12px;color:var(--muted)">ประกอบ solder ball ด้วยหัวแร้ง</td>
+            <td><span class="t t3">350 – 365</span></td>
+            <td><span class="tip tip210">T210</span></td>
+            <td><span class="sh">BC</span></td>
+            <td class="note">ใช้คู่กับ stencil และ paste เท่านั้น</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Bridge เส้น 0.1mm</div><div class="ic-s">Fine Pitch Bridge Fix</div></td>
+            <td style="font-size:12px;color:var(--muted)">แก้ solder bridge ระหว่าง pin</td>
+            <td><span class="t t2">315 – 330</span></td>
+            <td><span class="tip tip210">T210</span><span class="tip tip115" style="margin-left:3px">T115</span></td>
+            <td><span class="sh">IS / I</span></td>
+            <td class="note">flux เยอะ wig เบา braid ดูดออก</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Coil / Inductor SMD</div><div class="ic-s">RF Coil, Filter</div></td>
+            <td style="font-size:12px;color:var(--muted)">Coil RF, filter backlight</td>
+            <td><span class="t t2">325 – 340</span></td>
+            <td><span class="tip tip210">T210</span><span class="tip tip115" style="margin-left:3px">T115</span></td>
+            <td><span class="sh">I / IS</span></td>
+            <td class="note">Coil ละลายง่าย อย่า apply นาน</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Crystal / TCXO</div><div class="ic-s">Oscillator</div></td>
+            <td style="font-size:12px;color:var(--muted)">Crystal 2-4 pad</td>
+            <td><span class="t t2">315 – 330</span></td>
+            <td><span class="tip tip210">T210</span><span class="tip tip115" style="margin-left:3px">T115</span></td>
+            <td><span class="sh">I / BC</span></td>
+            <td class="note">Crystal แตกง่าย แตะเบาๆ</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Hall Sensor / Proximity</div><div class="ic-s">Tiny Sensor IC</div></td>
+            <td style="font-size:12px;color:var(--muted)">Sensor ขนาดจิ๋ว</td>
+            <td><span class="t t2">315 – 330</span></td>
+            <td><span class="tip tip115">T115</span></td>
+            <td><span class="sh">I (เข็ม)</span></td>
+            <td class="note">ขนาดเล็กมาก ระวัง thermal shock</td>
+          </tr>
+          <tr>
+            <td><div class="ic">MEMS Microphone</div><div class="ic-s">SMD Microphone</div></td>
+            <td style="font-size:12px;color:var(--muted)">ถอด/ติด mic ขนาดเล็ก</td>
+            <td><span class="t t2">320 – 335</span></td>
+            <td><span class="tip tip115">T115</span><span class="tip tip210" style="margin-left:3px">T210</span></td>
+            <td><span class="sh">I</span></td>
+            <td class="note">Mic เสียหายง่ายจากความร้อน ระวัง</td>
+          </tr>
+          <tr>
+            <td><div class="ic">ESD Diode / TVS Diode</div><div class="ic-s">Protection Component</div></td>
+            <td style="font-size:12px;color:var(--muted)">ESD protection บน port</td>
+            <td><span class="t t2">320 – 340</span></td>
+            <td><span class="tip tip210">T210</span></td>
+            <td><span class="sh">I / BC</span></td>
+            <td class="note">ชิ้นส่วนเล็ก flux ช่วยเยอะ</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Test Point / Via สายทดสอบ</div><div class="ic-s">Probe Point</div></td>
+            <td style="font-size:12px;color:var(--muted)">ต่อสายวัด test point</td>
+            <td><span class="t t2">310 – 325</span></td>
+            <td><span class="tip tip115">T115</span><span class="tip tip210" style="margin-left:3px">T210</span></td>
+            <td><span class="sh">I (เข็ม)</span></td>
+            <td class="note">แตะเบา ดีบุกน้อย ไม่ให้ short รอบข้าง</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TABLE 3: ตามชนิดดีบุก -->
+  <section>
+    <div class="sec">
+      <h2>🧪 อุณหภูมิตามชนิดดีบุกที่ใช้</h2>
+      <div class="ln"></div>
+      <div class="tag">SOLDER TYPE</div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>ชนิดดีบุก</th>
+          <th>จุดหลอมเหลว</th>
+          <th>อุณหภูมิหัวแร้ง (°C)</th>
+          <th>งานแนะนำ</th>
+          <th>หมายเหตุ</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="ic">Leaded Solder 63/37 · 60/40</div><div class="ic-s">ดีบุกผสมตะกั่ว</div></td>
+            <td style="font-family:var(--mono);font-size:13px">183 – 188°C</td>
+            <td><span class="t t2">300 – 340</span></td>
+            <td style="font-size:12px;color:var(--muted)">งาน jumper, SMD ทั่วไป, ซ่อมเร็ว</td>
+            <td class="note">ไหลดีที่สุด ง่ายที่สุด แต่มีตะกั่ว ไม่แนะนำงาน BGA</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Lead-free SAC305</div><div class="ic-s">Sn96.5/Ag3/Cu0.5 — มาตรฐาน</div></td>
+            <td style="font-family:var(--mono);font-size:13px">217 – 220°C</td>
+            <td><span class="t t3">340 – 375</span></td>
+            <td style="font-size:12px;color:var(--muted)">งานมาตรฐาน PCB มือถือ ทุกชนิด</td>
+            <td class="note">ใช้มากที่สุดในงานซ่อมมืออาชีพ ต้องใช้ flux ดี</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Solder Paste (Lead-free)</div><div class="ic-s">BGA / QFN Paste</div></td>
+            <td style="font-family:var(--mono);font-size:13px">217 – 220°C</td>
+            <td><span class="t t3">345 – 370</span></td>
+            <td style="font-size:12px;color:var(--muted)">BGA reball assist, pad tinning</td>
+            <td class="note">Paste มี flux ในตัว แต่ก็ควรเสริม flux เพิ่ม</td>
+          </tr>
+          <tr>
+            <td><div class="ic">Low Temperature Solder</div><div class="ic-s">Bi-Sn (Bismuth)</div></td>
+            <td style="font-family:var(--mono);font-size:13px">138 – 160°C</td>
+            <td><span class="t t1">230 – 280</span></td>
+            <td style="font-size:12px;color:var(--muted)">ชิ้นส่วนที่อ่อนต่อความร้อน, sensor</td>
+            <td class="note">อย่าผสมกับ SAC305 เด็ดขาด จะเกิด alloy อ่อนแอ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TIP SHAPE GUIDE -->
+  <section>
+    <div class="sec">
+      <h2>🔩 คู่มือเลือกรูปทรงปลายหัวแร้ง</h2>
+      <div class="ln"></div>
+      <div class="tag">TIP SHAPE SELECTION</div>
+    </div>
+    <div class="shape-grid">
+      <div class="shape-card sc-i">
+        <h4>▶ I / IS — ปลายเข็ม (Conical)</h4>
+        <ul>
+          <li>Jumper wire เส้นเล็ก 36–40AWG</li>
+          <li>Test point / via จุดเล็กมาก</li>
+          <li>Fine pitch IC pin-by-pin</li>
+          <li>SMD 0201 ติดตั้งหรือเคลื่อนย้าย</li>
+          <li>Pad repair จุดเดียว</li>
+        </ul>
+      </div>
+      <div class="shape-card sc-k">
+        <h4>▶ K — ปลายมีด / ตัว K (Knife)</h4>
+        <ul>
+          <li>Jumper wire ทั่วไป ลากเส้นยาว</li>
+          <li>QFN IC ลาก solder ทีละด้าน</li>
+          <li>ดูดดีบุก wick บริเวณกว้าง</li>
+          <li>Shield can solder edge</li>
+          <li>Via pad หลายจุดพร้อมกัน</li>
+        </ul>
+      </div>
+      <div class="shape-card sc-bc">
+        <h4>▶ BC — ปลายตัด/ตัว C (Bevel Cut)</h4>
+        <ul>
+          <li>ดูดดีบุก wick งานทั่วไป</li>
+          <li>Tinning pad ขนาดกลาง</li>
+          <li>SMD 0402–0603 reflow</li>
+          <li>FPC connector pin</li>
+          <li>ใช้งานทั่วไปได้ดีที่สุด (all-rounder)</li>
+        </ul>
+      </div>
+      <div class="shape-card sc-c">
+        <h4>▶ C — ปลายกลม (Chisel/Round)</h4>
+        <ul>
+          <li>Through-hole component</li>
+          <li>Shield can ติดกลับ</li>
+          <li>Ground point ขนาดใหญ่</li>
+          <li>USB-C / Lightning port</li>
+          <li>งานที่ต้องการพื้นที่สัมผัสมาก</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRO TIPS -->
+  <section>
+    <div class="sec">
+      <h2>💡 เทคนิคจากช่างมืออาชีพ</h2>
+      <div class="ln"></div>
+      <div class="tag">PRO TIPS</div>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">⏱️</div>
+        <h4>สัมผัสสั้น แตะเร็ว</h4>
+        <p>งาน micro-soldering บน PCB มือถือ ไม่ควรแตะหัวแร้งนานเกิน <strong>1.5–2 วินาที</strong> ต่อจุด ถ้าดีบุกไม่ละลาย ให้เพิ่ม flux หรืออุณหภูมิ ไม่ใช่รอนานขึ้น</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🧴</div>
+        <h4>Flux เป็นพระเอก</h4>
+        <p>ทา flux ก่อนเสมอ โดยเฉพาะ <strong>no-clean flux</strong> แบบเหลว ช่วยให้ดีบุกไหลดี ลดอุณหภูมิที่ใช้จริง และป้องกัน pad oxidation ซึ่งเป็นสาเหตุหลักที่ทำให้บัดกรีไม่ติด</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌡️</div>
+        <h4>ปลายเล็ก = อุณหภูมิต่ำกว่า</h4>
+        <p>ปลายเข็มขนาด 0.2mm ใช้ที่ <strong>310–325°C</strong> ปลายกลมใหญ่ใช้ที่ <strong>350–370°C</strong> ปลายยิ่งเล็ก thermal mass น้อย ถ้าตั้งสูงเกินไปจะเผา pad ทันที</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔧</div>
+        <h4>ทำความสะอาดปลายบ่อยๆ</h4>
+        <p>ปัดปลายหัวแร้งบน <strong>copper mesh</strong> ทุกครั้งก่อนแตะงาน อย่าปัดแรงบนฟองน้ำเปียก เพราะ thermal shock ทำให้ปลายบิ่น ปลายที่สกปรกทำให้ความร้อนถ่ายเทได้แย่ลงมาก</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💤</div>
+        <h4>ใช้ Sleep Mode ให้เป็นนิสัย</h4>
+        <p>วาง handle บน bracket ทันทีที่ไม่ใช้ เครื่องจะ sleep อัตโนมัติ ยืดอายุปลายหัวแร้ง ลด oxidation และประหยัดพลังงาน <strong>Aifen A9 Plus</strong> คืนความร้อนเต็มที่ใน 2 วินาทีหลังยก</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📏</div>
+        <h4>T245 เฉพาะงานหนัก</h4>
+        <p>ใช้ T245 เฉพาะงานที่ T210 ทำได้ไม่ดีพอ เช่น Shield can, USB port, Ground plane ที่ดูดความร้อนมาก T245 พลังงาน <strong>130W</strong> คืนความร้อนเร็วกว่า T210 มากในงานเหล่านี้</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section>
+    <div class="sec">
+      <h2>✅ Checklist ก่อนเริ่มงาน</h2>
+      <div class="ln"></div>
+      <div class="tag">ทุกครั้งก่อนบัดกรี</div>
+    </div>
+    <div class="kapton-list">
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">ปัดปลายหัวแร้งบน copper mesh ทำความสะอาดแล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">Tin ปลายหัวแร้งด้วยดีบุกใหม่เล็กน้อยแล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">เลือกปลายหัวแร้งที่เหมาะกับงานแล้ว (I / K / BC / C)</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">ทา flux บริเวณที่จะบัดกรีแล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">ต่อสายดิน ESD strap แล้ว หรือวางบน ESD mat</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">บอร์ดยึดมั่นคงบน PCB holder / jig แล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">อุณหภูมิตั้งค่าเหมาะกับงานและชนิดดีบุกที่ใช้แล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">Kapton tape ปิดชิ้นส่วนรอบข้างที่อ่อนต่อความร้อนแล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">กล้องจุลทรรศน์หรือแว่นขยายพร้อมใช้งานแล้ว</span></label>
+      <label class="ki" onclick="this.classList.toggle('ck')"><div class="kb"></div><span class="kl">Desoldering wick / vacuum pump เตรียมไว้ใกล้มือแล้ว</span></label>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="fi">
+    <div class="fl">คู่มือ <strong>Aifen A9 Plus</strong> · อ้างอิงจากช่างซ่อมมืออาชีพและมาตรฐาน micro-soldering สากล<br>ค่าในตารางเป็นค่าเริ่มต้น — ปรับตามปลายหัว, ชนิดดีบุก และสภาพจริงของงาน</div>
+    <div class="fr">v1.0 · 2024</div>
+  </div>
+</footer>
+
+<a href="index.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:flex;align-items:center;gap:6px;background:rgba(14,30,56,.88);border:1px solid rgba(80,140,255,.35);color:#80b0ff;font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.08em;padding:7px 14px;border-radius:4px;text-decoration:none;backdrop-filter:blur(6px);transition:background .18s;" onmouseover="this.style.background='rgba(28,60,110,.95)'" onmouseout="this.style.background='rgba(14,30,56,.88)'">← BACK</a>
+</body>
+</html>
